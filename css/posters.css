@@ -1,0 +1,43 @@
+/* Ortak */
+.poster { position: relative; overflow: hidden; box-sizing: border-box; background: #f7f2e8; color: #12302a; font-family: 'Montserrat', sans-serif; }
+.poster *, .poster *::before, .poster *::after { box-sizing: border-box; }
+.poster p, .poster h1 { margin: 0; }
+.poster .q-src { font-weight: 500; letter-spacing: .03em; }
+
+/* ---- Çerçeveli A4 (sade, ayetli) ---- */
+.tpl-sade, .tpl-ayetli { background: #fbf6ee; }
+.tpl-sade .frame-outer, .tpl-ayetli .frame-outer { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 147px; border: 7px solid #0d5c46; }
+.tpl-sade .frame-inner, .tpl-ayetli .frame-inner { position: absolute; left: 64px; top: 64px; right: 64px; bottom: 167px; border: 2px solid #c9a24a; }
+.tpl-sade .top, .tpl-ayetli .top { position: absolute; left: 0; right: 0; top: 130px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tpl-sade .dome, .tpl-ayetli .dome { width: 136px; height: 70px; }
+.tpl-sade .eyebrow, .tpl-ayetli .eyebrow { margin-top: 20px; font-weight: 800; font-size: 27px; letter-spacing: .34em; padding-left: .34em; color: #0d7a58; }
+.tpl-sade .title, .tpl-ayetli .title { margin-top: 8px; font-family: 'PlayfairDisplay', serif; font-weight: 800; font-size: 112px; line-height: 1.05; color: #0d5c46; white-space: nowrap; }
+.tpl-sade .title.title-long { font-size: 94px; }
+.tpl-sade .time, .tpl-ayetli .time { margin-top: 14px; font-weight: 800; font-size: 196px; line-height: 1; letter-spacing: -.01em; color: #12302a; }
+.tpl-sade .rule, .tpl-ayetli .rule { margin-top: 54px; width: 826px; border-top: 2px solid #c9a24a; border-bottom: 2px solid #c9a24a; padding: 30px 0; display: flex; justify-content: center; align-items: center; gap: 30px; font-weight: 800; font-size: 38px; letter-spacing: .05em; color: #0d5c46; }
+.tpl-sade .rule i, .tpl-ayetli .rule i { width: 14px; height: 14px; border-radius: 50%; background: #c9a24a; display: block; }
+.tpl-sade .lower, .tpl-ayetli .lower { position: absolute; left: 138px; right: 138px; top: 840px; bottom: 360px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 56px; }
+.tpl-sade .quote, .tpl-ayetli .quote { width: 100%; min-height: 400px; background: #0d5c46; border-radius: 44px; padding: 56px 70px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; }
+.tpl-sade .q-text, .tpl-ayetli .q-text { font-family: 'PlayfairDisplay', serif; font-weight: 700; font-style: italic; line-height: 1.36; }
+.tpl-sade .q-text.len-l, .tpl-ayetli .q-text.len-l { font-size: 62px; }
+.tpl-sade .q-text.len-m, .tpl-ayetli .q-text.len-m { font-size: 52px; }
+.tpl-sade .q-text.len-s, .tpl-ayetli .q-text.len-s { font-size: 42px; }
+.tpl-sade .q-src, .tpl-ayetli .q-src { margin-top: 26px; font-size: 27px; color: rgba(255,255,255,.82); }
+.tpl-ayetli .ar { font-family: 'Amiri', serif; font-weight: 700; color: #c9a24a; line-height: 1.5; margin-bottom: 14px; }
+.tpl-ayetli .ar-l { font-size: 104px; }
+.tpl-ayetli .ar-m { font-size: 78px; }
+.tpl-ayetli .ar-s { font-size: 60px; }
+.tpl-ayetli .quote .q-text { font-size: 54px; }
+.tpl-ayetli .quote .q-text.len-m { font-size: 46px; }
+.tpl-ayetli .quote .q-text.len-s { font-size: 38px; }
+.tpl-ayetli .quote .q-src { margin-top: 18px; }
+.tpl-ayetli .extra { text-align: center; color: #12302a; width: 100%; }
+.tpl-ayetli .x-text { font-family: 'PlayfairDisplay', serif; font-weight: 700; font-style: italic; line-height: 1.3; }
+.tpl-ayetli .extra.len-l .x-text { font-size: 47px; }
+.tpl-ayetli .extra.len-m .x-text { font-size: 40px; }
+.tpl-ayetli .extra.len-s .x-text { font-size: 34px; }
+.tpl-ayetli .extra .q-src { margin-top: 12px; font-size: 26px; color: #4e6a62; }
+.tpl-sade .invite, .tpl-ayetli .invite { position: absolute; left: 0; right: 0; top: 1672px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: .16em; color: #0d7a58; }
+.tpl-sade .footer-strip, .tpl-ayetli .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 66px; }
+.tpl-sade .foot-left, .tpl-ayetli .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 25px; font-weight: 500; color: #4a5a55; }
+.tpl-sade .foot-logo, .tpl-ayetli .foot-logo { height: 84px; width: auto; display: block; }

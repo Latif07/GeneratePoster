@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><base href="../">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/posters.css">
+<body style="margin:0"><div id="stage"></div>
+<script src="js/format.js"></script><script src="js/content.js"></script><script src="js/state.js"></script>
+<script src="js/templates/registry.js"></script><script src="js/templates/parts.js"></script>
+<script src="js/templates/sade.js"></script><script src="js/templates/ayetli.js"></script>
+<script>
+  // Geliştirme önizlemesi: preview.html?tpl=sade&date=2026-10-25&time=7:00&ids=a,b&guest=Ad
+  const q = new URLSearchParams(location.search);
+  const r = Poster.buildState({ date: q.get('date') || '2026-10-25', time: q.get('time') || '06:45', itemIds: (q.get('ids') || '').split(',').filter(Boolean), guestName: q.get('guest') || '', address: '197–205 High Street, Ponders End, EN3 4DZ' });
+  document.getElementById('stage').innerHTML = Poster.getTemplate(q.get('tpl') || 'sade').render(r.state);
+</script>
