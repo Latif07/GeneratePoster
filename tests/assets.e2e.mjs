@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const out = process.argv[2];
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1000, height: 900 } });
+await p.goto('http://localhost:8765/tests/assets-check.html');
+await p.evaluate(() => document.fonts.ready);
+const fams = ['700 PlayfairDisplay', '800 Montserrat', '400 Script', '700 Amiri'];
+const res = {};
+for (const f of fams) res[f] = await p.evaluate((f) => document.fonts.check(f.split(' ')[0] + ' 40px ' + f.split(' ')[1], 'Şİğı'), f);
+res.archLoaded = await p.evaluate(() => document.getElementById('arch').naturalWidth > 0);
+res.logoLoaded = await p.evaluate(() => document.getElementById('l1').naturalWidth > 0);
+const loaded = await p.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.weight + ' ' + f.style));
+console.log(JSON.stringify(res), '\nloaded:', loaded.join(' | '));
+if (out) await p.screenshot({ path: out, fullPage: true });
+await b.close();
+if (!Object.values(res).every(Boolean)) process.exit(1);
