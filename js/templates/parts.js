@@ -32,7 +32,26 @@
     return h;
   }
 
-  const api = { footerStrip, domeIcon, quoteInner, LOGO };
+  const BISMILLAH = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  const MERKEZ = 'ICMG ENFIELD EĞİTİM MERKEZİ';
+
+  // Kemerli şablonlar: ayet/hadis bloğu (öğe yoksa boş string)
+  function hadisBlock(item) {
+    if (!item) return '';
+    const prefix = item.type === 'hadis' ? 'Hadis-i Şerif · ' : '';
+    return '<div class="hadis ' + F.lengthClass(item.tr) + '"><p class="h-text">“' + e(item.tr) + '”</p><p class="h-src">' + e(prefix + item.source) + '</p></div>';
+  }
+
+  // "197–205 High Street, Ponders End, EN3 4DZ" -> iki satır (ilk virgülde bölünür)
+  function addressLines(addr) {
+    const a = String(addr || '').trim();
+    if (!a) return '';
+    const i = a.indexOf(',');
+    const parts = i < 0 ? [a] : [a.slice(0, i).trim(), a.slice(i + 1).trim()];
+    return parts.map((x) => '<span>' + e(x) + '</span>').join('');
+  }
+
+  const api = { footerStrip, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();
