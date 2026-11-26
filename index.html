@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabah Namazı Poster</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/posters.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><h1>Sabah Namazı Poster</h1><p>ICMG Enfield Eğitim Merkezi · haftalık poster hazırlayıcı</p></header>
+<main class="layout">
+  <section class="controls">
+    <div class="card">
+      <h2><span>1</span> Tarih ve saat</h2>
+      <div class="row">
+        <label>Tarih<input id="date" type="date"></label>
+        <label>Namaz saati<input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="06:45" value="06:45" autocomplete="off"></label>
+      </div>
+      <ul id="errors" class="errors" hidden></ul>
+    </div>
+
+    <div class="card">
+      <h2><span>2</span> Tasarım seç</h2>
+      <div id="cards" class="cards"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>3</span> Ayet / hadis seç <small id="selCount">0/2</small></h2>
+      <p class="note">En fazla 2 metin seçebilirsiniz. Listedeki metinler yayından önce hocanız tarafından kontrol edilmelidir.</p>
+      <div class="row">
+        <input id="search" type="search" placeholder="Ara… (örn. cemaat, nur, fecr)">
+        <select id="typeFilter"><option value="">Hepsi</option><option value="ayet">Ayet</option><option value="hadis">Hadis</option></select>
+      </div>
+      <div id="items" class="items"></div>
+      <details class="custom">
+        <summary>Kendi ayet/hadisini ekle</summary>
+        <div class="row"><label>Tür<select id="cType"><option value="hadis">Hadis</option><option value="ayet">Ayet</option></select></label>
+        <label>Kaynak<input id="cSrc" type="text" placeholder="örn. Buhârî, Ezân 34"></label></div>
+        <label id="cArWrap" hidden>Arapça metin<textarea id="cAr" rows="2" dir="rtl"></textarea></label>
+        <label>Türkçe metin<textarea id="cTr" rows="3"></textarea></label>
+        <button id="cAdd" type="button" class="btn ghost">Listeye ekle</button>
+        <p id="cMsg" class="note" hidden></p>
+      </details>
+    </div>
+
+    <div class="card" id="guestBox" hidden>
+      <h2><span>4</span> Özel konuk</h2>
+      <label>Konuğun adı<input id="guestName" type="text" placeholder="Prof. Dr. Ad Soyad"></label>
+      <label>Fotoğraf<input id="guestPhoto" type="file" accept="image/*"></label>
+      <p id="photoMsg" class="note" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2><span id="addrNo">4</span> Adres</h2>
+      <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card sticky">
+      <div id="preview" class="preview"><div id="scaler"></div></div>
+      <div class="actions">
+        <label class="check"><input id="hq" type="checkbox"> 2× baskı kalitesi (büyük dosya)</label>
+        <button id="download" class="btn" type="button">PNG olarak indir</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/html-to-image.min.js"></script>
+<script src="js/embedded.js"></script>
+<script src="js/format.js"></script>
+<script src="js/content.js"></script>
+<script src="js/state.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/export.js"></script>
+<script src="js/templates/registry.js"></script>
+<script src="js/templates/parts.js"></script>
+<script src="js/templates/sade.js"></script>
+<script src="js/templates/ayetli.js"></script>
+<script src="js/templates/siluet-serit.js"></script>
+<script src="js/templates/siluet-hap.js"></script>
+<script src="js/templates/konuklu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

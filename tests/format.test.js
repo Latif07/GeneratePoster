@@ -40,3 +40,9 @@ test('lengthClass picks size by length', () => {
   assert.equal(F.lengthClass('a'.repeat(200)), 'len-m');
   assert.equal(F.lengthClass('a'.repeat(201)), 'len-s');
 });
+
+test('nextSunday returns the coming Sunday, or today when it is Sunday', () => {
+  assert.equal(F.nextSunday(new Date(2026, 10, 26)), '2026-11-29'); // Perşembe
+  assert.equal(F.nextSunday(new Date(2026, 10, 29)), '2026-11-29'); // Pazar
+  assert.equal(F.nextSunday(new Date(2026, 11, 28)), '2027-01-03'); // yıl dönümü
+});
