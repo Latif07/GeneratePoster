@@ -63,14 +63,7 @@
 .tpl-siluet-hap .saat b { font-family: 'PlayfairDisplay', serif; font-weight: 800; font-size: 104px; line-height: 1; letter-spacing: 0; color: #0d5c46; }
 .tpl-siluet .arch { position: absolute; left: 345px; width: 810px; height: auto; }
 .tpl-siluet-serit .arch { top: 690px; }
-.tpl-siluet-hap .arch { top: 800px; }
-.tpl-siluet .rule { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 46px; letter-spacing: .1em; color: #12302a; }
-.tpl-siluet-serit .rule { top: 1400px; }
-.tpl-siluet-hap .rule { top: 1540px; }
-.tpl-siluet .hadis, .tpl-konuklu .hadis { position: absolute; left: 150px; right: 150px; text-align: center; }
-.tpl-siluet-serit .hadis { top: 1490px; }
-.tpl-siluet-hap .hadis { top: 1630px; }
-.tpl-konuklu .hadis { top: 1590px; color: #fff; }
+.tpl-siluet-hap .arch { top: 790px; left: 390px; width: 720px; }
 .tpl-siluet .h-text, .tpl-konuklu .h-text { font-family: 'PlayfairDisplay', serif; font-weight: 700; font-style: italic; line-height: 1.3; }
 .tpl-siluet .hadis.len-l .h-text, .tpl-konuklu .hadis.len-l .h-text { font-size: 46px; }
 .tpl-siluet .hadis.len-m .h-text, .tpl-konuklu .hadis.len-m .h-text { font-size: 40px; }
@@ -101,9 +94,9 @@
 .tpl-konuklu .guest-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tpl-konuklu .guest-placeholder { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .tpl-konuklu .guest-placeholder svg { width: 80%; height: 80%; }
-.tpl-konuklu .who { position: absolute; left: 0; right: 0; top: 1372px; text-align: center; }
 .tpl-konuklu .who-label { font-weight: 800; font-size: 30px; letter-spacing: .3em; padding-left: .3em; color: #e3c6a2; }
-.tpl-konuklu .who-name { margin-top: 12px; font-family: 'PlayfairDisplay', serif; font-weight: 700; font-size: 80px; line-height: 1.1; color: #fff; }
+.tpl-konuklu .who-name { margin-top: 12px; font-family: 'PlayfairDisplay', serif; font-weight: 700; line-height: 1.1; color: #fff; }
+.tpl-konuklu .who-name.n-l { font-size: 80px; } .tpl-konuklu .who-name.n-m { font-size: 62px; } .tpl-konuklu .who-name.n-s { font-size: 50px; }
 .tpl-konuklu .bar { background: #e3c6a2; border-top: 0; }
 .tpl-konuklu .saat small { color: #a8714f; }
 .tpl-konuklu .saat b, .tpl-konuklu .where strong { color: #0d5c46; }
@@ -113,6 +106,13 @@
 .tpl-konuklu .title { font-size: 152px; }
 .tpl-konuklu .script { font-size: 132px; }
 .tpl-konuklu .bismillah { font-size: 70px; }
-.tpl-siluet .hadis { left: 200px; right: 200px; }
-.tpl-konuklu .hadis { left: 200px; right: 200px; }
 .tpl-siluet .saat b, .tpl-konuklu .saat b { font-variant-numeric: lining-nums; }
+
+.tpl-siluet .lower, .tpl-konuklu .lower { position: absolute; left: 200px; right: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; }
+.tpl-siluet-serit .lower { top: 1390px; bottom: 200px; }
+.tpl-siluet-hap .lower { top: 1410px; bottom: 170px; }
+.tpl-konuklu .lower { top: 1350px; bottom: 200px; gap: 30px; }
+.tpl-siluet .rule { font-weight: 800; font-size: 46px; letter-spacing: .1em; color: #12302a; white-space: nowrap; }
+.tpl-konuklu .hadis { color: #fff; }
+.tpl-konuklu .hadis.len-l .h-text { font-size: 42px; } .tpl-konuklu .hadis.len-m .h-text { font-size: 36px; } .tpl-konuklu .hadis.len-s .h-text { font-size: 32px; }
+.tpl-konuklu .who { text-align: center; }

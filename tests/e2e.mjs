@@ -39,10 +39,24 @@ async function run(label, url) {
   check(label + ': bad time shows error', await p.isVisible('#errors'));
   await p.fill('#time', '06:45');
   check(label + ': valid time re-enables', !(await p.isDisabled('#download')));
+  await p.fill('#time', '0645');
+  check(label + ': HHMM typed on a phone keypad is accepted', !(await p.isDisabled('#download')));
+  await p.fill('#time', '06:45');
 
+  check(label + ': one-text template blocks a second selection', await p.locator('.item input[data-id="isra-78"]').isDisabled());
+  await p.click('.tpl-card[data-id="ayetli"]');
   await p.check('.item input[data-id="isra-78"]');
   const third = p.locator('.item input[data-id="kaf-39"]');
   check(label + ': third selection is blocked', await third.isDisabled());
+  await p.click('.tpl-card[data-id="sade"]');
+  check(label + ': switching to a one-text template trims the selection', (await p.textContent('#selCount')) === '1/1');
+  await p.click('.tpl-card[data-id="ayetli"]');
+  await p.click('.custom summary');
+  await p.fill('#cTr', 'Deneme hadisi'); await p.fill('#cSrc', 'Kaynak');
+  await p.click('#cAdd');
+  check(label + ': custom item appears', (await p.locator('.item input[data-id^="custom-"]').count()) === 1);
+  await p.click('.item [data-del]');
+  check(label + ': custom item can be deleted', (await p.locator('.item input[data-id^="custom-"]').count()) === 0);
 
   await p.click('.tpl-card[data-id="konuklu"]');
   check(label + ': guest box visible for guest template', await p.isVisible('#guestBox'));

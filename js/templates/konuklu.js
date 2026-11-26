@@ -10,13 +10,13 @@
     name: 'Özel konuklu',
     size: { w: 1500, h: 2000 },
     guest: true,
-    timeStyle: 'dot',
+    maxItems: 1,
     render(s) {
       const photo = s.guestPhotoUrl
         ? '<img class="guest-photo" src="' + F.escapeHtml(s.guestPhotoUrl) + '" alt="">'
         : '<div class="guest-placeholder">' + SILHOUETTE + '</div>';
       const who = s.guestName
-        ? '<p class="who-label">ÖZEL KONUĞUMUZ</p><p class="who-name">' + F.escapeHtml(s.guestName) + '</p>'
+        ? '<p class="who-label">ÖZEL KONUĞUMUZ</p><p class="who-name ' + (s.guestName.length <= 24 ? 'n-l' : s.guestName.length <= 34 ? 'n-m' : 'n-s') + '">' + F.escapeHtml(s.guestName) + '</p>'
         : '';
       return '<div class="poster tpl-konuklu" style="width:1500px;height:2000px">' +
         '<svg class="panel" viewBox="0 0 1200 1050" aria-hidden="true">' +
@@ -26,8 +26,7 @@
         '<h1 class="title">Sabah Namazı</h1><p class="script">Buluşması</p>' +
         '<div class="rule">NAMAZ · ZİKİR · DUA · İKRAM</div></div>' +
         '<div class="photo-ring"><div class="photo">' + photo + '</div></div>' +
-        '<div class="who">' + who + '</div>' +
-        P.hadisBlock(s.items[0]) +
+        '<div class="lower"><div class="who">' + who + '</div>' + P.hadisBlock(s.items[0]) + '</div>' +
         '<div class="bar"><div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div><i></i>' +
         '<div class="where"><strong>' + P.MERKEZ + '</strong><div class="addr">' + P.addressLines(s.address) + '</div></div></div>' +
         '</div>';

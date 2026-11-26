@@ -51,3 +51,19 @@ test('konuklu shows the time with dot style in the bottom bar', () => {
   const h = konuklu.render(mk({ guestName: 'Ali' }));
   assert.ok(h.includes('SAAT') && h.includes('06.10'));
 });
+
+test('every template declares how many texts it shows (maxItems)', () => {
+  const sade = require('../js/templates/sade.js');
+  const ayetli = require('../js/templates/ayetli.js');
+  assert.equal(sade.maxItems, 1);
+  assert.equal(ayetli.maxItems, 2);
+  for (const t of [serit, hap, konuklu]) assert.equal(t.maxItems, 1, t.id);
+});
+
+test('konuklu sizes the guest name by its length', () => {
+  const cls = (name) => /class="who-name (n-[lms])"/.exec(konuklu.render(mk({ guestName: name })))[1];
+  assert.equal(cls('Ali Veli'), 'n-l');
+  assert.equal(cls('Prof. Dr. Halis Aydemir'), 'n-l');
+  assert.equal(cls('Prof. Dr. Muhammed Yılmazoğlu'), 'n-m');
+  assert.equal(cls('Prof. Dr. Muhammed Abdurrahman Yılmazoğlu'), 'n-s');
+});

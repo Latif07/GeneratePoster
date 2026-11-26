@@ -16,7 +16,7 @@
       <h2><span>1</span> Tarih ve saat</h2>
       <div class="row">
         <label>Tarih<input id="date" type="date"></label>
-        <label>Namaz saati<input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="06:45" value="06:45" autocomplete="off"></label>
+        <label>Namaz saati<input id="time" type="text" inputmode="decimal" maxlength="5" placeholder="06:45" value="06:45" autocomplete="off"></label>
       </div>
       <ul id="errors" class="errors" hidden></ul>
     </div>
@@ -27,8 +27,9 @@
     </div>
 
     <div class="card">
-      <h2><span>3</span> Ayet / hadis seç <small id="selCount">0/2</small></h2>
-      <p class="note">En fazla 2 metin seçebilirsiniz. Listedeki metinler yayından önce hocanız tarafından kontrol edilmelidir.</p>
+      <h2><span>3</span> Ayet / hadis seç <small id="selCount">0/1</small></h2>
+      <p class="note" id="selHint"></p>
+      <p class="note">Listedeki metinler yayından önce hocanız tarafından kontrol edilmelidir.</p>
       <div class="row">
         <input id="search" type="search" placeholder="Ara… (örn. cemaat, nur, fecr)">
         <select id="typeFilter"><option value="">Hepsi</option><option value="ayet">Ayet</option><option value="hadis">Hadis</option></select>

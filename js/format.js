@@ -5,7 +5,7 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   function formatTime(input, style) {
-    const m = /^(\d{1,2})[:.](\d{2})$/.exec(String(input == null ? '' : input).trim());
+    const m = /^(\d{1,2})[:.,]?(\d{2})$/.exec(String(input == null ? '' : input).trim());
     if (!m) return null;
     const h = Number(m[1]);
     const min = Number(m[2]);

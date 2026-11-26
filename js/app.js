@@ -19,17 +19,20 @@
     guestName: $('#guestName').value, guestPhotoUrl: photoUrl, address: $('#address').value, content: allContent()
   });
   const esc = F.escapeHtml;
+  const maxN = () => P.getTemplate(tplId).maxItems || 2;
 
   function renderItems() {
     const list = P.content.filterContent(allContent(), { query: $('#search').value, type: $('#typeFilter').value });
-    const full = selected.length >= 2;
+    const full = selected.length >= maxN();
     $('#items').innerHTML = list.length ? list.map((x) => {
       const on = selected.includes(x.id);
       const dis = !on && full;
       return '<label class="item' + (dis ? ' disabled' : '') + '"><input type="checkbox" data-id="' + esc(x.id) + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
-        '<div><div class="t"><span class="badge ' + x.type + '">' + (x.type === 'ayet' ? 'Ayet' : 'Hadis') + '</span>' + esc(x.tr) + '</div><div class="s">' + esc(x.source) + '</div></div></label>';
+        '<div><div class="t"><span class="badge ' + x.type + '">' + (x.type === 'ayet' ? 'Ayet' : 'Hadis') + '</span>' + esc(x.tr) + '</div><div class="s">' + esc(x.source) + '</div></div>' +
+        (String(x.id).startsWith('custom-') ? '<button type="button" class="del" data-del="' + esc(x.id) + '" aria-label="Bu metni sil" title="Sil">✕</button>' : '') + '</label>';
     }).join('') : '<p class="note" style="padding:12px">Eşleşen metin yok.</p>';
-    $('#selCount').textContent = selected.length + '/2';
+    $('#selCount').textContent = selected.length + '/' + maxN();
+    $('#selHint').textContent = maxN() === 1 ? 'Bu tasarımda yalnızca 1 metin gösterilir.' : 'Bu tasarımda 2 metin gösterilir (ör. bir ayet ve bir hadis).';
   }
 
   function fitThumb(card, t) {
@@ -85,17 +88,26 @@
 
     $('#cards').addEventListener('click', (e) => {
       const c = e.target.closest('.tpl-card'); if (!c) return;
-      tplId = c.dataset.id; store.set('poster.tpl', tplId); renderAll();
+      tplId = c.dataset.id; store.set('poster.tpl', tplId);
+      selected = selected.slice(0, maxN()); renderItems(); renderAll();
     });
     ['#date', '#time', '#guestName', '#address'].forEach((s) => $(s).addEventListener('input', () => {
       store.set('poster.form', { time: $('#time').value, address: $('#address').value });
       renderAll();
     }));
+    $('#items').addEventListener('click', (e) => {
+      const d = e.target.closest('[data-del]'); if (!d) return;
+      e.preventDefault();
+      const id = d.dataset.del;
+      customItems = customItems.filter((x) => x.id !== id); store.set('poster.custom', customItems);
+      selected = selected.filter((x) => x !== id);
+      renderItems(); renderAll();
+    });
     $('#search').addEventListener('input', renderItems);
     $('#typeFilter').addEventListener('change', renderItems);
     $('#items').addEventListener('change', (e) => {
       const id = e.target.dataset && e.target.dataset.id; if (!id) return;
-      selected = e.target.checked ? selected.concat(id).slice(0, 2) : selected.filter((x) => x !== id);
+      selected = e.target.checked ? selected.concat(id).slice(0, maxN()) : selected.filter((x) => x !== id);
       renderItems(); renderAll();
     });
     $('#guestPhoto').addEventListener('change', async (e) => {
@@ -113,7 +125,7 @@
       const item = { id: 'custom-' + Date.now(), type, tr, source, verified: true };
       if (type === 'ayet') item.ar = ar;
       customItems = customItems.concat(item); store.set('poster.custom', customItems);
-      if (selected.length < 2) selected.push(item.id);
+      if (selected.length < maxN()) selected.push(item.id);
       $('#cTr').value = ''; $('#cSrc').value = ''; $('#cAr').value = '';
       msg.textContent = 'Eklendi.'; renderItems(); renderAll();
     });

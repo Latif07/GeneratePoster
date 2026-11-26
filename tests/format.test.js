@@ -46,3 +46,11 @@ test('nextSunday returns the coming Sunday, or today when it is Sunday', () => {
   assert.equal(F.nextSunday(new Date(2026, 10, 29)), '2026-11-29'); // Pazar
   assert.equal(F.nextSunday(new Date(2026, 11, 28)), '2027-01-03'); // yıl dönümü
 });
+
+test('formatTime accepts HHMM and comma so phone number keypads work', () => {
+  assert.equal(F.formatTime('0645', 'colon'), '06:45');
+  assert.equal(F.formatTime('645', 'dot'), '06.45');
+  assert.equal(F.formatTime('6,45', 'colon'), '06:45');
+  assert.equal(F.formatTime('12345', 'colon'), null);
+  assert.equal(F.formatTime('6.5', 'colon'), null);
+});
