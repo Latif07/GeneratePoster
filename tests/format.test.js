@@ -54,3 +54,8 @@ test('formatTime accepts HHMM and comma so phone number keypads work', () => {
   assert.equal(F.formatTime('12345', 'colon'), null);
   assert.equal(F.formatTime('6.5', 'colon'), null);
 });
+
+test('fileNameFor takes an optional slug and keeps the old default', () => {
+  assert.equal(F.fileNameFor('2026-11-29', 'kermes'), 'kermes-2026-11-29.png');
+  assert.equal(F.fileNameFor('2026-11-29'), 'sabah-namazi-2026-11-29.png');
+});

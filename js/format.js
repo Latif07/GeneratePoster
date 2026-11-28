@@ -23,8 +23,8 @@
     return { dayName, dayUpper: upper(dayName), dateUpper: d + ' ' + upper(MONTHS[mo - 1]) + ' ' + y };
   }
 
-  function fileNameFor(iso) {
-    return 'sabah-namazi-' + iso + '.png';
+  function fileNameFor(iso, slug) {
+    return (slug || 'sabah-namazi') + '-' + iso + '.png';
   }
 
   function escapeHtml(s) {
