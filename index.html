@@ -26,8 +26,59 @@
       <div id="cards" class="cards"></div>
     </div>
 
+    <div class="card" id="themeCard">
+      <h2><span>3</span> Görünüm</h2>
+      <div id="themeCards" class="theme-cards"></div>
+      <p id="themeWarn" class="errors" aria-live="polite" hidden></p>
+      <div class="row gen">
+        <button id="genSimilar" type="button" class="btn ghost">Benzerini üret</button>
+        <button id="genRandom" type="button" class="btn ghost">Şaşırt beni</button>
+        <button id="themeReset" type="button" class="btn ghost">Varsayılana dön</button>
+      </div>
+      <details id="editBox" class="custom">
+        <summary>Görünümü düzenle</summary>
+        <div class="colors">
+          <label>Zemin<input type="color" data-role="bg"></label>
+          <label>Ana renk<input type="color" data-role="primary"></label>
+          <label>Vurgu<input type="color" data-role="accent"></label>
+          <label>Bakır<input type="color" data-role="bronze"></label>
+          <label>Yazı<input type="color" data-role="ink"></label>
+          <label>Kum<input type="color" data-role="sand"></label>
+        </div>
+        <div class="row">
+          <label>Başlık yazısı<select data-font="display"></select></label>
+          <label>Metin yazısı<select data-font="body"></select></label>
+        </div>
+        <div class="row">
+          <label>El yazısı<select data-font="script"></select></label>
+          <label>Arapça yazı<select data-font="arabic"></select></label>
+        </div>
+        <div class="row">
+          <label>Desen<select id="pattern"><option value="star">Yıldız deseni</option><option value="none">Desen yok</option></select></label>
+          <label>Metin boyutu<input id="textScale" type="range" min="90" max="105" step="1" value="100"></label>
+        </div>
+        <div id="bgBox" hidden>
+          <label>Arka plan fotoğrafı<input id="bgPhoto" type="file" accept="image/*"></label>
+          <label>Koyulaştırma<input id="bgDim" type="range" min="35" max="80" step="1" value="50"></label>
+          <button id="bgClear" type="button" class="btn ghost">Fotoğrafı kaldır</button>
+          <p id="bgMsg" class="note" hidden></p>
+          <p class="note">Fotoğraf yalnızca bu oturumda geçerlidir, tasarımla birlikte kaydedilmez.</p>
+        </div>
+      </details>
+      <div class="row save-row">
+        <input id="themeName" type="text" maxlength="30" placeholder="Bu görünüme bir ad verin" autocomplete="off">
+        <button id="themeSave" type="button" class="btn ghost">Kaydet</button>
+      </div>
+      <p id="themeMsg" class="note" hidden></p>
+      <ul id="savedThemes" class="saved"></ul>
+      <div class="row">
+        <button id="themeExport" type="button" class="btn ghost">Dışa aktar (.json)</button>
+        <label class="btn ghost filebtn">İçe aktar<input id="themeImport" type="file" accept=".json,application/json" hidden></label>
+      </div>
+    </div>
+
     <div class="card">
-      <h2><span>3</span> Ayet / hadis seç <small id="selCount">0/1</small></h2>
+      <h2><span>4</span> Ayet / hadis seç <small id="selCount">0/1</small></h2>
       <p class="note" id="selHint"></p>
       <p class="note">Listedeki metinler yayından önce hocanız tarafından kontrol edilmelidir.</p>
       <div class="row">
@@ -35,7 +86,7 @@
         <select id="typeFilter"><option value="">Hepsi</option><option value="ayet">Ayet</option><option value="hadis">Hadis</option></select>
       </div>
       <div id="items" class="items"></div>
-      <details class="custom">
+      <details class="custom" id="customBox">
         <summary>Kendi ayet/hadisini ekle</summary>
         <div class="row"><label>Tür<select id="cType"><option value="hadis">Hadis</option><option value="ayet">Ayet</option></select></label>
         <label>Kaynak<input id="cSrc" type="text" placeholder="örn. Buhârî, Ezân 34"></label></div>
@@ -47,14 +98,14 @@
     </div>
 
     <div class="card" id="guestBox" hidden>
-      <h2><span>4</span> Özel konuk</h2>
+      <h2><span>5</span> Özel konuk</h2>
       <label>Konuğun adı<input id="guestName" type="text" placeholder="Prof. Dr. Ad Soyad"></label>
       <label>Fotoğraf<input id="guestPhoto" type="file" accept="image/*"></label>
       <p id="photoMsg" class="note" hidden></p>
     </div>
 
     <div class="card">
-      <h2><span id="addrNo">4</span> Adres</h2>
+      <h2><span id="addrNo">5</span> Adres</h2>
       <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
     </div>
   </section>
@@ -76,6 +127,8 @@
 <script src="js/content.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/state.js"></script>
+<script src="js/theme-gen.js"></script>
+<script src="js/theme-store.js"></script>
 <script src="js/photo.js"></script>
 <script src="js/export.js"></script>
 <script src="js/templates/registry.js"></script>

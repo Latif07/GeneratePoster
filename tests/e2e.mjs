@@ -51,7 +51,7 @@ async function run(label, url) {
   await p.click('.tpl-card[data-id="sade"]');
   check(label + ': switching to a one-text template trims the selection', (await p.textContent('#selCount')) === '1/1');
   await p.click('.tpl-card[data-id="ayetli"]');
-  await p.click('.custom summary');
+  await p.click('#customBox summary');
   await p.fill('#cTr', 'Deneme hadisi'); await p.fill('#cSrc', 'Kaynak');
   await p.click('#cAdd');
   check(label + ': custom item appears', (await p.locator('.item input[data-id^="custom-"]').count()) === 1);

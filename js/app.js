@@ -1,5 +1,5 @@
 (function () {
-  const P = window.Poster, F = P.format;
+  const P = window.Poster, F = P.format, TH = P.theme, G = P.themeGen;
   const $ = (s) => document.querySelector(s);
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -12,11 +12,16 @@
   let tplId = store.get('poster.tpl', 'sade');
   if (!P.getTemplate(tplId)) tplId = 'sade';
   let lastState = null;
+  let themeStore;
+  try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
+  let theme = themeStore.current() || TH.DEFAULT_THEME;
+  let bgPhotoUrl = null, bgDim = 0.5;   // arka plan fotoğrafı oturumluktur, temaya kaydedilmez
 
   const allContent = () => P.content.mergeCustom(P.content.CONTENT, customItems);
   const formValues = () => ({
     date: $('#date').value, time: $('#time').value, itemIds: selected,
-    guestName: $('#guestName').value, guestPhotoUrl: photoUrl, address: $('#address').value, content: allContent()
+    guestName: $('#guestName').value, guestPhotoUrl: photoUrl, address: $('#address').value, content: allContent(),
+    theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim
   });
   const esc = F.escapeHtml;
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
@@ -53,7 +58,9 @@
 
     const t = P.getTemplate(tplId);
     $('#guestBox').hidden = !t.guest;
-    $('#addrNo').textContent = t.guest ? '5' : '4';
+    $('#addrNo').textContent = t.guest ? '6' : '5';
+    $('#bgBox').hidden = !t.bgPhoto;
+    renderThemeState();
     const prev = $('#preview');
     prev.classList.toggle('dim', !r.ok);
     $('#scaler').innerHTML = t.render(state);
@@ -77,14 +84,134 @@
 
   function setPhotoMsg(msg) { const m = $('#photoMsg'); m.hidden = !msg; m.textContent = msg || ''; }
 
+
+  // ---------- Görünüm (tema) ----------
+  const dots = (t) => ['bg', 'primary', 'accent', 'bronze'].map((k) => '<i style="background:' + esc(t.colors[k]) + '"></i>').join('');
+
+  function buildThemeCards() {
+    $('#themeCards').innerHTML = TH.PRESETS.map((p) =>
+      '<button type="button" class="theme-card" data-id="' + esc(p.id) + '" aria-pressed="false"><span class="dots">' + dots(p) + '</span><span>' + esc(p.name) + '</span></button>').join('');
+    Object.keys(TH.FONT_OPTIONS).forEach((g) => {
+      $('select[data-font="' + g + '"]').innerHTML = TH.FONT_OPTIONS[g].map((f) => '<option value="' + esc(f.id) + '">' + esc(f.label) + '</option>').join('');
+    });
+  }
+
+  function renderSaved() {
+    const list = themeStore.list();
+    $('#savedThemes').innerHTML = list.map((t) =>
+      '<li><button type="button" class="pick" data-theme-id="' + esc(t.id) + '"><span class="dots">' + dots(t) + '</span><span>' + esc(t.name) + '</span></button>' +
+      '<button type="button" data-del-theme="' + esc(t.id) + '" aria-label="Bu görünümü sil" title="Sil">✕</button></li>').join('');
+  }
+
+  // Kontrolleri temaya göre eşitle (yalnızca tema değişince; kullanıcı yazarken değil)
+  function syncThemeControls() {
+    document.querySelectorAll('input[data-role]').forEach((i) => { i.value = theme.colors[i.dataset.role]; });
+    document.querySelectorAll('select[data-font]').forEach((s) => { s.value = theme.fonts[s.dataset.font]; });
+    $('#pattern').value = theme.pattern;
+    $('#textScale').value = String(Math.round(theme.textScale * 100));
+    $('#bgDim').value = String(Math.round(bgDim * 100));
+  }
+
+  function renderThemeState() {
+    document.querySelectorAll('.theme-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === theme.id)));
+    const warns = TH.checkReadable(theme);
+    const w = $('#themeWarn');
+    w.hidden = !warns.length;
+    w.innerHTML = warns.length ? '<li>Yazı bazı yerlerde zor okunabilir:</li>' + warns.map((m) => '<li>' + esc(m) + '</li>').join('') : '';
+  }
+
+  function setTheme(t) {
+    theme = TH.validateTheme(t);
+    themeStore.setCurrent(theme);
+    syncThemeControls();
+    renderAll();
+  }
+  // Kullanıcı düzenlemesi: kayıtlı ("k-") tema aynı kimlikle kalır (Kaydet üzerine yazar), diğerleri "ozel" olur
+  function editTheme(fn) {
+    const next = fn(theme);
+    theme = TH.validateTheme({ ...next, id: theme.id.startsWith('k-') ? theme.id : 'ozel' });
+    themeStore.setCurrent(theme);
+    renderAll();
+  }
+  function themeMsg(text) { const m = $('#themeMsg'); m.hidden = !text; m.textContent = text || ''; }
+  function bgMsg(text) { const m = $('#bgMsg'); m.hidden = !text; m.textContent = text || ''; }
+  const download = (blob, name) => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+
+  function wireTheme() {
+    $('#themeCards').addEventListener('click', (e) => {
+      const c = e.target.closest('.theme-card'); if (!c) return;
+      setTheme(TH.PRESETS.find((p) => p.id === c.dataset.id));
+    });
+    document.querySelectorAll('input[data-role]').forEach((i) => i.addEventListener('input', () => {
+      editTheme((t) => TH.applyMainColors(t, { [i.dataset.role]: i.value }));
+    }));
+    document.querySelectorAll('select[data-font]').forEach((sel) => sel.addEventListener('change', () => {
+      editTheme((t) => ({ ...t, fonts: { ...t.fonts, [sel.dataset.font]: sel.value } }));
+    }));
+    $('#pattern').addEventListener('change', () => editTheme((t) => ({ ...t, pattern: $('#pattern').value })));
+    $('#textScale').addEventListener('input', () => editTheme((t) => ({ ...t, textScale: Number($('#textScale').value) / 100 })));
+    $('#genSimilar').addEventListener('click', () => setTheme(G.generateTheme(G.randomSeed(), theme)));
+    $('#genRandom').addEventListener('click', () => setTheme(G.generateTheme(G.randomSeed())));
+    $('#themeReset').addEventListener('click', () => setTheme(TH.DEFAULT_THEME));
+
+    $('#themeSave').addEventListener('click', () => {
+      const r = themeStore.save({ ...theme, name: $('#themeName').value });
+      if (!r.ok) { themeMsg(r.error); return; }
+      theme = r.theme; themeStore.setCurrent(theme);
+      themeMsg('Kaydedildi: ' + theme.name);
+      renderSaved(); renderAll();
+    });
+    $('#savedThemes').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-theme]');
+      if (del) { themeStore.remove(del.dataset.delTheme); renderSaved(); return; }
+      const pick = e.target.closest('[data-theme-id]');
+      if (pick) { const t = themeStore.list().find((x) => x.id === pick.dataset.themeId); if (t) setTheme(t); }
+    });
+    $('#themeExport').addEventListener('click', () => {
+      const list = themeStore.list();
+      download(new Blob([P.themeStore.exportThemes(list.length ? list : [theme])], { type: 'application/json' }), 'sabah-poster-temalari.json');
+    });
+    $('#themeImport').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      let text = ''; try { text = await f.text(); } catch (err) { /* boş metin geçersiz sayılır */ }
+      e.target.value = '';
+      const r = P.themeStore.importThemes(text);
+      if (r.error) { themeMsg(r.error); return; }
+      let added = 0, err = '';
+      r.themes.forEach((t) => { const s = themeStore.save({ ...t, id: 'imp' }); if (s.ok) added++; else err = s.error; });
+      themeMsg(added + ' görünüm içe aktarıldı.' + (err ? ' ' + err : ''));
+      renderSaved();
+    });
+
+    $('#bgPhoto').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      try {
+        const url = await P.photo.downscaleImage(f, 1600);
+        bgPhotoUrl = url; bgMsg('');
+        bgDim = P.photo.suggestDim(await P.photo.averageLuminance(url));
+        $('#bgDim').value = String(Math.round(bgDim * 100));
+      } catch (err) { e.target.value = ''; bgMsg(err && /resim/.test(err.message) ? err.message : 'Bu dosya resim olarak açılamadı. JPG veya PNG deneyin.'); }
+      renderAll();
+    });
+    $('#bgDim').addEventListener('input', () => { bgDim = Number($('#bgDim').value) / 100; renderAll(); });
+    $('#bgClear').addEventListener('click', () => { bgPhotoUrl = null; $('#bgPhoto').value = ''; bgMsg(''); renderAll(); });
+  }
+
   function init() {
     $('#date').value = F.nextSunday(new Date());
     const saved = store.get('poster.form', {});
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
     buildCards();
+    buildThemeCards();
+    syncThemeControls();
+    renderSaved();
     renderItems();
     renderAll();
+    wireTheme();
 
     $('#cards').addEventListener('click', (e) => {
       const c = e.target.closest('.tpl-card'); if (!c) return;

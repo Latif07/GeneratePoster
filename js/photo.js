@@ -12,7 +12,22 @@
     if (bmp.close) bmp.close();
     return c.toDataURL('image/jpeg', 0.9);
   }
-  const api = { downscaleImage };
+  // Fotoğrafın ortalama parlaklığı (0 siyah – 1 beyaz)
+  async function averageLuminance(dataUrl) {
+    const img = new Image(); img.src = dataUrl; await img.decode();
+    const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, 16, 16);
+    const d = x.getImageData(0, 0, 16, 16).data; let sum = 0;
+    for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    return sum / (d.length / 4) / 255;
+  }
+  // Koyu fotoğraf daha çok koyulaştırma (açık zemin katmanı) ister: 0.35–0.8
+  function suggestDim(lum) {
+    if (!Number.isFinite(lum)) return 0.5;
+    return Math.min(0.8, Math.max(0.35, 0.85 - 0.5 * lum));
+  }
+
+  const api = { downscaleImage, averageLuminance, suggestDim };
   if (typeof module !== 'undefined') module.exports = api;
   else (window.Poster = window.Poster || {}).photo = api;
 })();
