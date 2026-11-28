@@ -159,13 +159,14 @@
       '<div class="slot">' + (r.label ? '<span class="s-label">' + e(r.label) + '</span>' : '') +
       '<b class="s-time">' + e(style === 'dot' ? r.timeDot : r.timeColon) + '</b>' +
       (r.place ? '<span class="s-place">' + e(r.place) + '</span>' : '') + '</div>').join('');
-    return '<div class="slots n-' + Math.min(3, Math.max(1, s.slots.length)) + '">' + rows + '</div>';
+    const range = s.slots.some((r) => r.timeColon.indexOf('–') >= 0) ? ' r' : '';
+    return '<div class="slots n-' + Math.min(3, Math.max(1, s.slots.length)) + range + '">' + rows + '</div>';
   }
 
   // Madde listesi ve/veya açıklama (ikisi de yoksa boş)
   function notesBlock(s) {
     let h = '';
-    if (s.notes && s.notes.length) h += '<ul class="notes">' + s.notes.map((n) => '<li>' + e(n) + '</li>').join('') + '</ul>';
+    if (s.notes && s.notes.length) h += '<ul class="notes' + (s.notes.length > 4 ? ' many' : '') + '">' + s.notes.map((n) => '<li>' + e(n) + '</li>').join('') + '</ul>';
     if (s.description) h += '<p class="desc">' + e(s.description) + '</p>';
     return h;
   }

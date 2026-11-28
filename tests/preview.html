@@ -3,7 +3,7 @@
 <body style="margin:0"><div id="stage"></div>
 <script src="js/format.js"></script><script src="js/content.js"></script><script src="js/theme.js"></script><script src="js/state.js"></script>
 <script src="js/templates/registry.js"></script><script src="js/templates/parts.js"></script>
-<script src="js/photo.js"></script><script src="js/templates/sade.js"></script><script src="js/templates/ayetli.js"></script><script src="js/templates/siluet-serit.js"></script><script src="js/templates/siluet-hap.js"></script><script src="js/templates/konuklu.js"></script>
+<script src="js/photo.js"></script><script src="js/types.js"></script><script src="js/templates/sade.js"></script><script src="js/templates/ayetli.js"></script><script src="js/templates/siluet-serit.js"></script><script src="js/templates/siluet-hap.js"></script><script src="js/templates/konuklu.js"></script><script src="js/templates/ev-parts.js"></script><script src="js/templates/ev-cerceve.js"></script><script src="js/templates/ev-kemer.js"></script><script src="js/templates/ev-serit.js"></script>
 <script>
   // Geliştirme önizlemesi: preview.html?tpl=sade&date=2026-10-25&time=7:00&ids=a,b&guest=Ad
   const q = new URLSearchParams(location.search);
@@ -11,5 +11,13 @@
   const preset = Poster.theme.PRESETS.find((p) => p.id === q.get('theme')) || Poster.theme.DEFAULT_THEME;
   const theme = { ...preset, textScale: Number(q.get('scale')) || preset.textScale };
   const r = Poster.buildState({ theme, date: q.get('date') || '2026-10-25', time: q.get('time') || '06:45', itemIds: (q.get('ids') || '').split(',').filter(Boolean), guestName: q.get('guest') || '', address: '197–205 High Street, Ponders End, EN3 4DZ' });
-  document.getElementById('stage').innerHTML = Poster.getTemplate(q.get('tpl') || 'sade').render(r.state);
+  // ev=<json {type, values, ctx}> verilirse etkinlik durumu kurulur (tpl=ev-cerceve|ev-kemer|ev-serit)
+  let state = r.state;
+  if (q.get('ev')) {
+    const o = JSON.parse(q.get('ev'));
+    const er = Poster.types.buildEventState(o.type, o.values, { theme, address: '197–205 High Street, Ponders End, EN3 4DZ', ...(o.ctx || {}) });
+    if (!er.ok) throw new Error(er.errors.join(' | '));
+    state = er.state;
+  }
+  document.getElementById('stage').innerHTML = Poster.getTemplate(q.get('tpl') || 'sade').render(state);
 </script>

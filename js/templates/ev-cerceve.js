@@ -1,0 +1,25 @@
+(function () {
+  const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
+  const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const EV = isNode ? require('./ev-parts.js') : window.Poster.ev;
+  const F = isNode ? require('../format.js') : window.Poster.format;
+
+  const T = {
+    id: 'ev-cerceve',
+    name: 'Çerçeveli',
+    size: { w: 1414, h: 2000 },
+    types: ['bayram', 'bayramlasma', 'kermes', 'etkinlik'],
+    bgPhoto: true,
+    render(s) {
+      return '<div class="poster tpl-ev tpl-ev-cerceve" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
+        '<div class="frame-outer"></div><div class="frame-inner"></div>' +
+        '<div class="top">' + P.domeIcon() + '<div class="eyebrow">' + P.MERKEZ + '</div>' +
+        EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
+        '<div class="body">' + P.slotsBlock(s, 'colon') + EV.noteBox(s) + EV.extras(s, false) + '</div>' +
+        '<div class="invite">' + (s.tebrik ? F.escapeHtml(s.tebrik) : 'TÜM CEMAATİMİZ DAVETLİDİR') + '</div>' +
+        P.footerStrip() + '</div>';
+    }
+  };
+  if (isNode) module.exports = T;
+  else window.Poster.templates.push(T);
+})();

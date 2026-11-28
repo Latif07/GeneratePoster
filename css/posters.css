@@ -38,9 +38,9 @@
 .tpl-ayetli .extra.len-s .x-text { font-size: calc(34px * var(--ts, 1)); }
 .tpl-ayetli .extra .q-src { margin-top: 12px; font-size: 26px; color: var(--ink-soft); }
 .tpl-sade .invite, .tpl-ayetli .invite { position: absolute; left: 0; right: 0; top: 1672px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: .16em; color: var(--primary-text); }
-.tpl-sade .footer-strip, .tpl-ayetli .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 66px; }
-.tpl-sade .foot-left, .tpl-ayetli .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 25px; font-weight: 500; color: #4a5a55; }
-.tpl-sade .foot-logo, .tpl-ayetli .foot-logo { height: 84px; width: auto; display: block; }
+.tpl-sade .footer-strip, .tpl-ayetli .footer-strip, .tpl-ev-cerceve .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 66px; }
+.tpl-sade .foot-left, .tpl-ayetli .foot-left, .tpl-ev-cerceve .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 25px; font-weight: 500; color: #4a5a55; }
+.tpl-sade .foot-logo, .tpl-ayetli .foot-logo, .tpl-ev-cerceve .foot-logo { height: 84px; width: auto; display: block; }
 
 /* ---- Kemerli şablonlar (siluet-serit, siluet-hap, konuklu) ---- */
 .tpl-siluet, .tpl-konuklu { background-color: var(--bg); background-image: var(--pattern); }
@@ -120,3 +120,104 @@
 /* Arka plan fotoğrafı (yalnızca sade ve ayetli): fotoğraf + zemin renginde koyulaştırma katmanı, çerçevenin ve metinlerin altında */
 .tpl-sade .bg-photo, .tpl-ayetli .bg-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .tpl-sade .bg-dim, .tpl-ayetli .bg-dim { position: absolute; inset: 0; background: var(--paper); }
+
+/* ---- Etkinlik düzenleri (ev-cerceve, ev-kemer, ev-serit): bayram namazı, bayramlaşma, kermes, ekstra etkinlik ---- */
+.tpl-ev .title { font-family: var(--f-display); font-weight: 800; line-height: 1.05; color: var(--primary); margin: 10px 0 0; text-wrap: balance; }
+.tpl-ev .script { font-family: var(--f-script); color: var(--bronze); line-height: 1.1; margin: 0; }
+.tpl-ev .bismillah { font-family: var(--f-arabic); line-height: 1.4; color: var(--bronze); margin: 0; }
+.tpl-ev .pill { display: inline-block; border: 2px solid var(--accent); border-radius: 100px; font-weight: 800; letter-spacing: .1em; color: var(--primary); }
+.tpl-ev .merkez { margin: 0; font-weight: 800; letter-spacing: .26em; padding-left: .26em; color: var(--primary); }
+
+.tpl-ev .slots { width: 100%; display: flex; justify-content: center; gap: 48px; text-align: center; }
+.tpl-ev .slot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.tpl-ev .s-label { font-weight: 800; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); }
+.tpl-ev .s-time { font-weight: 800; line-height: 1; color: var(--ink); white-space: nowrap; }
+.tpl-ev .s-place { margin-top: 10px; font-weight: 500; font-size: 32px; color: var(--ink-soft); }
+.tpl-ev .n-1 .s-time { font-size: 176px; } .tpl-ev .n-2 .s-time { font-size: 124px; } .tpl-ev .n-3 .s-time { font-size: 88px; }
+.tpl-ev .slots.r { flex-direction: column; gap: 16px; }
+.tpl-ev .slots.r .slot { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 24px; }
+.tpl-ev .slots.r .s-place { margin-top: 0; }
+.tpl-ev .r.n-1 .s-time { font-size: 108px; } .tpl-ev .r.n-2 .s-time { font-size: 76px; } .tpl-ev .r.n-3 .s-time { font-size: 60px; }
+
+.tpl-ev .notes { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 38px; line-height: 1.3; text-align: center; }
+.tpl-ev .notes li + li { margin-top: 6px; }
+.tpl-ev .notes.many { columns: 2; column-gap: 50px; text-align: left; }
+.tpl-ev .notes.many li { break-inside: avoid; }
+.tpl-ev .notes.many li::before { content: '• '; color: var(--accent); }
+.tpl-ev .desc { margin: 0; font-size: 38px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.tpl-ev .notebox { width: 100%; border-radius: 40px; padding: 34px 56px; }
+.tpl-ev .extras { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tpl-ev .badge { display: inline-block; border: 3px solid var(--accent); border-radius: 100px; padding: 6px 34px; font-weight: 800; font-size: 30px; letter-spacing: .14em; }
+.tpl-ev .benefit, .tpl-ev .tebrik { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; text-align: center; }
+.tpl-ev .benefit { font-size: 42px; } .tpl-ev .tebrik { font-size: 44px; }
+
+/* ev-cerceve (A4, çerçeveli) */
+.tpl-ev-cerceve { background: var(--paper); }
+.tpl-ev-cerceve .frame-outer { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 147px; border: 7px solid var(--primary); }
+.tpl-ev-cerceve .frame-inner { position: absolute; left: 64px; top: 64px; right: 64px; bottom: 167px; border: 2px solid var(--accent); }
+.tpl-ev-cerceve .top { position: absolute; left: 0; right: 0; top: 116px; padding: 0 130px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tpl-ev-cerceve .dome { width: 136px; height: 70px; }
+.tpl-ev-cerceve .eyebrow { margin-top: 16px; font-weight: 800; font-size: 26px; letter-spacing: .3em; padding-left: .3em; color: var(--primary-text); }
+.tpl-ev-cerceve .bismillah { font-size: 58px; margin-top: 4px; }
+.tpl-ev-cerceve .tl-l { font-size: 112px; } .tpl-ev-cerceve .tl-m { font-size: 88px; } .tpl-ev-cerceve .tl-s { font-size: 66px; }
+.tpl-ev-cerceve .script { font-size: 92px; margin-top: -4px; }
+.tpl-ev-cerceve .pill { margin-top: 20px; padding: 10px 44px; font-size: 32px; }
+.tpl-ev-cerceve .body { position: absolute; left: 138px; right: 138px; top: 690px; bottom: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+.tpl-ev-cerceve .notebox { background: var(--primary); color: var(--on-primary); }
+.tpl-ev-cerceve .badge { color: var(--primary); }
+.tpl-ev-cerceve .benefit { color: var(--bronze); }
+.tpl-ev-cerceve .invite { position: absolute; left: 0; right: 0; top: 1672px; padding: 0 100px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: .12em; color: var(--primary-text); }
+.tpl-ev-cerceve .bg-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.tpl-ev-cerceve .bg-dim { position: absolute; inset: 0; background: var(--paper); }
+
+/* ev-kemer (kemerli panel + yuvarlak, ana renk zemin) */
+.tpl-ev-kemer { background-color: var(--primary); background-image: var(--pattern); }
+.tpl-ev-kemer .panel { position: absolute; left: 150px; top: 75px; width: 1200px; height: 880px; }
+.tpl-ev-kemer .head { position: absolute; left: 150px; right: 150px; top: 238px; padding: 0 80px; text-align: center; }
+.tpl-ev-kemer .bismillah { font-size: 60px; }
+.tpl-ev-kemer .merkez { font-size: 25px; }
+.tpl-ev-kemer .tl-l { font-size: 110px; } .tpl-ev-kemer .tl-m { font-size: 84px; } .tpl-ev-kemer .tl-s { font-size: 62px; }
+.tpl-ev-kemer .script { font-size: 92px; margin-top: -4px; }
+.tpl-ev-kemer .pill { margin-top: 18px; padding: 8px 40px; font-size: 29px; }
+.tpl-ev-kemer .photo-ring { position: absolute; left: 590px; top: 790px; width: 320px; height: 320px; border-radius: 50%; background: var(--primary); }
+.tpl-ev-kemer .photo { position: absolute; inset: 20px; border-radius: 50%; overflow: hidden; background: var(--placeholder); box-shadow: 0 0 0 5px var(--sand); }
+.tpl-ev-kemer .guest-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tpl-ev-kemer .medallion { width: 100%; height: 100%; display: block; }
+.tpl-ev-kemer .lower { position: absolute; left: 150px; right: 150px; top: 1130px; bottom: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+.tpl-ev-kemer .who-label { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: .3em; padding-left: .3em; color: var(--sand); }
+.tpl-ev-kemer .who-name { margin: 6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 62px; line-height: 1.1; color: var(--on-primary); }
+.tpl-ev-kemer .s-label { color: var(--sand); }
+.tpl-ev-kemer .s-time { color: var(--on-primary); }
+.tpl-ev-kemer .s-place { color: var(--on-primary-soft); }
+.tpl-ev-kemer .n-1 .s-time { font-size: 150px; } .tpl-ev-kemer .n-2 .s-time { font-size: 112px; } .tpl-ev-kemer .n-3 .s-time { font-size: 80px; }
+.tpl-ev-kemer .r.n-1 .s-time { font-size: 100px; } .tpl-ev-kemer .r.n-2 .s-time { font-size: 70px; } .tpl-ev-kemer .r.n-3 .s-time { font-size: 56px; }
+.tpl-ev-kemer .notebox { background: color-mix(in srgb, var(--on-primary) 10%, transparent); color: var(--on-primary); padding: 26px 44px; }
+.tpl-ev-kemer .notes, .tpl-ev-kemer .desc { font-size: 34px; }
+.tpl-ev-kemer .badge { color: var(--on-primary); }
+.tpl-ev-kemer .benefit, .tpl-ev-kemer .tebrik { color: var(--sand); }
+.tpl-ev-kemer .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: var(--sand); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.tpl-ev-kemer .bar strong { font-weight: 800; font-size: 38px; letter-spacing: .06em; color: var(--primary); }
+.tpl-ev-kemer .addr { font-weight: 500; font-size: 30px; color: var(--sand-text); }
+.tpl-ev-kemer .addr span + span::before { content: ', '; }
+
+/* ev-serit (silüetli, krem zemin + alt şerit) */
+.tpl-ev-serit { background-color: var(--bg); background-image: var(--pattern); }
+.tpl-ev-serit .head { position: absolute; left: 0; right: 0; top: 40px; padding: 0 140px; text-align: center; }
+.tpl-ev-serit .bismillah { font-size: 66px; }
+.tpl-ev-serit .merkez { font-size: 27px; margin-top: 34px; }
+.tpl-ev-serit .tl-l { font-size: 148px; } .tpl-ev-serit .tl-m { font-size: 104px; } .tpl-ev-serit .tl-s { font-size: 74px; }
+.tpl-ev-serit .script { font-size: 124px; margin-top: -12px; }
+.tpl-ev-serit .pill { margin-top: 18px; padding: 10px 52px; font-size: 33px; }
+.tpl-ev-serit .arch { position: absolute; left: 470px; top: 700px; width: 560px; height: auto; }
+.tpl-ev-serit .lower { position: absolute; left: 170px; right: 170px; top: 1190px; bottom: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.tpl-ev-serit .s-time { color: var(--primary); }
+.tpl-ev-serit .n-1 .s-time { font-size: 150px; } .tpl-ev-serit .n-2 .s-time { font-size: 112px; } .tpl-ev-serit .n-3 .s-time { font-size: 80px; }
+.tpl-ev-serit .r.n-1 .s-time { font-size: 100px; } .tpl-ev-serit .r.n-2 .s-time { font-size: 70px; } .tpl-ev-serit .r.n-3 .s-time { font-size: 56px; }
+.tpl-ev-serit .notebox { background: var(--primary); color: var(--on-primary); padding: 26px 48px; }
+.tpl-ev-serit .notes, .tpl-ev-serit .desc { font-size: 34px; }
+.tpl-ev-serit .badge { color: var(--primary); }
+.tpl-ev-serit .benefit { color: var(--bronze); } .tpl-ev-serit .tebrik { color: var(--primary); }
+.tpl-ev-serit .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: var(--primary); border-top: 4px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.tpl-ev-serit .bar strong { font-weight: 800; font-size: 42px; letter-spacing: .06em; color: var(--on-primary); }
+.tpl-ev-serit .addr { font-weight: 500; font-size: 34px; color: var(--on-primary-soft); }
+.tpl-ev-serit .addr span + span::before { content: ', '; }
