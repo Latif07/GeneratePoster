@@ -9,9 +9,29 @@
   let selected = [];
   let customItems = store.get('poster.custom', []);
   let photoUrl = null;
-  let tplId = store.get('poster.tpl', 'sade');
-  if (!P.getTemplate(tplId)) tplId = 'sade';
-  let lastState = null;
+  const TY = P.types;
+  const typeOk = (id) => TY.TYPES.some((t) => t.id === id);
+  let typeId = store.get('poster.type', 'sabah'); if (!typeOk(typeId)) typeId = 'sabah';
+  const templatesFor = (id) => P.templates.filter((t) => (t.types || ['sabah']).includes(id));
+  const tplByType = store.get('poster.tplByType', null) || { sabah: store.get('poster.tpl', 'sade') };
+  const pickTpl = (id) => { const list = templatesFor(id); return (list.find((t) => t.id === tplByType[id]) || list[0]).id; };
+  let tplId = pickTpl(typeId);
+  const lastStates = {};
+
+  // Etkinlik türlerinin girdileri (tür başına saklanır); bozuk/eksik kayıt varsayılanla tamamlanır
+  function loadEventValues() {
+    const saved = store.get('poster.events', {}) || {};
+    const out = {};
+    TY.TYPES.filter((t) => t.id !== 'sabah').forEach((t) => {
+      const v = { ...TY.defaultValues(t.id), ...(saved && typeof saved[t.id] === 'object' && saved[t.id] ? saved[t.id] : {}) };
+      if (!Array.isArray(v.slots) || !v.slots.length) v.slots = TY.defaultValues(t.id).slots;
+      v.slots = v.slots.slice(0, t.maxRows).map((r) => ({ label: '', time: '', timeTo: '', place: '', ...(r && typeof r === 'object' ? r : {}) }));
+      if (!v.date) v.date = F.nextSunday(new Date());
+      out[t.id] = v;
+    });
+    return out;
+  }
+  const eventValues = loadEventValues();
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
   let theme = themeStore.current() || TH.DEFAULT_THEME;
@@ -24,6 +44,17 @@
     theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim
   });
   const esc = F.escapeHtml;
+  const eventCtx = () => ({
+    theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim,
+    address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl
+  });
+  const buildCurrent = () => (typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
+  function fallbackState() {
+    if (typeId === 'sabah') return P.buildState({ date: F.nextSunday(new Date()), time: '06:45', itemIds: [], address: $('#address').value }).state;
+    const v = { ...TY.defaultValues(typeId), date: F.nextSunday(new Date()), slots: [{ time: '06:45' }] };
+    if (!v.title) v.title = 'Etkinlik başlığı';
+    return TY.buildEventState(typeId, v, eventCtx()).state;
+  }
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
 
   function renderItems() {
@@ -48,17 +79,19 @@
   }
 
   function renderAll() {
-    const r = P.buildState(formValues());
+    const r = buildCurrent();
     const errs = $('#errors');
     errs.hidden = r.ok;
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
     $('#download').disabled = !r.ok;
-    if (r.ok) lastState = r.state;
-    const state = r.ok ? r.state : (lastState || P.buildState({ date: F.nextSunday(new Date()), time: '06:45', itemIds: [], address: $('#address').value }).state);
+    if (r.ok) lastStates[typeId] = r.state;
+    const state = r.ok ? r.state : (lastStates[typeId] || fallbackState());
 
-    const t = P.getTemplate(tplId);
-    $('#guestBox').hidden = !t.guest;
-    $('#addrNo').textContent = t.guest ? '6' : '5';
+    const t = P.getTemplate(tplId), T = TY.getType(typeId);
+    $('#dateTimeCard').hidden = typeId !== 'sabah';
+    $('#itemsCard').hidden = typeId !== 'sabah';
+    $('#eventCard').hidden = typeId === 'sabah';
+    $('#guestBox').hidden = !(typeId === 'sabah' ? t.guest : T.guest);
     $('#bgBox').hidden = !t.bgPhoto;
     renderThemeState();
     const prev = $('#preview');
@@ -68,7 +101,7 @@
     $('#scaler').style.transform = 'scale(' + k + ')';
     prev.style.height = Math.round(t.size.h * k) + 'px';
 
-    P.templates.forEach((tp) => {
+    templatesFor(typeId).forEach((tp) => {
       const card = document.querySelector('.tpl-card[data-id="' + tp.id + '"]');
       if (!card) return;
       card.setAttribute('aria-pressed', String(tp.id === tplId));
@@ -78,12 +111,68 @@
   }
 
   function buildCards() {
-    $('#cards').innerHTML = P.templates.map((t) =>
+    $('#cards').innerHTML = templatesFor(typeId).map((t) =>
       '<button type="button" class="tpl-card" data-id="' + t.id + '" aria-pressed="false"><div class="thumb"></div><span>' + esc(t.name) + '</span></button>').join('');
   }
 
   function setPhotoMsg(msg) { const m = $('#photoMsg'); m.hidden = !msg; m.textContent = msg || ''; }
 
+
+
+  // ---------- Poster türü ve etkinlik formu ----------
+  function buildTypeBar() {
+    $('#typeBar').innerHTML = TY.TYPES.map((t) => '<button type="button" class="type-btn" data-type="' + esc(t.id) + '" aria-pressed="' + (t.id === typeId) + '">' + esc(t.label) + '</button>').join('');
+  }
+
+  function renderEventForm() {
+    const T = TY.getType(typeId), box = $('#eventForm');
+    $('#eventTitle').textContent = T.label + ' bilgileri';
+    if (typeId === 'sabah') { box.innerHTML = ''; return; }
+    const v = eventValues[typeId];
+    box.innerHTML = T.fields.map((f) => {
+      const id = 'ev-' + f.key, lab = esc(f.label);
+      if (f.kind === 'select') return '<label>' + lab + '<select id="' + id + '" data-key="' + f.key + '">' + f.options.map((o) => '<option' + (v[f.key] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></label>';
+      if (f.kind === 'date') return '<label>' + lab + '<input type="date" id="' + id + '" data-key="' + f.key + '" value="' + esc(v[f.key]) + '"></label>';
+      if (f.kind === 'textarea' || f.kind === 'lines') return '<label>' + lab + '<textarea id="' + id + '" data-key="' + f.key + '" rows="' + (f.kind === 'lines' ? 4 : 3) + '"' + (f.kind === 'textarea' && f.max ? ' maxlength="' + f.max + '"' : '') + '>' + esc(v[f.key] || '') + '</textarea></label>';
+      if (f.kind === 'checkbox') return '<label class="check-row"><input type="checkbox" id="' + id + '" data-key="' + f.key + '"' + (v[f.key] ? ' checked' : '') + '> ' + lab + '</label>';
+      if (f.kind === 'slots') {
+        const rows = v.slots.map((r, i) =>
+          '<div class="slot-row' + (T.range ? '' : ' no-range') + '">' +
+          '<input type="text" data-f="label" maxlength="24" placeholder="Etiket (örn. 1. namaz)" value="' + esc(r.label) + '">' +
+          '<input type="text" data-f="time" inputmode="decimal" maxlength="6" placeholder="' + (T.range ? 'Başlangıç' : '06:45') + '" value="' + esc(r.time) + '">' +
+          (T.range ? '<input type="text" data-f="timeTo" inputmode="decimal" maxlength="6" placeholder="Bitiş" value="' + esc(r.timeTo) + '">' : '') +
+          '<input type="text" data-f="place" maxlength="60" placeholder="Yer (isteğe bağlı)" value="' + esc(r.place) + '">' +
+          (v.slots.length > 1 ? '<button type="button" data-del-slot="' + i + '" aria-label="Bu satırı sil" title="Sil">✕</button>' : '') + '</div>').join('');
+        return '<div class="slots-edit"><p class="note">' + esc(f.label) + (f.hint ? ' — ' + esc(f.hint) : '') + '</p><div id="evSlots">' + rows + '</div>' +
+          '<button type="button" id="addSlot" class="btn ghost"' + (v.slots.length >= T.maxRows ? ' hidden' : '') + '>+ Satır ekle</button></div>';
+      }
+      return '<label>' + lab + '<input type="text" id="' + id + '" data-key="' + f.key + '"' + (f.max ? ' maxlength="' + f.max + '"' : '') + ' value="' + esc(v[f.key] || '') + '"></label>';
+    }).join('');
+  }
+
+  // Form alanlarını eventValues'a oku (yazarken formu yeniden çizmeden)
+  function readEventForm() {
+    const T = TY.getType(typeId), v = eventValues[typeId];
+    T.fields.forEach((f) => {
+      if (f.kind === 'slots') {
+        v.slots = [...document.querySelectorAll('#evSlots .slot-row')].map((row) => {
+          const g = (k) => { const e = row.querySelector('[data-f="' + k + '"]'); return e ? e.value : ''; };
+          return { label: g('label'), time: g('time'), timeTo: g('timeTo'), place: g('place') };
+        });
+        return;
+      }
+      const el = $('#ev-' + f.key); if (!el) return;
+      v[f.key] = f.kind === 'checkbox' ? el.checked : el.value;
+    });
+    store.set('poster.events', eventValues);
+  }
+
+  function setType(id) {
+    if (!typeOk(id)) return;
+    typeId = id; store.set('poster.type', id);
+    tplId = pickTpl(id);
+    buildTypeBar(); buildCards(); renderEventForm(); renderItems(); renderAll();
+  }
 
   // ---------- Görünüm (tema) ----------
   const dots = (t) => ['bg', 'primary', 'accent', 'bronze'].map((k) => '<i style="background:' + esc(t.colors[k]) + '"></i>').join('');
@@ -208,7 +297,9 @@
     const saved = store.get('poster.form', {});
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
+    buildTypeBar();
     buildCards();
+    renderEventForm();
     buildThemeCards();
     syncThemeControls();
     renderSaved();
@@ -216,9 +307,18 @@
     renderAll();
     wireTheme();
 
+    $('#typeBar').addEventListener('click', (e) => { const b = e.target.closest('.type-btn'); if (b) setType(b.dataset.type); });
+    const evForm = $('#eventForm');
+    ['input', 'change'].forEach((ev) => evForm.addEventListener(ev, () => { readEventForm(); renderAll(); }));
+    evForm.addEventListener('click', (e) => {
+      const T = TY.getType(typeId), v = eventValues[typeId];
+      if (e.target.closest('#addSlot')) { readEventForm(); if (v.slots.length < T.maxRows) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); return; }
+      const del = e.target.closest('[data-del-slot]');
+      if (del) { readEventForm(); v.slots.splice(Number(del.dataset.delSlot), 1); if (!v.slots.length) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); }
+    });
     $('#cards').addEventListener('click', (e) => {
       const c = e.target.closest('.tpl-card'); if (!c) return;
-      tplId = c.dataset.id; store.set('poster.tpl', tplId);
+      tplId = c.dataset.id; tplByType[typeId] = tplId; store.set('poster.tplByType', tplByType); store.set('poster.tpl', tplByType.sabah || 'sade');
       selected = selected.slice(0, maxN()); renderItems(); renderAll();
     });
     ['#date', '#time', '#guestName', '#address'].forEach((s) => $(s).addEventListener('input', () => {
@@ -262,13 +362,13 @@
     window.addEventListener('resize', renderAll);
 
     $('#download').addEventListener('click', async () => {
-      const r = P.buildState(formValues()); if (!r.ok) return;
-      const t = P.getTemplate(tplId), btn = $('#download'), label = btn.textContent;
+      const r = buildCurrent(); if (!r.ok) return;
+      const t = P.getTemplate(tplId), T = TY.getType(typeId), btn = $('#download'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
       try {
         const blob = await P.exportPng(t.render(r.state), { width: t.size.w, height: t.size.h, pixelRatio: $('#hq').checked ? 2 : 1 });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = F.fileNameFor($('#date').value);
+        a.href = URL.createObjectURL(blob); a.download = F.fileNameFor(typeId === 'sabah' ? $('#date').value : eventValues[typeId].date, T.slug);
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       } catch (err) {

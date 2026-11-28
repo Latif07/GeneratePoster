@@ -72,3 +72,21 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
 .row.gen > * { flex: 1 1 110px; }
 .filebtn input[type=file] { display: none; }
 .filebtn { display: flex; align-items: center; justify-content: center; }
+
+/* Poster türü + etkinlik formu */
+.controls { counter-reset: step; }
+.card:not([hidden]) > h2 > span.n::before { counter-increment: step; content: counter(step); }
+.type-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.type-btn { border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 14px; padding: 12px 8px; cursor: pointer; }
+.type-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.slot-row { display: grid; grid-template-columns: minmax(0, 1fr) 88px 88px minmax(0, 1.3fr) auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+.slot-row.no-range { grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1.3fr) auto; }
+.slot-row input { margin-top: 0; min-width: 0; }
+.slot-row [data-del-slot] { border: 0; background: transparent; color: #8a1f17; font-size: 16px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+.slot-row [data-del-slot]:hover { background: #fdecea; }
+.check-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.check-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+@media (max-width: 560px) {
+  .slot-row, .slot-row.no-range { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .slot-row [data-f="place"], .slot-row [data-f="label"] { grid-column: 1 / -1; }
+}
