@@ -13,7 +13,7 @@
       const title = s.dayName + ' Sabah Namazı';
       const long = title.length > 19 ? ' title-long' : '';
       const box = item ? '<div class="quote ' + (item.tr.length > 200 ? 'q-tall' : '') + '">' + P.quoteInner(item, false) + '</div>' : '';
-      return '<div class="poster tpl-sade" style="width:1414px;height:2000px">' +
+      return '<div class="poster tpl-sade" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
         '<div class="frame-outer"></div><div class="frame-inner"></div>' +
         '<div class="top">' + P.domeIcon() +
         '<div class="eyebrow">CEMAATLE</div>' +

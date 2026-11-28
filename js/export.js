@@ -10,7 +10,6 @@
     document.body.appendChild(host);
     try {
       const node = host.firstElementChild;
-      if (E.pattern && /tpl-(siluet|konuklu)/.test(node.className)) node.style.backgroundImage = 'url("' + E.pattern + '")';
       await document.fonts.ready;
       await Promise.all(Array.from(host.querySelectorAll('img')).map((i) => i.decode().catch(() => {})));
       return await window.htmlToImage.toBlob(node, {

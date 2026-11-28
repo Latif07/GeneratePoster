@@ -111,7 +111,8 @@ test('archSvg is inline, themed and has per-poster ids', () => {
   assert.ok(a.startsWith('<svg') && a.includes('var(--primary)') && a.includes('var(--sand)'));
   assert.ok(a.includes('id="a-arch"') && a.includes('url(#a-arch)'));
   assert.ok(b.includes('id="b-arch"') && !a.includes('b-arch'));
-  assert.ok(!/(fill|stroke):#/.test(a), 'no hard-coded theme colours (mask white/black excepted)');
+  assert.ok(!/(fill|stroke):#/.test(a), 'no hard-coded theme colours');
+  assert.ok(!a.includes('<mask') && !a.includes('mask='), 'html-to-image drops svg masks: draw the crescent as a path');
 });
 test('bgPhotoLayers is empty without a photo and escapes the url', () => {
   assert.equal(parts.bgPhotoLayers(stateOf({})), '');
@@ -119,4 +120,30 @@ test('bgPhotoLayers is empty without a photo and escapes the url', () => {
   assert.ok(h.includes('class="bg-photo"') && h.includes('class="bg-dim"'));
   assert.ok(h.includes('&quot;') && !h.includes('x"y'));
   assert.ok(h.includes('opacity:0.6'));
+});
+
+// ---- Task 6: şablonlar temadan beslenir ----
+const allTemplates = () => ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'].map((n) => require('../js/templates/' + n + '.js'));
+test('every template root carries the theme variables in its style', () => {
+  for (const t of allTemplates()) {
+    const h = t.render(stateOf({ itemIds: ['hadis-himaye'] }));
+    assert.ok(/^<div class="poster [^"]*" style="width:\d+px;height:\d+px;--bg:/.test(h), t.id);
+    assert.ok(h.includes('--primary:#0d5c46;'), t.id);
+  }
+});
+test('arch templates draw the mosque inline and konuklu has no hard-coded theme colours', () => {
+  for (const n of ['siluet-serit', 'siluet-hap']) {
+    const h = require('../js/templates/' + n + '.js').render(stateOf({}));
+    assert.ok(!h.includes('<img class="arch"'), n);
+    assert.ok(h.includes('<svg class="arch"'), n);
+  }
+  const k = require('../js/templates/konuklu.js').render(stateOf({ guestName: 'Ali' }));
+  assert.ok(!/(fill|stroke)="#(?!fff|000)/.test(k.replace(/<style[^>]*>[^<]*<\/style>/g, '').replace(/--[a-z-]+:#[0-9a-f]{6};/g, '')));
+  assert.ok(k.includes('var(--bg)') && k.includes('var(--line)') && k.includes('var(--sand)'));
+});
+test('two posters on one page never share svg ids', () => {
+  const s = require('../js/templates/siluet-serit.js');
+  const ids = (h) => [...h.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
+  const a = ids(s.render(stateOf({}))), b = ids(s.render(stateOf({})));
+  assert.ok(a.length > 0 && a.every((x) => !b.includes(x)));
 });

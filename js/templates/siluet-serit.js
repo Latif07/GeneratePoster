@@ -9,11 +9,11 @@
     guest: false,
     maxItems: 1,
     render(s) {
-      return '<div class="poster tpl-siluet tpl-siluet-serit" style="width:1500px;height:2000px">' +
+      return '<div class="poster tpl-siluet tpl-siluet-serit" style="' + P.rootStyle(s, 1500, 2000) + '">' +
         '<div class="head"><p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p><p class="merkez">' + P.MERKEZ + '</p>' +
         '<h1 class="title">Sabah Namazı</h1><p class="script">Buluşması</p>' +
         '<div class="pill"><span>' + s.dateUpper + ' · ' + s.dayUpper + '</span></div></div>' +
-        '<img class="arch" src="assets/arch-mosque.svg" alt="">' +
+        P.archSvg(P.uid()) +
         '<div class="lower"><div class="rule">NAMAZ · ZİKİR · DUA · İKRAM</div>' + P.hadisBlock(s.items[0]) + '</div>' +
         '<div class="bar"><div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div><i></i>' +
         '<div class="where"><strong>' + P.MERKEZ + '</strong><div class="addr">' + P.addressLines(s.address) + '</div></div></div>' +

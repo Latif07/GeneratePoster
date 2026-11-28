@@ -17,7 +17,7 @@
       const ex = extra
         ? '<div class="extra ' + F.lengthClass(extra.tr) + '"><p class="x-text">“' + F.escapeHtml(extra.tr) + '”</p><p class="q-src">(' + F.escapeHtml(extra.source) + ')</p></div>'
         : '';
-      return '<div class="poster tpl-ayetli" style="width:1414px;height:2000px">' +
+      return '<div class="poster tpl-ayetli" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
         '<div class="frame-outer"></div><div class="frame-inner"></div>' +
         '<div class="top">' + P.domeIcon() +
         '<div class="eyebrow">CEMAATLE</div>' +
