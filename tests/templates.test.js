@@ -173,3 +173,46 @@ test('the dome icon uses theme variables, not hard-coded colours', () => {
   assert.ok(d.includes('var(--accent)') && d.includes('var(--primary)'));
   assert.ok(!/#[0-9a-fA-F]{6}/.test(d));
 });
+
+// ---- Poster türleri, Task 2: motifler ve saat bloğu ----
+const TY = require('../js/types.js');
+const evState = (typeId, values, ctx) => TY.buildEventState(typeId, { date: '2026-11-29', slots: [{ time: '6:10' }], ...values }, ctx || {}).state;
+
+test('archFrame wraps arbitrary inner art and archSvg keeps its exact output', () => {
+  const f = parts.archFrame('z', '<circle r="1"/>');
+  assert.ok(f.startsWith('<svg class="arch"') && f.includes('<circle r="1"/>') && f.includes('id="z-arch"') && f.includes('var(--primary)'));
+  assert.ok(parts.archSvg('z').includes('var(--primary-deep)') && parts.archSvg('z').includes('M362.7,104.67'));
+});
+test('every motif is a themed inline svg with unique ids and no masks or hard-coded colours', () => {
+  for (const kind of ['mosque', 'hilal', 'kermes', 'yildiz']) {
+    const a = parts.motifArt(kind, 'u1'), b = parts.motifArt(kind, 'u2');
+    assert.ok(a.startsWith('<svg class="arch"') && a.includes('var(--primary)'), kind);
+    assert.ok(!a.includes('mask') && !/(fill|stroke):#/.test(a) && !/(fill|stroke)="#/.test(a), kind);
+    assert.ok(a.includes('id="u1-arch"') && !a.includes('u2-') && b.includes('id="u2-arch"'), kind);
+    assert.ok(a.length > 600, kind + ' draws something');
+  }
+  assert.notEqual(parts.motifArt('hilal', 'x'), parts.motifArt('kermes', 'x'));
+  assert.equal(parts.motifArt('nope', 'x'), parts.motifArt('mosque', 'x'), 'unknown kind falls back to the mosque');
+});
+test('medallion is a small themed symbol per motif', () => {
+  for (const kind of ['mosque', 'hilal', 'kermes', 'yildiz']) {
+    const m = parts.medallion(kind);
+    assert.ok(m.startsWith('<svg class="medallion"') && m.includes('var(--sand)') && !/#[0-9a-f]{6}/i.test(m), kind);
+  }
+});
+test('slotsBlock: 1/2/3 rows, colon or dot time, optional label and place, escaped', () => {
+  const one = parts.slotsBlock(evState('bayram', {}), 'colon');
+  assert.ok(one.includes('class="slots n-1"') && one.includes('06:10') && !one.includes('s-label') && !one.includes('s-place'));
+  const two = parts.slotsBlock(evState('bayram', { slots: [{ label: '1. namaz', time: '6:10', place: 'Ana salon' }, { time: '7:30' }] }), 'dot');
+  assert.ok(two.includes('n-2') && two.includes('06.10') && two.includes('07.30') && two.includes('1. namaz') && two.includes('Ana salon'));
+  assert.ok(parts.slotsBlock(evState('bayram', { slots: [{ time: '6:00' }, { time: '7:00' }, { time: '8:00' }] }), 'dot').includes('n-3'));
+  const xss = parts.slotsBlock(evState('kermes', { slots: [{ label: '<b>L</b>', time: '10:00', timeTo: '18:00', place: '<i>P</i>' }] }), 'dot');
+  assert.ok(xss.includes('&lt;b&gt;L&lt;/b&gt;') && xss.includes('&lt;i&gt;P&lt;/i&gt;') && !xss.includes('<b>L') && xss.includes('10.00 – 18.00'));
+});
+test('notesBlock: list for notes, paragraph for description, nothing otherwise, escaped', () => {
+  assert.equal(parts.notesBlock(evState('bayram', {})), '');
+  const n = parts.notesBlock(evState('kermes', { notes: 'Pide\n<b>Baklava</b>' }));
+  assert.ok(n.includes('<ul class="notes">') && n.includes('<li>Pide</li>') && n.includes('&lt;b&gt;Baklava'));
+  const d = parts.notesBlock(evState('etkinlik', { title: 'T', description: 'Açıklama & <i>x</i>' }));
+  assert.ok(d.includes('<p class="desc">') && d.includes('Açıklama &amp; &lt;i&gt;x&lt;/i&gt;'));
+});
