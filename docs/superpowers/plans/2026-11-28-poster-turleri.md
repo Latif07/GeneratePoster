@@ -15,7 +15,7 @@
 - Sabah namazı akışı ve 5 tasarımı değişmez: `node tests/golden.mjs check` her görevde geçmeli.
 - Yeni şablonlar tema değişkenlerini kullanır (sabit hex yok; logo yüzeyleri hariç), `rootStyle` ile basılır, satır içi SVG kimlikleri `P.uid()` ile benzersiz.
 - Saat/yer satırı sayısı 1–3; saat biçimi `formatTime` (06:45, 6.10, 0645, 6,45); kermes/etkinlikte saat aralığı (`timeTo`).
-- Sınırlar: başlık ≤40, vurgu kelimesi ≤24, tebrik ≤60, yarar ≤60, açıklama ≤240, yer ≤60, etiket ≤24, not satırı ≤60 (en fazla 8 satır; bayramlaşmada 4).
+- Sınırlar (Task 5'te daraltıldı, düzen testi sonucu): başlık ≤40, vurgu kelimesi ≤24, tebrik ≤50, yarar ≤40, açıklama ≤200, yer ≤40, etiket ≤20, not satırı ≤40 (en fazla 8 satır; bayramlaşmada 4). İçerik yoğunluğuna göre yazılar küçülür (d0/d1/d2).
 - Dosya adı: `<slug>-YYYY-MM-DD.png` (`sabah-namazi`, `bayram-namazi`, `bayramlasma`, `kermes`, `etkinlik`).
 - Boyutlar: A4 düzen 1414×2000, diğerleri 1500×2000; dışa aktarma `exportPng` aynı.
 

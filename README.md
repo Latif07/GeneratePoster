@@ -26,6 +26,16 @@ Tasarım (düzen) ile görünüm (renk, yazı tipi, desen) ayrıdır: 5 düzen �
 - **Arka plan fotoğrafı** yalnızca "Sade" ve "Ayetli" tasarımlarda kullanılır, kaydedilmez (sayfayı yenileyince yeniden yüklenir); koyu fotoğrafta koyulaştırma otomatik artar.
 - Logolu alt şeritler her görünümde beyaz kalır (logolar marka dosyasıdır).
 
+## Poster türleri
+Sayfanın üstünden poster türünü seçin: **Sabah namazı**, **Bayram namazı**, **Bayramlaşma**, **Kermes**, **Ekstra etkinlik**. Türe göre alanlar değişir:
+- **Saat/yer satırları** (bayram namazı en çok 3, bayramlaşma 2, kermes ve etkinlik 3): her satırda etiket (örn. "1. namaz"), saat ve yer. Kermes ve etkinlikte saat aralığı (başlangıç–bitiş). "+ Satır ekle" ile satır eklenir, ✕ ile silinir.
+- **Bayram namazı:** Ramazan/Kurban Bayramı seçimi, bayramın 1. günü, tebrik satırı. **Bayramlaşma:** başlık, program/ikram notları (en çok 4). **Kermes:** "Neler var?" listesi (en çok 8), kimin yararına, "Giriş ücretsiz" rozeti. **Ekstra etkinlik:** serbest başlık, açıklama, isteğe bağlı konuk adı ve fotoğrafı.
+- Dört yeni tür 3 ortak tasarımı kullanır (Çerçeveli, Kemerli, Silüetli); türe göre motif değişir (cami, hilal-yıldız, kermes çadırı ve bayrakları, sekizgen yıldız). Görünüm (renkler, yazı tipleri, düzenleyici) ve arka plan fotoğrafı (Çerçeveli) hepsinde aynı çalışır.
+- Sınırlar: başlık 40, vurgulu kelime 24, etiket 20, yer 40, not satırı 40, tebrik 50, yarar 40, açıklama 200 karakter. İçerik çoksa yazılar otomatik küçülür.
+- Bayram tarihleri hesaplanmaz, tarihi siz girersiniz. Girdileriniz tür başına tarayıcıda saklanır.
+- İndirilen dosya adı: `bayram-namazi-2027-03-09.png`, `kermes-2026-12-12.png` gibi.
+- Yeni tür eklemek: `js/types.js` içine alan listesiyle bir tür tanımı ekleyin; yeni görünüm eklemek için `js/templates/ev-*.js` dosyalarını örnek alın.
+
 ## Önemli: metinlerin kontrolü
 `js/content.js` içindeki ayet ve hadis metinleri hazırlanırken derlenmiştir ve **hepsi `verified: false`** işaretlidir.
 Posterde kullanmadan önce hocanızın/imamınızın Arapça metni, mealini ve kaynağı kontrol etmesini rica ediyoruz.
@@ -50,5 +60,7 @@ node tests/e2e.mjs                # tarayıcı testi (Playwright gerekir)
 node tests/theme.e2e.mjs          # görünüm arayüzü testi
 node tests/layout.e2e.mjs         # tüm düzen × tema × metin boyutu taşma testi
 node tests/golden.mjs check       # eski görünümün bozulmadığı (ekran görüntüsü) testi
+node tests/types.e2e.mjs          # poster türü seçici ve etkinlik formları
+node tests/events-layout.e2e.mjs  # etkinlik düzenleri × tema × en uzun içerik taşma testi
 python3 scripts/build-embedded.py # font/logo değişince
 ```

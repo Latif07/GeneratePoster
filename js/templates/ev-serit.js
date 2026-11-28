@@ -9,7 +9,7 @@
     size: { w: 1500, h: 2000 },
     types: ['bayram', 'bayramlasma', 'kermes', 'etkinlik'],
     render(s) {
-      return '<div class="poster tpl-ev tpl-ev-serit" style="' + P.rootStyle(s, 1500, 2000) + '">' +
+      return '<div class="poster tpl-ev tpl-ev-serit ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">' +
         '<div class="head">' + EV.bismillah(s) + '<p class="merkez">' + P.MERKEZ + '</p>' + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         P.motifArt(s.motif, P.uid()) +
         '<div class="lower">' + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + '</div>' +

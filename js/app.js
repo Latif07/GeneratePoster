@@ -138,10 +138,10 @@
       if (f.kind === 'slots') {
         const rows = v.slots.map((r, i) =>
           '<div class="slot-row' + (T.range ? '' : ' no-range') + '">' +
-          '<input type="text" data-f="label" maxlength="24" placeholder="Etiket (örn. 1. namaz)" value="' + esc(r.label) + '">' +
+          '<input type="text" data-f="label" maxlength="20" placeholder="Etiket (örn. 1. namaz)" value="' + esc(r.label) + '">' +
           '<input type="text" data-f="time" inputmode="decimal" maxlength="6" placeholder="' + (T.range ? 'Başlangıç' : '06:45') + '" value="' + esc(r.time) + '">' +
           (T.range ? '<input type="text" data-f="timeTo" inputmode="decimal" maxlength="6" placeholder="Bitiş" value="' + esc(r.timeTo) + '">' : '') +
-          '<input type="text" data-f="place" maxlength="60" placeholder="Yer (isteğe bağlı)" value="' + esc(r.place) + '">' +
+          '<input type="text" data-f="place" maxlength="40" placeholder="Yer (isteğe bağlı)" value="' + esc(r.place) + '">' +
           (v.slots.length > 1 ? '<button type="button" data-del-slot="' + i + '" aria-label="Bu satırı sil" title="Sil">✕</button>' : '') + '</div>').join('');
         return '<div class="slots-edit"><p class="note">' + esc(f.label) + (f.hint ? ' — ' + esc(f.hint) : '') + '</p><div id="evSlots">' + rows + '</div>' +
           '<button type="button" id="addSlot" class="btn ghost"' + (v.slots.length >= T.maxRows ? ' hidden' : '') + '>+ Satır ekle</button></div>';

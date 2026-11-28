@@ -30,6 +30,11 @@ test('bayram: title from the select, default script and tebrik, two slots', () =
 test('bayram: unknown bayram falls back to the first option', () => {
   assert.equal(ok('bayram', { bayram: 'x', date: D, slots: [{ time: '7:00' }] }).title, 'Ramazan Bayramı');
 });
+test('notes lines are clipped to 40 characters, tebrik to 50 and benefit to 40', () => {
+  assert.equal(ok('bayramlasma', { date: D, slots: [{ time: '10:00' }], notes: 'n'.repeat(90), tebrik: 't'.repeat(90) }).notes[0].length, 40);
+  assert.equal(ok('bayramlasma', { date: D, slots: [{ time: '10:00' }], tebrik: 't'.repeat(90) }).tebrik.length, 50);
+  assert.equal(ok('kermes', { date: D, slots: [{ time: '10:00' }], benefit: 'b'.repeat(90) }).benefit.length, 40);
+});
 test('bayramlasma: defaults, notes capped at 4 lines, empty lines dropped', () => {
   const s = ok('bayramlasma', { date: D, slots: [{ time: '10:00' }], notes: 'a\n\n b \nc\nd\ne\nf' });
   assert.equal(s.title, 'Bayramlaşma'); assert.equal(s.script, 'Buluşması');
@@ -46,7 +51,7 @@ test('kermes: time range, notes up to 8, badge and benefit', () => {
 test('etkinlik: title required, description capped at 240, guest passes through', () => {
   assert.deepEqual(bad('etkinlik', { date: D, slots: [{ time: '19:00' }], title: '  ' }), ['Başlık gerekli.']);
   const s = ok('etkinlik', { title: 'Gençlik Gecesi', date: D, slots: [{ time: '19:00' }], description: 'x'.repeat(300) }, { guestName: 'Ali', guestPhotoUrl: 'data:image/png;base64,AA' });
-  assert.equal(s.description.length, 240); assert.equal(s.guestName, 'Ali'); assert.equal(s.guestPhotoUrl, 'data:image/png;base64,AA');
+  assert.equal(s.description.length, 200); assert.equal(s.guestName, 'Ali'); assert.equal(s.guestPhotoUrl, 'data:image/png;base64,AA');
   assert.equal(s.script, ''); assert.equal(s.motif, 'yildiz');
 });
 test('error messages are exact Turkish strings', () => {
@@ -64,7 +69,7 @@ test('several errors are reported together, date first', () => {
 test('rows beyond maxRows are dropped and long texts are clipped', () => {
   const rows = Array.from({ length: 6 }, (_, i) => ({ time: '0' + (i + 1) + ':00', place: 'p'.repeat(90), label: 'l'.repeat(40) }));
   const s = ok('bayram', { date: D, slots: rows });
-  assert.equal(s.slots.length, 3); assert.equal(s.slots[0].place.length, 60); assert.equal(s.slots[0].label.length, 24);
+  assert.equal(s.slots.length, 3); assert.equal(s.slots[0].place.length, 40); assert.equal(s.slots[0].label.length, 20);
   assert.equal(ok('bayramlasma', { date: D, slots: rows }).slots.length, 2);
   assert.equal(ok('etkinlik', { title: 't'.repeat(80), script: 's'.repeat(50), date: D, slots: [{ time: '19:00' }] }).title.length, 40);
 });

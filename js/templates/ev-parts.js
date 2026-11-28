@@ -20,7 +20,15 @@
     return h ? '<div class="extras">' + h + '</div>' : '';
   }
 
-  const api = { titleClass, bismillah, titleBlock, datePill, noteBox, extras };
+  // İçerik yoğunluğu: çok satır/not/açıklama olan posterlerde yazılar kademeli küçülür (d0 normal, d1 sıkı, d2 çok sıkı)
+  function density(s) {
+    const longRows = s.slots.filter((r) => (r.place || '').length > 22 || (r.label || '').length > 14).length;
+    const w = s.slots.length * 2 + longRows + s.notes.length + Math.ceil((s.description || '').length / 60) +
+      (s.badge ? 1 : 0) + (s.benefit ? 1 : 0) + (s.tebrik ? 1 : 0) + (s.guestName ? 2 : 0);
+    return w <= 9 ? 'd0' : w <= 14 ? 'd1' : 'd2';
+  }
+
+  const api = { density, titleClass, bismillah, titleBlock, datePill, noteBox, extras };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).ev = api;
 })();

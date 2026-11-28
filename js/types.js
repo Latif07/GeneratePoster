@@ -16,7 +16,7 @@
         { key: 'script', kind: 'text', label: 'Vurgulu kelime', def: 'Namazı', max: 24 },
         { key: 'date', kind: 'date', label: 'Bayramın 1. günü' },
         SLOTS('Namaz saatleri', 'Birden fazla saat veya yer varsa satır ekleyin.'),
-        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 60 }
+        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 50 }
       ] },
     { id: 'bayramlasma', label: 'Bayramlaşma', slug: 'bayramlasma', motif: 'hilal', bismillah: true, maxNotes: 4, maxRows: 2, range: false, guest: false,
       fields: [
@@ -24,8 +24,8 @@
         { key: 'script', kind: 'text', label: 'Vurgulu kelime', def: 'Buluşması', max: 24 },
         { key: 'date', kind: 'date', label: 'Tarih' },
         SLOTS('Saat ve yer', 'Birden fazla saat veya yer varsa satır ekleyin.'),
-        { key: 'notes', kind: 'lines', label: 'Program / ikram notları (her satır ayrı, en fazla 4)', max: 4 },
-        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 60 }
+        { key: 'notes', kind: 'lines', label: 'Program / ikram notları (her satır ayrı, en fazla 4; satır ≤40 karakter)', max: 4 },
+        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 50 }
       ] },
     { id: 'kermes', label: 'Kermes', slug: 'kermes', motif: 'kermes', bismillah: false, maxNotes: 8, maxRows: 3, range: true, guest: false,
       fields: [
@@ -33,8 +33,8 @@
         { key: 'script', kind: 'text', label: 'Vurgulu kelime', def: 'Şenliği', max: 24 },
         { key: 'date', kind: 'date', label: 'Tarih' },
         SLOTS('Saat aralığı ve yer', 'Birden fazla gün için satır ekleyin (etiket: Cumartesi gibi).'),
-        { key: 'notes', kind: 'lines', label: 'Neler var? (her satır ayrı, en fazla 8)', max: 8 },
-        { key: 'benefit', kind: 'text', label: 'Kimin yararına (isteğe bağlı)', max: 60 },
+        { key: 'notes', kind: 'lines', label: 'Neler var? (her satır ayrı, en fazla 8; satır ≤40 karakter)', max: 8 },
+        { key: 'benefit', kind: 'text', label: 'Kimin yararına (isteğe bağlı)', max: 40 },
         { key: 'badge', kind: 'checkbox', label: 'Giriş ücretsiz rozeti' }
       ] },
     { id: 'etkinlik', label: 'Ekstra etkinlik', slug: 'etkinlik', motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 3, range: true, guest: true,
@@ -43,7 +43,7 @@
         { key: 'script', kind: 'text', label: 'Vurgulu kelime (isteğe bağlı)', def: '', max: 24 },
         { key: 'date', kind: 'date', label: 'Tarih' },
         SLOTS('Saat ve yer', 'Birden fazla saat veya yer varsa satır ekleyin.'),
-        { key: 'description', kind: 'textarea', label: 'Açıklama (en fazla 240 karakter)', max: 240 }
+        { key: 'description', kind: 'textarea', label: 'Açıklama (en fazla 200 karakter)', max: 200 }
       ] }
   ];
 
@@ -79,7 +79,7 @@
     const slots = [];
     (Array.isArray(v.slots) ? v.slots : []).forEach((row, i) => {
       const r = row || {};
-      const label = clip(r.label, 24), time = clip(r.time, 12), timeTo = T.range ? clip(r.timeTo, 12) : '', place = clip(r.place, 60);
+      const label = clip(r.label, 20), time = clip(r.time, 12), timeTo = T.range ? clip(r.timeTo, 12) : '', place = clip(r.place, 40);
       if (!label && !time && !timeTo && !place) return;
       const n = i + 1;
       if (!time) { errors.push('Saat gerekli (satır ' + n + ').'); return; }
@@ -95,16 +95,16 @@
     if (!slots.length && !errors.some((e) => e.startsWith('Saat'))) errors.push('En az bir saat girin.');
     if (errors.length) return { ok: false, errors };
 
-    const notes = String(v.notes || '').split('\n').map((x) => clip(x, 60)).filter(Boolean).slice(0, T.maxNotes);
+    const notes = String(v.notes || '').split('\n').map((x) => clip(x, 40)).filter(Boolean).slice(0, T.maxNotes);
     return {
       ok: true,
       state: {
         type: T.id, title, script, motif: T.motif, bismillah: T.bismillah,
         dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper,
         slots, notes,
-        description: T.id === 'etkinlik' ? clip(v.description, 240) : '',
-        tebrik: typeof v.tebrik === 'string' ? clip(v.tebrik, 60) : (field('tebrik').def || ''),
-        benefit: T.id === 'kermes' ? clip(v.benefit, 60) : '',
+        description: T.id === 'etkinlik' ? clip(v.description, 200) : '',
+        tebrik: typeof v.tebrik === 'string' ? clip(v.tebrik, 50) : (field('tebrik').def || ''),
+        benefit: T.id === 'kermes' ? clip(v.benefit, 40) : '',
         badge: T.id === 'kermes' && !!v.badge,
         guestName: T.guest ? clip(c.guestName, 60) : '',
         guestPhotoUrl: T.guest ? (c.guestPhotoUrl || null) : null,

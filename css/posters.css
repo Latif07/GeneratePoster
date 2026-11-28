@@ -130,26 +130,26 @@
 
 .tpl-ev .slots { width: 100%; display: flex; justify-content: center; gap: 48px; text-align: center; }
 .tpl-ev .slot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
-.tpl-ev .s-label { font-weight: 800; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); }
+.tpl-ev .s-label { font-weight: 800; font-size: calc(28px * var(--k, 1)); letter-spacing: .12em; text-transform: uppercase; color: var(--primary-text); }
 .tpl-ev .s-time { font-weight: 800; line-height: 1; color: var(--ink); white-space: nowrap; }
-.tpl-ev .s-place { margin-top: 10px; font-weight: 500; font-size: 32px; color: var(--ink-soft); }
-.tpl-ev .n-1 .s-time { font-size: 176px; } .tpl-ev .n-2 .s-time { font-size: 124px; } .tpl-ev .n-3 .s-time { font-size: 88px; }
+.tpl-ev .s-place { margin-top: 10px; font-weight: 500; font-size: calc(32px * var(--k, 1)); color: var(--ink-soft); }
+.tpl-ev .n-1 .s-time { font-size: calc(176px * var(--k, 1)); } .tpl-ev .n-2 .s-time { font-size: calc(124px * var(--k, 1)); } .tpl-ev .n-3 .s-time { font-size: calc(88px * var(--k, 1)); }
 .tpl-ev .slots.r { flex-direction: column; gap: 16px; }
 .tpl-ev .slots.r .slot { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 24px; }
 .tpl-ev .slots.r .s-place { margin-top: 0; }
-.tpl-ev .r.n-1 .s-time { font-size: 108px; } .tpl-ev .r.n-2 .s-time { font-size: 76px; } .tpl-ev .r.n-3 .s-time { font-size: 60px; }
+.tpl-ev .r.n-1 .s-time { font-size: calc(108px * var(--k, 1)); } .tpl-ev .r.n-2 .s-time { font-size: calc(76px * var(--k, 1)); } .tpl-ev .r.n-3 .s-time { font-size: calc(60px * var(--k, 1)); }
 
-.tpl-ev .notes { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 38px; line-height: 1.3; text-align: center; }
+.tpl-ev .notes { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: calc(38px * var(--k, 1)); line-height: 1.3; text-align: center; }
 .tpl-ev .notes li + li { margin-top: 6px; }
 .tpl-ev .notes.many { columns: 2; column-gap: 50px; text-align: left; }
 .tpl-ev .notes.many li { break-inside: avoid; }
 .tpl-ev .notes.many li::before { content: '• '; color: var(--accent); }
-.tpl-ev .desc { margin: 0; font-size: 38px; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.tpl-ev .desc { margin: 0; font-size: calc(38px * var(--k, 1)); line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
 .tpl-ev .notebox { width: 100%; border-radius: 40px; padding: 34px 56px; }
 .tpl-ev .extras { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.tpl-ev .badge { display: inline-block; border: 3px solid var(--accent); border-radius: 100px; padding: 6px 34px; font-weight: 800; font-size: 30px; letter-spacing: .14em; }
+.tpl-ev .badge { display: inline-block; border: 3px solid var(--accent); border-radius: 100px; padding: 6px 34px; font-weight: 800; font-size: calc(30px * var(--k, 1)); letter-spacing: .14em; }
 .tpl-ev .benefit, .tpl-ev .tebrik { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; text-align: center; }
-.tpl-ev .benefit { font-size: 42px; } .tpl-ev .tebrik { font-size: 44px; }
+.tpl-ev .benefit { font-size: calc(42px * var(--k, 1)); } .tpl-ev .tebrik { font-size: calc(44px * var(--k, 1)); }
 
 /* ev-cerceve (A4, çerçeveli) */
 .tpl-ev-cerceve { background: var(--paper); }
@@ -184,15 +184,15 @@
 .tpl-ev-kemer .guest-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tpl-ev-kemer .medallion { width: 100%; height: 100%; display: block; }
 .tpl-ev-kemer .lower { position: absolute; left: 150px; right: 150px; top: 1130px; bottom: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
-.tpl-ev-kemer .who-label { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: .3em; padding-left: .3em; color: var(--sand); }
-.tpl-ev-kemer .who-name { margin: 6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 62px; line-height: 1.1; color: var(--on-primary); }
+.tpl-ev-kemer .who-label { margin: 0; font-weight: 800; font-size: calc(26px * var(--k, 1)); letter-spacing: .3em; padding-left: .3em; color: var(--sand); }
+.tpl-ev-kemer .who-name { margin: 6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: calc(62px * var(--k, 1)); line-height: 1.1; color: var(--on-primary); }
 .tpl-ev-kemer .s-label { color: var(--sand); }
 .tpl-ev-kemer .s-time { color: var(--on-primary); }
 .tpl-ev-kemer .s-place { color: var(--on-primary-soft); }
-.tpl-ev-kemer .n-1 .s-time { font-size: 150px; } .tpl-ev-kemer .n-2 .s-time { font-size: 112px; } .tpl-ev-kemer .n-3 .s-time { font-size: 80px; }
-.tpl-ev-kemer .r.n-1 .s-time { font-size: 100px; } .tpl-ev-kemer .r.n-2 .s-time { font-size: 70px; } .tpl-ev-kemer .r.n-3 .s-time { font-size: 56px; }
+.tpl-ev-kemer .n-1 .s-time { font-size: calc(150px * var(--k, 1)); } .tpl-ev-kemer .n-2 .s-time { font-size: calc(112px * var(--k, 1)); } .tpl-ev-kemer .n-3 .s-time { font-size: calc(80px * var(--k, 1)); }
+.tpl-ev-kemer .r.n-1 .s-time { font-size: calc(100px * var(--k, 1)); } .tpl-ev-kemer .r.n-2 .s-time { font-size: calc(70px * var(--k, 1)); } .tpl-ev-kemer .r.n-3 .s-time { font-size: calc(56px * var(--k, 1)); }
 .tpl-ev-kemer .notebox { background: color-mix(in srgb, var(--on-primary) 10%, transparent); color: var(--on-primary); padding: 26px 44px; }
-.tpl-ev-kemer .notes, .tpl-ev-kemer .desc { font-size: 34px; }
+.tpl-ev-kemer .notes, .tpl-ev-kemer .desc { font-size: calc(34px * var(--k, 1)); }
 .tpl-ev-kemer .badge { color: var(--on-primary); }
 .tpl-ev-kemer .benefit, .tpl-ev-kemer .tebrik { color: var(--sand); }
 .tpl-ev-kemer .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: var(--sand); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
@@ -211,13 +211,19 @@
 .tpl-ev-serit .arch { position: absolute; left: 470px; top: 700px; width: 560px; height: auto; }
 .tpl-ev-serit .lower { position: absolute; left: 170px; right: 170px; top: 1190px; bottom: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
 .tpl-ev-serit .s-time { color: var(--primary); }
-.tpl-ev-serit .n-1 .s-time { font-size: 150px; } .tpl-ev-serit .n-2 .s-time { font-size: 112px; } .tpl-ev-serit .n-3 .s-time { font-size: 80px; }
-.tpl-ev-serit .r.n-1 .s-time { font-size: 100px; } .tpl-ev-serit .r.n-2 .s-time { font-size: 70px; } .tpl-ev-serit .r.n-3 .s-time { font-size: 56px; }
+.tpl-ev-serit .n-1 .s-time { font-size: calc(150px * var(--k, 1)); } .tpl-ev-serit .n-2 .s-time { font-size: calc(112px * var(--k, 1)); } .tpl-ev-serit .n-3 .s-time { font-size: calc(80px * var(--k, 1)); }
+.tpl-ev-serit .r.n-1 .s-time { font-size: calc(100px * var(--k, 1)); } .tpl-ev-serit .r.n-2 .s-time { font-size: calc(70px * var(--k, 1)); } .tpl-ev-serit .r.n-3 .s-time { font-size: calc(56px * var(--k, 1)); }
 .tpl-ev-serit .notebox { background: var(--primary); color: var(--on-primary); padding: 26px 48px; }
-.tpl-ev-serit .notes, .tpl-ev-serit .desc { font-size: 34px; }
+.tpl-ev-serit .notes, .tpl-ev-serit .desc { font-size: calc(34px * var(--k, 1)); }
 .tpl-ev-serit .badge { color: var(--primary); }
 .tpl-ev-serit .benefit { color: var(--bronze); } .tpl-ev-serit .tebrik { color: var(--primary); }
 .tpl-ev-serit .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: var(--primary); border-top: 4px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .tpl-ev-serit .bar strong { font-weight: 800; font-size: 42px; letter-spacing: .06em; color: var(--on-primary); }
 .tpl-ev-serit .addr { font-weight: 500; font-size: 34px; color: var(--on-primary-soft); }
 .tpl-ev-serit .addr span + span::before { content: ', '; }
+
+/* yoğunluk: içerik çoksa yazılar küçülür (d1, d2) */
+.tpl-ev.d1 { --k: .84; } .tpl-ev.d2 { --k: .68; }
+.tpl-ev.d1 .lower, .tpl-ev.d1 .body { gap: 18px; } .tpl-ev.d2 .lower, .tpl-ev.d2 .body { gap: 12px; }
+.tpl-ev.d1 .notebox { padding-top: 20px; padding-bottom: 20px; } .tpl-ev.d2 .notebox { padding-top: 14px; padding-bottom: 14px; }
+.tpl-ev.d2 .extras { gap: 6px; }
