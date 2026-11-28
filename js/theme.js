@@ -3,10 +3,25 @@
   const MAIN_KEYS = ['bg', 'primary', 'accent', 'bronze', 'ink', 'sand'];
 
   const FONT_OPTIONS = {
-    display: [{ id: 'playfair', label: 'Playfair Display', family: "'PlayfairDisplay', serif" }],
-    body: [{ id: 'montserrat', label: 'Montserrat', family: "'Montserrat', sans-serif" }],
-    script: [{ id: 'pinyon', label: 'Pinyon Script', family: "'Script', cursive" }],
-    arabic: [{ id: 'amiri', label: 'Amiri', family: "'Amiri', serif" }]
+    display: [
+      { id: 'playfair', label: 'Playfair Display', family: "'PlayfairDisplay', serif" },
+      { id: 'cormorant', label: 'Cormorant Garamond', family: "'CormorantGaramond', serif" },
+      { id: 'lora', label: 'Lora', family: "'Lora', serif" }
+    ],
+    body: [
+      { id: 'montserrat', label: 'Montserrat', family: "'Montserrat', sans-serif" },
+      { id: 'poppins', label: 'Poppins', family: "'Poppins', sans-serif" }
+    ],
+    script: [
+      { id: 'pinyon', label: 'Pinyon Script', family: "'Script', cursive" },
+      { id: 'allura', label: 'Allura', family: "'Allura', cursive" },
+      { id: 'alexbrush', label: 'Alex Brush', family: "'AlexBrush', cursive" }
+    ],
+    arabic: [
+      { id: 'amiri', label: 'Amiri', family: "'Amiri', serif" },
+      { id: 'naskh', label: 'Noto Naskh', family: "'NotoNaskh', serif" },
+      { id: 'reem', label: 'Reem Kufi', family: "'ReemKufi', sans-serif" }
+    ]
   };
 
   const DEFAULT_THEME = {

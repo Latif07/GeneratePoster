@@ -71,3 +71,14 @@ test('patternUri encodes the colour for use inside a data uri', () => {
   assert.ok(u.includes('%23c9a24a'));
   assert.ok(!u.includes('"') && !/#c9a24a/.test(u));
 });
+
+test('FONT_OPTIONS offers enough unique choices and includes the defaults', () => {
+  const min = { display: 3, body: 2, script: 2, arabic: 2 };
+  for (const g of Object.keys(min)) {
+    const ids = T.FONT_OPTIONS[g].map((f) => f.id);
+    assert.ok(ids.length >= min[g], g + ' count ' + ids.length);
+    assert.equal(new Set(ids).size, ids.length, g + ' ids unique');
+    assert.ok(ids.includes(T.DEFAULT_THEME.fonts[g]), g + ' default present');
+    for (const f of T.FONT_OPTIONS[g]) assert.ok(f.label && f.family.includes(','), f.id);
+  }
+});
