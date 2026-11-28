@@ -7,6 +7,7 @@
     name: 'Sade çerçeveli',
     size: { w: 1414, h: 2000 },
     guest: false,
+    bgPhoto: true,
     maxItems: 1,
     render(s) {
       const item = s.items[0];

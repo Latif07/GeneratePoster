@@ -8,6 +8,7 @@
     name: 'Ayetli (Arapça)',
     size: { w: 1414, h: 2000 },
     guest: false,
+    bgPhoto: true,
     maxItems: 2,
     render(s) {
       const ayet = s.items.find((x) => x.type === 'ayet');

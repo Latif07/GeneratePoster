@@ -116,3 +116,7 @@
 .tpl-konuklu .hadis { color: var(--on-primary); }
 .tpl-konuklu .hadis.len-l .h-text { font-size: calc(42px * var(--ts, 1)); } .tpl-konuklu .hadis.len-m .h-text { font-size: calc(36px * var(--ts, 1)); } .tpl-konuklu .hadis.len-s .h-text { font-size: calc(32px * var(--ts, 1)); }
 .tpl-konuklu .who { text-align: center; }
+
+/* Arka plan fotoğrafı (yalnızca sade ve ayetli): fotoğraf + zemin renginde koyulaştırma katmanı, çerçevenin ve metinlerin altında */
+.tpl-sade .bg-photo, .tpl-ayetli .bg-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.tpl-sade .bg-dim, .tpl-ayetli .bg-dim { position: absolute; inset: 0; background: var(--paper); }

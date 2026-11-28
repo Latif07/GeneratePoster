@@ -147,3 +147,22 @@ test('two posters on one page never share svg ids', () => {
   const a = ids(s.render(stateOf({}))), b = ids(s.render(stateOf({})));
   assert.ok(a.length > 0 && a.every((x) => !b.includes(x)));
 });
+
+// ---- Task 9: arka plan fotoğrafı ----
+test('only sade and ayetli support a background photo', () => {
+  const t = (n) => require('../js/templates/' + n + '.js');
+  assert.equal(t('sade').bgPhoto, true);
+  assert.equal(t('ayetli').bgPhoto, true);
+  for (const n of ['siluet-serit', 'siluet-hap', 'konuklu']) assert.ok(!t(n).bgPhoto, n);
+});
+test('sade and ayetli render the photo and dim layers only when a photo is given', () => {
+  for (const n of ['sade', 'ayetli']) {
+    const tpl = require('../js/templates/' + n + '.js');
+    const withPhoto = tpl.render(stateOf({ itemIds: ['hadis-himaye'], bgPhotoUrl: 'data:image/jpeg;base64,AAAA', bgDim: 0.6 }));
+    assert.ok(withPhoto.includes('class="bg-photo"') && withPhoto.includes('class="bg-dim"'), n);
+    assert.ok(withPhoto.includes("url('data:image/jpeg;base64,AAAA')") && withPhoto.includes('opacity:0.6'), n);
+    assert.ok(withPhoto.indexOf('class="bg-photo"') < withPhoto.indexOf('class="frame-outer"'), n + ' photo sits below the frame');
+    assert.ok(!tpl.render(stateOf({})).includes('bg-photo'), n);
+    assert.ok(!tpl.render(stateOf({ bgPhotoUrl: 'x"onload="y' })).includes('onload="y'), n + ' url escaped');
+  }
+});
