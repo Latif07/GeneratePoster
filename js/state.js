@@ -2,6 +2,7 @@
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const F = isNode ? require('./format.js') : window.Poster.format;
   const C = isNode ? require('./content.js') : window.Poster.content;
+  const TH = isNode ? require('./theme.js') : window.Poster.theme;
 
   function buildState(form) {
     const f = form || {};
@@ -30,7 +31,10 @@
         items,
         guestName: String(f.guestName || '').trim(),
         guestPhotoUrl: f.guestPhotoUrl || null,
-        address: String(f.address || '').trim()
+        address: String(f.address || '').trim(),
+        themeStyle: TH.themeToStyle(TH.validateTheme(f.theme || TH.DEFAULT_THEME)),
+        bgPhotoUrl: f.bgPhotoUrl || null,
+        bgDim: Number.isFinite(Number(f.bgDim)) && f.bgDim !== '' && f.bgDim != null ? Math.min(0.8, Math.max(0.35, Number(f.bgDim))) : 0.5
       }
     };
   }

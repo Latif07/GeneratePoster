@@ -80,3 +80,43 @@ test('ayetli without any ayet has no Arabic block', () => {
 test('ayetli renders without items', () => {
   assert.doesNotThrow(() => ayetli.render(stateOf({})));
 });
+
+// ---- Task 5: tema altyapısı ----
+const TH = require('../js/theme.js');
+const parts = require('../js/templates/parts.js');
+
+test('buildState puts the default theme into themeStyle', () => {
+  assert.ok(stateOf({}).themeStyle.includes('--primary:#0d5c46;'));
+});
+test('buildState applies a given theme and survives a broken one', () => {
+  const siyah = TH.PRESETS.find((p) => p.id === 'siyah');
+  assert.ok(stateOf({ theme: siyah }).themeStyle.includes('--primary:#17181b;'));
+  assert.doesNotThrow(() => stateOf({ theme: { colors: 'x' } }));
+  assert.ok(stateOf({ theme: { colors: 'x' } }).themeStyle.includes('--primary:#0d5c46;'));
+});
+test('buildState clamps bgDim and defaults the background photo to null', () => {
+  assert.equal(stateOf({}).bgPhotoUrl, null);
+  assert.equal(stateOf({}).bgDim, 0.5);
+  assert.equal(stateOf({ bgDim: 5 }).bgDim, 0.8);
+  assert.equal(stateOf({ bgDim: 0 }).bgDim, 0.35);
+  assert.equal(stateOf({ bgDim: 'abc' }).bgDim, 0.5);
+});
+test('rootStyle starts with the poster size and carries the theme variables', () => {
+  const s = parts.rootStyle(stateOf({}), 1414, 2000);
+  assert.ok(s.startsWith('width:1414px;height:2000px;'));
+  assert.ok(s.includes('--ink:#12302a;'));
+});
+test('archSvg is inline, themed and has per-poster ids', () => {
+  const a = parts.archSvg('a'), b = parts.archSvg('b');
+  assert.ok(a.startsWith('<svg') && a.includes('var(--primary)') && a.includes('var(--sand)'));
+  assert.ok(a.includes('id="a-arch"') && a.includes('url(#a-arch)'));
+  assert.ok(b.includes('id="b-arch"') && !a.includes('b-arch'));
+  assert.ok(!/(fill|stroke):#/.test(a), 'no hard-coded theme colours (mask white/black excepted)');
+});
+test('bgPhotoLayers is empty without a photo and escapes the url', () => {
+  assert.equal(parts.bgPhotoLayers(stateOf({})), '');
+  const h = parts.bgPhotoLayers({ bgPhotoUrl: 'x"y', bgDim: 0.6 });
+  assert.ok(h.includes('class="bg-photo"') && h.includes('class="bg-dim"'));
+  assert.ok(h.includes('&quot;') && !h.includes('x"y'));
+  assert.ok(h.includes('opacity:0.6'));
+});
