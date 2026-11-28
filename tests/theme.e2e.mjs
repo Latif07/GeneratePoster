@@ -57,6 +57,17 @@ async function run(label, url) {
   await p.click('#themeSave');
   const saved = await p.textContent('#savedThemes');
   check(label + ': saved theme listed with markup shown as text', saved.includes('<b>x</b>') && (await p.locator('#savedThemes b').count()) === 0);
+  // kayıtlı temayı seçip adını değiştirerek kaydetmek yeni bir kayıt açar, eskisini ezmez; aynı adla kaydetmek günceller
+  await p.click('#savedThemes [data-theme-id]');
+  check(label + ': picking a saved theme fills its name', (await p.inputValue('#themeName')) === 'Cuma <b>x</b>');
+  await p.fill('input[data-role="primary"]', '#1a237e').catch(async () => { await p.click('#editBox summary'); await p.fill('input[data-role="primary"]', '#1a237e'); });
+  await p.fill('#themeName', 'Cuma bordo'); await p.click('#themeSave');
+  check(label + ': a new name creates a second saved theme (the old one stays)', (await p.locator('#savedThemes li').count()) === 2);
+  await p.fill('input[data-role="primary"]', '#2a3a8e');
+  await p.click('#themeSave');
+  check(label + ': the same name updates in place (still 2)', (await p.locator('#savedThemes li').count()) === 2);
+  await p.click('#savedThemes li:nth-child(2) [data-del-theme]');
+  check(label + ': extra theme removed again', (await p.locator('#savedThemes li').count()) === 1);
   await p.reload(); await p.waitForSelector('#themeCards .theme-card');
   check(label + ': saved theme survives a reload', (await p.textContent('#savedThemes')).includes('Cuma'));
 

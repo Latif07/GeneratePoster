@@ -158,7 +158,10 @@
     $('#themeReset').addEventListener('click', () => setTheme(TH.DEFAULT_THEME));
 
     $('#themeSave').addEventListener('click', () => {
-      const r = themeStore.save({ ...theme, name: $('#themeName').value });
+      // Aynı adla kaydetmek açık kayıtlı temayı günceller; farklı ad yeni bir kayıt açar (eskisi silinmez)
+      const name = $('#themeName').value.trim();
+      const open = theme.id.startsWith('k-') && themeStore.list().find((x) => x.id === theme.id);
+      const r = themeStore.save({ ...theme, name, id: open && open.name === name ? theme.id : 'ozel' });
       if (!r.ok) { themeMsg(r.error); return; }
       theme = r.theme; themeStore.setCurrent(theme);
       themeMsg('Kaydedildi: ' + theme.name);
@@ -168,7 +171,7 @@
       const del = e.target.closest('[data-del-theme]');
       if (del) { themeStore.remove(del.dataset.delTheme); renderSaved(); return; }
       const pick = e.target.closest('[data-theme-id]');
-      if (pick) { const t = themeStore.list().find((x) => x.id === pick.dataset.themeId); if (t) setTheme(t); }
+      if (pick) { const t = themeStore.list().find((x) => x.id === pick.dataset.themeId); if (t) { setTheme(t); $('#themeName').value = t.name; } }
     });
     $('#themeExport').addEventListener('click', () => {
       const list = themeStore.list();

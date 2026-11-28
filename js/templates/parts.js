@@ -15,9 +15,9 @@
 
   function domeIcon() {
     return '<svg class="dome" viewBox="0 0 136 70" aria-hidden="true">' +
-      '<path d="M8,62 A60,60 0 0 1 128,62" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/>' +
-      '<path d="M68,2 L68,14 M26,22 L34,30 M110,22 L102,30" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/>' +
-      '<path d="M0,66 L136,66" stroke="#0d5c46" stroke-width="5"/></svg>';
+      '<path d="M8,62 A60,60 0 0 1 128,62" fill="none" style="stroke:var(--accent)" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M68,2 L68,14 M26,22 L34,30 M110,22 L102,30" style="stroke:var(--accent)" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M0,66 L136,66" style="stroke:var(--primary)" stroke-width="5"/></svg>';
   }
 
   // Bir ayet/hadis öğesini kutu içeriği olarak basar. showAr: Arapça blok (yalnızca ayet için)

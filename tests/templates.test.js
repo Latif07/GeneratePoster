@@ -166,3 +166,10 @@ test('sade and ayetli render the photo and dim layers only when a photo is given
     assert.ok(!tpl.render(stateOf({ bgPhotoUrl: 'x"onload="y' })).includes('onload="y'), n + ' url escaped');
   }
 });
+
+// ---- inceleme bulgusu: kubbe simgesi temadan renk almalı ----
+test('the dome icon uses theme variables, not hard-coded colours', () => {
+  const d = parts.domeIcon();
+  assert.ok(d.includes('var(--accent)') && d.includes('var(--primary)'));
+  assert.ok(!/#[0-9a-fA-F]{6}/.test(d));
+});
