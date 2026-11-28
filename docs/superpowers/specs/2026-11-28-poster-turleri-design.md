@@ -19,7 +19,7 @@ Bayram tarihlerini otomatik hesaplama (tarih elle girilir), yeni tema/yazı tipi
 - **Bayram namazı:** bayram (Ramazan/Kurban), tarih, namaz saatleri (1–3: etiket, saat, yer), tebrik satırı.
 - **Bayramlaşma:** başlık, tarih, saat/yer satırları (1–2), program/ikram notları (≤4 satır), tebrik.
 - **Kermes:** başlık, tarih, saat aralığı satırları (1–3, gün etiketi + yer), "neler var" listesi (≤8), kimin yararına, "Giriş ücretsiz" rozeti.
-- **Ekstra etkinlik:** başlık, vurgu kelimesi, tarih, satırlar (1–3), açıklama (≤240 karakter), isteğe bağlı konuk adı + fotoğraf.
+- **Ekstra etkinlik:** başlık, vurgu kelimesi, tarih, satırlar (1–3), açıklama (≤200 karakter), isteğe bağlı konuk adı + fotoğraf.
 Ortak: adres şeridi ve logo (değişmez), görünüm (tema).
 
 ## Yaklaşım (benim kararım)

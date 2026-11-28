@@ -15,7 +15,7 @@
         '<div class="frame-outer"></div><div class="frame-inner"></div>' +
         '<div class="top">' + P.domeIcon() + '<div class="eyebrow">' + P.MERKEZ + '</div>' +
         EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
-        '<div class="body">' + P.slotsBlock(s, 'colon') + EV.noteBox(s) + EV.extras(s, false) + '</div>' +
+        '<div class="body">' + EV.guestBlock(s) + P.slotsBlock(s, 'colon') + EV.noteBox(s) + EV.extras(s, false) + '</div>' +
         '<div class="invite">' + (s.tebrik ? F.escapeHtml(s.tebrik) : 'TÜM CEMAATİMİZ DAVETLİDİR') + '</div>' +
         P.footerStrip() + '</div>';
     }

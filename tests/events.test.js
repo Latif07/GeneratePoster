@@ -89,3 +89,43 @@ test('each layout draws its svg ids once per poster', () => {
     assert.ok(a.every((x) => !b.includes(x)));
   }
 });
+
+// ---- inceleme bulguları ----
+const fs = require('node:fs');
+const EV = require('../js/templates/ev-parts.js');
+const PNG = 'data:image/png;base64,AAAA';
+
+test('the guest (name and/or photo) is drawn in every layout, not only in kemer', () => {
+  for (const [id, t] of Object.entries(TPL)) {
+    const h = t.render(mk('etkinlik', {}, { guestName: 'Ali Veli', guestPhotoUrl: PNG }));
+    assert.ok(h.includes('ÖZEL KONUĞUMUZ') && h.includes('Ali Veli') && h.includes('<img class="guest-photo" src="' + PNG + '"'), id);
+    const nameOnly = t.render(mk('etkinlik', {}, { guestName: '<b>A</b>' }));
+    assert.ok(nameOnly.includes('&lt;b&gt;A&lt;/b&gt;') && !nameOnly.includes('<img class="guest-photo"'), id);
+    const photoOnly = t.render(mk('etkinlik', {}, { guestPhotoUrl: PNG }));
+    assert.ok(photoOnly.includes('<img class="guest-photo"') && !photoOnly.includes('ÖZEL KONUĞUMUZ'), id);
+    const none = t.render(mk('etkinlik', {}));
+    assert.ok(!none.includes('ÖZEL KONUĞUMUZ') && !none.includes('guest-photo'), id);
+    assert.ok(!t.render(mk('kermes', {}, { guestName: 'Ali' })).includes('Ali'), id + ' only etkinlik has a guest');
+  }
+});
+test('density counts the guest only when there is one', () => {
+  assert.equal(EV.density(mk('etkinlik', {})), 'd0');
+  const withGuest = EV.density(mk('etkinlik', { notes: '', description: 'x'.repeat(190), slots: [{ time: '1:00', place: 'p'.repeat(30) }, { time: '2:00' }, { time: '3:00' }] }, { guestName: 'Ali' }));
+  const without = EV.density(mk('etkinlik', { notes: '', description: 'x'.repeat(190), slots: [{ time: '1:00', place: 'p'.repeat(30) }, { time: '2:00' }, { time: '3:00' }] }));
+  assert.ok(withGuest >= without);
+});
+test('long script words get a smaller size class', () => {
+  const cls = (script) => /class="script (sc-[lms])"/.exec(EV.titleBlock(mk('etkinlik', { script })))[1];
+  assert.equal(cls('Buluşması'), 'sc-l');
+  assert.equal(cls('a'.repeat(14)), 'sc-l');
+  assert.equal(cls('a'.repeat(15)), 'sc-m');
+  assert.equal(cls('a'.repeat(21)), 'sc-s');
+});
+test('the text-size setting (--ts) scales event poster texts like the other layouts', () => {
+  const css = fs.readFileSync(require('node:path').join(__dirname, '..', 'css', 'posters.css'), 'utf8');
+  const ev = css.slice(css.indexOf('/* ---- Etkinlik düzenleri'));
+  const withK = (ev.match(/var\(--k, 1\)/g) || []).length;
+  const withTs = (ev.match(/var\(--k, 1\) \* var\(--ts, 1\)/g) || []).length;
+  assert.ok(withK > 10 && withTs >= withK - 4, 'k:' + withK + ' ts:' + withTs);
+  assert.ok(/\.script[^}]*var\(--sc, 1\)/.test(ev), 'script size uses --sc');
+});

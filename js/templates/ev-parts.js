@@ -8,7 +8,15 @@
   const titleClass = (t) => (t.length <= 14 ? 'tl-l' : t.length <= 24 ? 'tl-m' : 'tl-s');
 
   const bismillah = (s) => (s.bismillah ? '<p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p>' : '');
-  const titleBlock = (s) => '<h1 class="title ' + titleClass(s.title) + '">' + e(s.title) + '</h1>' + (s.script ? '<p class="script">' + e(s.script) + '</p>' : '');
+  const scriptClass = (t) => (t.length <= 14 ? 'sc-l' : t.length <= 20 ? 'sc-m' : 'sc-s');
+  const titleBlock = (s) => '<h1 class="title ' + titleClass(s.title) + '">' + e(s.title) + '</h1>' + (s.script ? '<p class="script ' + scriptClass(s.script) + '">' + e(s.script) + '</p>' : '');
+
+  // Çerçeveli ve silüetli düzenlerde konuk: küçük yuvarlak fotoğraf + "ÖZEL KONUĞUMUZ" + ad (kemerli düzen kendi yuvarlağını kullanır)
+  function guestBlock(s) {
+    if (!s.guestName && !s.guestPhotoUrl) return '';
+    return '<div class="guest">' + (s.guestPhotoUrl ? '<img class="guest-photo" src="' + e(s.guestPhotoUrl) + '" alt="">' : '') +
+      (s.guestName ? '<div class="who"><p class="who-label">ÖZEL KONUĞUMUZ</p><p class="who-name">' + e(s.guestName) + '</p></div>' : '') + '</div>';
+  }
   const datePill = (s) => '<div class="pill">' + e(s.dateUpper) + ' · ' + e(s.dayUpper) + '</div>';
   const noteBox = (s) => { const n = P.notesBlock(s); return n ? '<div class="notebox">' + n + '</div>' : ''; };
 
@@ -24,11 +32,11 @@
   function density(s) {
     const longRows = s.slots.filter((r) => (r.place || '').length > 22 || (r.label || '').length > 14).length;
     const w = s.slots.length * 2 + longRows + s.notes.length + Math.ceil((s.description || '').length / 60) +
-      (s.badge ? 1 : 0) + (s.benefit ? 1 : 0) + (s.tebrik ? 1 : 0) + (s.guestName ? 2 : 0);
+      (s.badge ? 1 : 0) + (s.benefit ? 1 : 0) + (s.tebrik ? 1 : 0) + (s.guestName || s.guestPhotoUrl ? 2 : 0);
     return w <= 9 ? 'd0' : w <= 14 ? 'd1' : 'd2';
   }
 
-  const api = { density, titleClass, bismillah, titleBlock, datePill, noteBox, extras };
+  const api = { density, guestBlock, scriptClass, titleClass, bismillah, titleBlock, datePill, noteBox, extras };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).ev = api;
 })();

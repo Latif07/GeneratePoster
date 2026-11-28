@@ -67,6 +67,11 @@ async function run(label, url) {
   const et = await poster().textContent();
   check(label + ': title markup stays text', et.includes('<img src=x') && !(await p.evaluate(() => window.__xss)));
   check(label + ': guest box is available for etkinlik', await p.isVisible('#guestBox'));
+  // başlık boşken önizleme yazılanları (açıklama vb.) yok saymaz
+  await p.fill('#ev-title', '');
+  await p.fill('#ev-description', 'Önizlemede görünmeli');
+  check(label + ': preview keeps showing typed text while the title is still empty', (await poster().textContent()).includes('Önizlemede görünmeli') && await p.isDisabled('#download'));
+  await p.fill('#ev-title', 'Gece');
 
   await p.click('.type-btn[data-type="bayram"]');
   check(label + ': switching back keeps the earlier input', (await p.inputValue('#ev-date')) === '2027-03-09' && (await p.inputValue(row(1) + ' [data-f="time"]')) === '6:50');

@@ -49,11 +49,16 @@
     address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl
   });
   const buildCurrent = () => (typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
+  // Form geçersizken önizleme: yazılanları korur, eksikleri (tarih, saat, başlık) yer tutucuyla doldurur
   function fallbackState() {
     if (typeId === 'sabah') return P.buildState({ date: F.nextSunday(new Date()), time: '06:45', itemIds: [], address: $('#address').value }).state;
-    const v = { ...TY.defaultValues(typeId), date: F.nextSunday(new Date()), slots: [{ time: '06:45' }] };
-    if (!v.title) v.title = 'Etkinlik başlığı';
-    return TY.buildEventState(typeId, v, eventCtx()).state;
+    const v = { ...TY.defaultValues(typeId), ...eventValues[typeId] };
+    if (!F.dateParts(v.date)) v.date = F.nextSunday(new Date());
+    const rows = (v.slots || []).filter((r) => r && F.formatTime(String(r.time || '').trim(), 'colon') && (!r.timeTo || F.formatTime(String(r.timeTo).trim(), 'colon')));
+    v.slots = rows.length ? rows : [{ time: '06:45' }];
+    if (!String(v.title || '').trim() && typeId !== 'bayram') v.title = (TY.getType(typeId).fields.find((f) => f.key === 'title') || {}).def || 'Etkinlik başlığı';
+    const b = TY.buildEventState(typeId, v, eventCtx());
+    return b.ok ? b.state : lastStates[typeId];
   }
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
 
@@ -85,7 +90,7 @@
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
     $('#download').disabled = !r.ok;
     if (r.ok) lastStates[typeId] = r.state;
-    const state = r.ok ? r.state : (lastStates[typeId] || fallbackState());
+    const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
 
     const t = P.getTemplate(tplId), T = TY.getType(typeId);
     $('#dateTimeCard').hidden = typeId !== 'sabah';

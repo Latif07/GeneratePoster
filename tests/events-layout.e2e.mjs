@@ -22,13 +22,15 @@ const variants = (T) => {
   return {
     kisa: { ...base, title: 'Gece', script: '', slots: mk(1, false).map((r) => ({ ...r, place: '' })), notes: '', description: '', badge: false },
     orta: { ...base, title: 'Gençlik Gecesi', script: 'Buluşması', slots: mk(Math.min(2, rows), false), notes: 'Pide\nBaklava\nÇay ocağı', description: 'Sohbet, ilahiler ve ikram.', tebrik: 'Bayramınız mübarek olsun.', benefit: 'Cami yararına', badge: true },
-    uzun: full
+    uzun: full,
+    sinir24: { ...base, title: 'Gençlik Buluşması Gecesi', script: 'Şemsiye Müğdat Ağırlama', slots: mk(Math.min(2, rows), false), notes: 'Pide\nBaklava', description: 'Sohbet ve ikram.', tebrik: 'Bayramınız mübarek olsun.' },
+    sinir15: { ...base, title: 'Hayır Çarşısı Ğ', script: 'Hep Birlikte Güzel', slots: mk(rows, false), notes: 'Pide\nBaklava\nÇay\nTatlı\nKebap', description: 'Sohbet ve ikram.', badge: true }
   };
 };
 const cases = [];
 for (const T of TYPES.filter((t) => t.id !== 'sabah')) for (const [vn, values] of Object.entries(variants(T)))
   for (const tpl of ['ev-cerceve', 'ev-kemer', 'ev-serit']) for (const theme of PRESETS.map((p) => p.id))
-    cases.push({ type: T.id, vn, values, tpl, theme, guest: T.guest && vn !== 'kisa' ? 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu' : '' });
+    for (const scale of [1, 1.05]) cases.push({ type: T.id, vn, values, tpl, theme, scale, guest: T.guest && vn !== 'kisa' ? 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu' : '', photo: T.guest && vn === 'sinir24' });
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
@@ -37,7 +39,8 @@ let fails = 0;
 for (const c of cases) {
   const problems = await p.evaluate(async (c) => {
     const preset = Poster.theme.PRESETS.find((x) => x.id === c.theme);
-    const r = Poster.types.buildEventState(c.type, c.values, { theme: preset, address: '197–205 High Street, Ponders End, EN3 4DZ', guestName: c.guest });
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const r = Poster.types.buildEventState(c.type, c.values, { theme: { ...preset, textScale: c.scale }, address: '197–205 High Street, Ponders End, EN3 4DZ', guestName: c.guest, guestPhotoUrl: c.photo ? png : null });
     if (!r.ok) return ['state error: ' + r.errors.join(' | ')];
     document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state);
     document.querySelector('.poster').getBoundingClientRect();
@@ -72,7 +75,7 @@ for (const c of cases) {
     }
     // 3) metinler güvenli alanda
     const inset = c.tpl === 'ev-cerceve' ? 100 : 60;
-    for (const s of ['.title', '.script', '.pill', '.bismillah', '.s-time', '.s-place', '.s-label', '.notes li', '.desc', '.benefit', '.tebrik', '.badge', '.who-name', '.invite']) {
+    for (const s of ['.title', '.script', '.pill', '.bismillah', '.s-time', '.s-place', '.s-label', '.notes li', '.desc', '.benefit', '.tebrik', '.badge', '.who-name', '.who-label', '.invite']) {
       for (const el of $all(s)) {
         const t = textBox(el);
         if (t.width === 0) continue;
