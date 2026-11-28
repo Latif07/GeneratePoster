@@ -82,3 +82,22 @@ test('FONT_OPTIONS offers enough unique choices and includes the defaults', () =
     for (const f of T.FONT_OPTIONS[g]) assert.ok(f.label && f.family.includes(','), f.id);
   }
 });
+
+test('PRESETS: at least 8, default first, unique ids, valid and readable', () => {
+  assert.ok(T.PRESETS.length >= 8);
+  assert.equal(T.PRESETS[0], T.DEFAULT_THEME);
+  const ids = T.PRESETS.map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ['zumrut', 'safak', 'gece', 'bordo', 'cini', 'toprak', 'siyah', 'lavanta']) assert.ok(ids.includes(id), id);
+  for (const p of T.PRESETS) {
+    assert.deepEqual(T.validateTheme(p), p, p.id + ' is valid as is');
+    assert.deepEqual(T.checkReadable(p), [], p.id + ' readable');
+    assert.ok(p.name.length > 0 && p.name.length <= 30);
+  }
+});
+test('presets differ visibly from each other', () => {
+  const prim = new Set(T.PRESETS.map((p) => p.colors.primary));
+  assert.equal(prim.size, T.PRESETS.length);
+  const siyah = T.PRESETS.find((p) => p.id === 'siyah');
+  assert.ok(T.contrastRatio(siyah.colors.ink, siyah.colors.bg) >= 4.5);
+});

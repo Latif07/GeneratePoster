@@ -146,7 +146,22 @@
     };
   }
 
-  const api = { ROLE_KEYS, MAIN_KEYS, FONT_OPTIONS, DEFAULT_THEME, themeToStyle, patternUri, validateTheme, contrastRatio, checkReadable, deriveRoles, applyMainColors };
+  // ---- hazır temalar ----
+  function preset(id, name, main, fonts, pattern) {
+    return { id, name, colors: deriveRoles(main), fonts: { ...DEFAULT_THEME.fonts, ...fonts }, pattern, textScale: 1 };
+  }
+  const PRESETS = [
+    DEFAULT_THEME,
+    preset('safak', 'Şafak', { bg: '#fdf1e7', primary: '#4a3f7a', accent: '#e08a3c', bronze: '#b25a3b', ink: '#2a2145', sand: '#f2cfa6' }, { display: 'cormorant', body: 'poppins', script: 'allura' }, 'star'),
+    preset('gece', 'Gece Mavisi', { bg: '#eef2f8', primary: '#12305a', accent: '#d6b25e', bronze: '#7a5a2e', ink: '#0f1c33', sand: '#d9c7a0' }, { display: 'lora', script: 'pinyon', arabic: 'naskh' }, 'star'),
+    preset('bordo', 'Bordo-Altın', { bg: '#f7efe8', primary: '#6d1a2c', accent: '#c9a24a', bronze: '#9a5a3a', ink: '#2b1215', sand: '#e6cdb0' }, { script: 'alexbrush' }, 'star'),
+    preset('cini', 'Çini Turkuazı', { bg: '#f1f7f6', primary: '#0b6e76', accent: '#f0b84a', bronze: '#a65a2a', ink: '#0e2b2e', sand: '#cfe6e2' }, { display: 'lora', body: 'poppins', script: 'allura' }, 'star'),
+    preset('toprak', 'Toprak', { bg: '#f5eee3', primary: '#6b4a2f', accent: '#e3aa45', bronze: '#8a4b2a', ink: '#2e2016', sand: '#e3cfae' }, { display: 'cormorant', script: 'alexbrush', arabic: 'naskh' }, 'none'),
+    preset('siyah', 'Siyah-Altın', { bg: '#efe9dc', primary: '#17181b', accent: '#c9a24a', bronze: '#8a6a2a', ink: '#17181b', sand: '#d9c28a' }, { body: 'poppins', arabic: 'reem' }, 'none'),
+    preset('lavanta', 'Lavanta', { bg: '#f5f1fa', primary: '#5b3f8c', accent: '#d4a24c', bronze: '#8a4f7d', ink: '#241a36', sand: '#e3d3f0' }, { display: 'lora', body: 'poppins', script: 'allura' }, 'star')
+  ];
+
+  const api = { ROLE_KEYS, MAIN_KEYS, FONT_OPTIONS, DEFAULT_THEME, PRESETS, themeToStyle, patternUri, validateTheme, contrastRatio, checkReadable, deriveRoles, applyMainColors };
   if (typeof module !== 'undefined') module.exports = api;
   else (window.Poster = window.Poster || {}).theme = api;
 })();
