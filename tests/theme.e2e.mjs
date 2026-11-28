@@ -65,6 +65,7 @@ async function run(label, url) {
   const exported = JSON.parse(fs.readFileSync(ef, 'utf8'));
   check(label + ': export is a valid themes file', dl.suggestedFilename() === 'sabah-poster-temalari.json' && exported.format === 'sabah-poster-temalari' && exported.themes.length >= 1);
   await p.setInputFiles('#themeImport', { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('nope') });
+  await p.waitForFunction(() => document.querySelector('#themeMsg').textContent.includes('geçerli'));
   check(label + ': bad import shows an error and the app keeps working', (await p.textContent('#themeMsg')).includes('geçerli') && !(await p.isDisabled('#download')));
   const n0 = await p.locator('#savedThemes li').count();
   await p.setInputFiles('#themeImport', ef);
