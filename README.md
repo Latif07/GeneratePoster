@@ -16,6 +16,16 @@ Sunucu, hesap, kurulum yok. Çıktı: PNG resim.
 
 Kendi ayet/hadisinizi "Kendi ayet/hadisini ekle" bölümünden ekleyebilirsiniz (bu tarayıcıda saklanır).
 
+## Görünüm (tema)
+Tasarım (düzen) ile görünüm (renk, yazı tipi, desen) ayrıdır: 5 düzen × istediğiniz kadar görünüm.
+- **Hazır görünümler:** "Görünüm" bölümünden seçin (Zümrüt, Şafak, Gece Mavisi, Bordo-Altın, Çini Turkuazı, Toprak, Siyah-Altın, Lavanta).
+- **Benzerini üret / Şaşırt beni:** seçili görünüme yakın ya da tamamen yeni bir görünüm çıkarır; yazı her zaman okunur kalır.
+- **Görünümü düzenle:** 6 ana renk, 4 yazı tipi, desen, metin boyutu (%90–105). Yazı okunmaz hale gelirse uyarı çıkar (indirme yine de yapılır).
+- **Kaydet:** bu tarayıcıda en fazla 30 görünüm saklanır. **Dışa aktar / İçe aktar (.json)** ile başka cihaza veya gönüllüye taşıyın.
+- **Kalıcı hazır görünüm eklemek:** dışa aktarılan `.json` dosyasındaki tema nesnesini `js/theme.js` içindeki `PRESETS` listesine ekleyin.
+- **Arka plan fotoğrafı** yalnızca "Sade" ve "Ayetli" tasarımlarda kullanılır, kaydedilmez (sayfayı yenileyince yeniden yüklenir); koyu fotoğrafta koyulaştırma otomatik artar.
+- Logolu alt şeritler her görünümde beyaz kalır (logolar marka dosyasıdır).
+
 ## Önemli: metinlerin kontrolü
 `js/content.js` içindeki ayet ve hadis metinleri hazırlanırken derlenmiştir ve **hepsi `verified: false`** işaretlidir.
 Posterde kullanmadan önce hocanızın/imamınızın Arapça metni, mealini ve kaynağı kontrol etmesini rica ediyoruz.
@@ -34,8 +44,11 @@ SVG ya da büyük şeffaf PNG dosyasıyla değiştirin, sonra `python3 scripts/b
 
 ## Geliştirme
 ```bash
-npm test                          # birim testleri
+npm test                          # birim testleri (tema, üretici, saklama, şablonlar)
 python3 -m http.server 8765       # ayrı terminalde
 node tests/e2e.mjs                # tarayıcı testi (Playwright gerekir)
+node tests/theme.e2e.mjs          # görünüm arayüzü testi
+node tests/layout.e2e.mjs         # tüm düzen × tema × metin boyutu taşma testi
+node tests/golden.mjs check       # eski görünümün bozulmadığı (ekran görüntüsü) testi
 python3 scripts/build-embedded.py # font/logo değişince
 ```
