@@ -57,9 +57,50 @@
 
   const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 
+  // Saat/yer satırları: boş satırlar atılır, geçersiz saat/aralık ve eksik saat için Türkçe hata üretir (satır no 1'den)
+  function buildSlots(rows, T) {
+    const slots = [], errors = [];
+    (Array.isArray(rows) ? rows : []).forEach((row, i) => {
+      const r = row || {};
+      const label = clip(r.label, 20), time = clip(r.time, 12), timeTo = T.range ? clip(r.timeTo, 12) : '', place = T.slotPlace === false ? '' : clip(r.place, 40);
+      if (!label && !time && !timeTo && !place) return;
+      const n = i + 1;
+      if (!time) { errors.push('Saat gerekli (satır ' + n + ').'); return; }
+      const ok1 = F.formatTime(time, 'colon');
+      const ok2 = timeTo ? F.formatTime(timeTo, 'colon') : null;
+      if (!ok1 || (timeTo && !ok2)) { errors.push('Saat geçersiz (satır ' + n + '). Örnek: 06:45'); return; }
+      if (slots.length < T.maxRows) slots.push({
+        label, place,
+        timeColon: ok1 + (ok2 ? ' – ' + ok2 : ''),
+        timeDot: F.formatTime(time, 'dot') + (timeTo ? ' – ' + F.formatTime(timeTo, 'dot') : '')
+      });
+    });
+    if (!slots.length && !errors.length) errors.push('En az bir saat girin.');
+    return { slots, errors };
+  }
+
+  // Tema, fotoğraf zemini ve adres: tüm etkinlik durumlarında ortak alanlar
+  function baseState(c) {
+    const x = c || {};
+    return {
+      address: clip(x.address, 120),
+      themeStyle: TH.themeToStyle(TH.validateTheme(x.theme || TH.DEFAULT_THEME)),
+      bgPhotoUrl: x.bgPhotoUrl || null,
+      bgDim: ST.clampDim(x.bgDim)
+    };
+  }
+
+  // Yeni tür ekler (aynı kimlik varsa yerine koyar). def.build(values, ctx) varsa buildEventState onu kullanır.
+  function register(def) {
+    const i = TYPES.findIndex((t) => t.id === def.id);
+    if (i >= 0) TYPES[i] = def; else TYPES.push(def);
+    return def;
+  }
+
   function buildEventState(typeId, values, ctx) {
     const T = getType(typeId);
     if (T.id === 'sabah') return { ok: false, errors: ['Bu poster türü etkinlik biçimini kullanmaz.'] };
+    if (typeof T.build === 'function') return T.build(values || {}, ctx || {});
     const v = values || {}, c = ctx || {};
     const field = (k) => T.fields.find((f) => f.key === k) || {};
     const errors = [];
@@ -76,23 +117,9 @@
     }
     const script = typeof v.script === 'string' ? clip(v.script, 24) : (field('script').def || '');
 
-    const slots = [];
-    (Array.isArray(v.slots) ? v.slots : []).forEach((row, i) => {
-      const r = row || {};
-      const label = clip(r.label, 20), time = clip(r.time, 12), timeTo = T.range ? clip(r.timeTo, 12) : '', place = clip(r.place, 40);
-      if (!label && !time && !timeTo && !place) return;
-      const n = i + 1;
-      if (!time) { errors.push('Saat gerekli (satır ' + n + ').'); return; }
-      const ok1 = F.formatTime(time, 'colon');
-      const ok2 = timeTo ? F.formatTime(timeTo, 'colon') : null;
-      if (!ok1 || (timeTo && !ok2)) { errors.push('Saat geçersiz (satır ' + n + '). Örnek: 06:45'); return; }
-      if (slots.length < T.maxRows) slots.push({
-        label, place,
-        timeColon: ok1 + (ok2 ? ' – ' + ok2 : ''),
-        timeDot: F.formatTime(time, 'dot') + (timeTo ? ' – ' + F.formatTime(timeTo, 'dot') : '')
-      });
-    });
-    if (!slots.length && !errors.some((e) => e.startsWith('Saat'))) errors.push('En az bir saat girin.');
+    const sl = buildSlots(v.slots, T);
+    const slots = sl.slots;
+    errors.push(...sl.errors);
     if (errors.length) return { ok: false, errors };
 
     const notes = String(v.notes || '').split('\n').map((x) => clip(x, 40)).filter(Boolean).slice(0, T.maxNotes);
@@ -116,7 +143,7 @@
     };
   }
 
-  const api = { TYPES, getType, defaultValues, buildEventState };
+  const api = { TYPES, getType, defaultValues, buildEventState, register, buildSlots, baseState, clip };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).types = api;
 })();

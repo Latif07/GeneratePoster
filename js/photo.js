@@ -1,16 +1,28 @@
 (function () {
   // Yüklenen fotoğrafı en uzun kenarı maxSide olacak şekilde küçültüp JPEG dataURL döndürür.
-  async function downscaleImage(file, maxSide) {
+  // opts.keepAlpha: PNG/WebP/GIF/SVG logoların şeffaflığını korur (PNG döndürür); aksi halde JPEG
+  async function downscaleImage(file, maxSide, opts) {
     const max = maxSide || 1200;
     if (!file || !/^image\//.test(file.type)) throw new Error('Lütfen bir resim dosyası seçin');
-    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const alpha = !!(opts && opts.keepAlpha) && /^image\/(png|webp|gif|svg\+xml)$/.test(file.type);
+    let src, w, h, cleanup = () => {};
+    try {
+      src = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      w = src.width; h = src.height; cleanup = () => { if (src.close) src.close(); };
+    } catch (e) {
+      // SVG gibi createImageBitmap'in açamadığı biçimler: <img> ile yükle
+      const url = URL.createObjectURL(file);
+      const img = new Image(); img.src = url;
+      await img.decode();
+      src = img; w = img.naturalWidth || 600; h = img.naturalHeight || 600; cleanup = () => URL.revokeObjectURL(url);
+    }
+    const k = Math.min(1, max / Math.max(w, h));
     const c = document.createElement('canvas');
-    c.width = Math.round(bmp.width * k);
-    c.height = Math.round(bmp.height * k);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    if (bmp.close) bmp.close();
-    return c.toDataURL('image/jpeg', 0.9);
+    c.width = Math.max(1, Math.round(w * k));
+    c.height = Math.max(1, Math.round(h * k));
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    cleanup();
+    return alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.9);
   }
   // Fotoğrafın ortalama parlaklığı (0 siyah – 1 beyaz)
   async function averageLuminance(dataUrl) {
