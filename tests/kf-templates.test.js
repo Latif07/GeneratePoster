@@ -75,3 +75,20 @@ test('svg ids are unique per poster', () => {
   const ids = (h) => [...h.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
   for (const t of Object.values(KF)) { const a = ids(t.render(mk({}))), b = ids(t.render(mk({}))); assert.equal(new Set(a).size, a.length); assert.ok(a.every((x) => !b.includes(x))); }
 });
+
+// ---- inceleme bulguları ----
+test('speaker names and tags get size classes by length', () => {
+  const nc = (n) => kfp.nameClass('a'.repeat(n));
+  assert.deepEqual([nc(18), nc(19), nc(28), nc(29)], ['sn-l', 'sn-m', 'sn-m', 'sn-s']);
+  const tc = (n) => kfp.tagClass('A'.repeat(n));
+  assert.deepEqual([tc(10), tc(11), tc(14), tc(15), tc(20)], ['tg-l', 'tg-m', 'tg-m', 'tg-s', 'tg-s']);
+  for (const [id, t] of Object.entries(KF)) {
+    const h = t.render(mk({ speakerName: 'Muhammed Abdurrahman Yılmazoğlu', tag: 'GENÇLİK SEMİNERİ' }));
+    assert.ok(/class="sp-name sn-s"/.test(h), id + ' name class'); assert.ok(/<span class="tg-s">GENÇLİK SEMİNERİ/.test(h), id + ' tag class');
+  }
+});
+test('kf-kart keeps the name card and the info cards in one flow container', () => {
+  const h = KF['kf-kart'].render(mk({}));
+  assert.ok(/<div class="kart-lower"><div class="kart-name">[\s\S]*<div class="kart-cards">/.test(h));
+  assert.ok(/<div class="kart-lower nosp"><div class="kart-cards">/.test(KF['kf-kart'].render(mk({ speakerName: '', speakerTitle: '' }))));
+});

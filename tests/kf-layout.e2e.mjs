@@ -16,7 +16,11 @@ const variants = {
   uzun: { eyebrow: rep('ALBERONIUS KONFERANSLAR SERİSİ ', 50), tag: rep('KONFERANS PANEL ', 20), title: W(60), script: rep('Hep Birlikte Güzel ', 40), subtitle: rep('Seküler Dünya, Dijital Kültür ve İmânî Duruş Üzerine ', 80), speakerLabel: 'Konuşmacı', speakerTitle: rep('Prof. Dr. Doç. ', 24), speakerName: rep('Muhammed Abdurrahman Yılmazoğlu ', 40), speakerNote: rep('Moderatör: Ahmet Yılmaz ', 60),
     date: '2026-12-02', slots: [{ label: rep('Cumartesi gün ', 20), time: '19:00', timeTo: '21:30' }, { label: rep('Pazar sabah ', 20), time: '10:30', timeTo: '12:30' }], venue: rep('ICMG UK Bölge Merkezi Konferans Salonu ', 60), venueAddress: rep('399-401 High Road, London, N17 6QN ', 80), qrUrl: 'https://www.icmg.org.uk/' + 'x'.repeat(150), qrNote: rep('QR kodu okut ve ücretsiz kayıt ol! ', 40), badge: rep('KAYITLAR SINIRLI ', 24) },
   b16: { ...full, title: W(16) }, b17: { ...full, title: W(17) }, b30: { ...full, title: W(30) }, b31: { ...full, title: W(31) },
-  fotosuz: { ...full }, konussuz: { ...full, speakerName: '', speakerTitle: '' }
+  fotosuz: { ...full }, konussuz: { ...full, speakerName: '', speakerTitle: '' },
+  // gerçekçi uzun konuşmacı adı, diğer alanlar kısa; QR'lı ve QR'sız
+  ad31: { ...full, title: 'Köklerinden Kopmadan', script: '', subtitle: '', eyebrow: '', speakerName: 'Muhammed Abdurrahman Yılmazoğlu', speakerNote: 'Moderatör: Ahmet Yılmaz' },
+  ad38qrsiz: { ...full, title: 'Gençlik Gecesi', script: '', subtitle: '', eyebrow: '', qrUrl: '', speakerTitle: 'Prof. Dr. Doç.', speakerName: 'Muhammed Abdurrahman Yılmazoğlu Efendi', speakerNote: 'Moderatör: Ahmet Yılmaz' },
+  tag16: { ...full, tag: 'GENÇLİK SEMİNERİ' }, tag20: { ...full, tag: 'GENÇLİK SEMİNERİ PAN' }, tag12: { ...full, tag: 'PANEL SÖYLEŞİ' }
 };
 const cases = [];
 for (const tpl of ['kf-buyuk', 'kf-kart', 'kf-sade']) for (const [vn, values] of Object.entries(variants))
@@ -51,6 +55,8 @@ for (const c of cases) {
       const ph = U('.photo-wrap');
       for (const s of ['.speaker', '.qr-box']) { const el = q(s)[0]; if (el && ph) { const t = textRect(el); const rr = s === '.qr-box' ? R(el) : t; if (rr.right > ph.left - 6) out.push(s + ' overlaps the photo (' + Math.round(rr.right - poster.left) + ' > ' + Math.round(ph.left - poster.left) + ')'); } }
     }
+    if (c.tpl === 'kf-buyuk') { const ph2 = U('.photo-wrap'), tg = q('.kf-tag span')[0]; if (tg && ph2 && R(tg).right > ph2.left - 8) out.push('tag reaches the photo (' + Math.round(R(tg).right - poster.left) + ' > ' + Math.round(ph2.left - poster.left - 8) + ')'); if (tg) { const t = textRect(tg); if (t.right > R(tg).right + 1 || t.bottom > R(tg).bottom + 1) out.push('tag text overflows its chip'); } }
+    for (const el of q('.sp-name')) { const fs = parseFloat(getComputedStyle(el).fontSize); if (R(el).height > fs * 1.06 * 3.4) out.push('speaker name wraps over 3 lines (' + Math.round(R(el).height / (fs * 1.06)) + ')'); }
     if (c.tpl === 'kf-kart') { above('.kf-head', '.kart-photo', 6, 'head/photo'); above('.kart-name', '.kart-cards', 4, 'name/cards'); above('.kart-photo', '.kart-cards', 4, 'photo/cards'); }
     if (c.tpl === 'kf-sade') {
       above('.top', '.body > *', 6, 'top/body');

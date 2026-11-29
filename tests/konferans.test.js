@@ -57,9 +57,9 @@ test('speaker photo and partner logo come from ctx.assets; no name and no photo 
 });
 test('every text field is clipped to its limit', () => {
   const L = (n) => 'x'.repeat(n);
-  const s = ok({ title: L(90), script: L(90), subtitle: L(200), eyebrow: L(90), tag: L(40), venue: L(90), venueAddress: L(200), qrNote: L(90), badge: L(60), speakerTitle: L(60), speakerName: L(90), speakerNote: L(120), speakerLabel: L(60), qrUrl: L(300) });
-  assert.deepEqual([s.title.length, s.script.length, s.subtitle.length, s.eyebrow.length, s.tag.length, s.venue.length, s.venueAddress.length, s.qrNote.length, s.badge.length, s.speaker.title.length, s.speaker.name.length, s.speaker.note.length, s.speaker.label.length, s.qrUrl.length],
-    [60, 40, 80, 50, 20, 60, 80, 40, 24, 24, 40, 60, 20, 200]);
+  const s = ok({ title: L(90), script: L(90), subtitle: L(200), eyebrow: L(90), tag: L(40), venue: L(90), venueAddress: L(200), qrNote: L(90), badge: L(60), speakerTitle: L(60), speakerName: L(90), speakerNote: L(120), speakerLabel: L(60) });
+  assert.deepEqual([s.title.length, s.script.length, s.subtitle.length, s.eyebrow.length, s.tag.length, s.venue.length, s.venueAddress.length, s.qrNote.length, s.badge.length, s.speaker.title.length, s.speaker.name.length, s.speaker.note.length, s.speaker.label.length],
+    [60, 40, 80, 50, 20, 60, 80, 40, 24, 24, 40, 60, 20]);
 });
 test('a cleared QR note stays empty, an unset one gets the default; a cleared tag stays empty', () => {
   assert.equal(ok({ qrNote: '' }).qrNote, ''); assert.equal(ok({ qrNote: undefined }).qrNote, 'QR kodu okut ve ücretsiz kayıt ol!');
@@ -83,4 +83,15 @@ test('theme, photo background and dim flow into the state', () => {
   const s = ok({}, { theme: siyah, bgPhotoUrl: 'u', bgDim: 5, address: ' Adres ' });
   assert.ok(s.themeStyle.includes('--primary:#17181b;')); assert.equal(s.bgPhotoUrl, 'u'); assert.equal(s.bgDim, 0.8); assert.equal(s.address, 'Adres');
   assert.ok(ok({}).themeStyle.includes('--primary:#0d5c46;'));
+});
+
+test('a QR link over 200 characters is an error, not a silent cut; exactly 200 is fine', () => {
+  const long = 'https://example.org/' + 'x'.repeat(181);   // 201
+  assert.equal(long.length, 201);
+  assert.deepEqual(bad({ ...base, qrUrl: long }), ['Bağlantı çok uzun (en fazla 200 karakter). Kısaltılmış bir bağlantı kullanın.']);
+  const exactly = 'https://example.org/' + 'x'.repeat(180);
+  assert.equal(ok({ qrUrl: exactly }).qrUrl, exactly);
+  assert.equal(ok({ qrUrl: '  https://a.b  ' }).qrUrl, 'https://a.b');
+  assert.equal(TY.getType('konferans').fields.find((f) => f.key === 'qrUrl').max, undefined, 'no maxlength: pasted links must not be cut silently');
+  assert.deepEqual(bad({ ...base, date: '', title: '', slots: [{ time: 'x' }], qrUrl: long }).slice(-1), ['Bağlantı çok uzun (en fazla 200 karakter). Kısaltılmış bir bağlantı kullanın.']);
 });

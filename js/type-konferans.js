@@ -24,7 +24,7 @@
       { key: 'slots', kind: 'slots', label: 'Saat', hint: 'Birden fazla gün/oturum varsa satır ekleyin (etiket: Cumartesi gibi).' },
       { key: 'venue', kind: 'text', label: 'Mekân (örn. konferans salonu)', max: 60 },
       { key: 'venueAddress', kind: 'text', label: 'Mekân adresi', max: 80 },
-      { key: 'qrUrl', kind: 'text', label: 'QR kod bağlantısı (isteğe bağlı)', max: 200 },
+      { key: 'qrUrl', kind: 'text', label: 'QR kod bağlantısı (isteğe bağlı, en fazla 200 karakter)' },
       { key: 'qrNote', kind: 'text', label: 'QR notu', def: QR_NOTE, max: 40 },
       { key: 'badge', kind: 'text', label: 'Rozet (örn. ÜCRETSİZ, isteğe bağlı)', max: 24 },
       { key: 'partnerLogo', kind: 'image', label: 'Ek kurum logosu (isteğe bağlı)' }
@@ -38,6 +38,8 @@
       if (!title) errors.push('Başlık gerekli.');
       const sl = TY.buildSlots(v.slots, def);
       errors.push(...sl.errors);
+      const qrUrl = String(v.qrUrl == null ? '' : v.qrUrl).trim();
+      if (qrUrl.length > 200) errors.push('Bağlantı çok uzun (en fazla 200 karakter). Kısaltılmış bir bağlantı kullanın.');
       if (errors.length) return { ok: false, errors };
 
       const sname = clip(v.speakerName, 40), stitle = clip(v.speakerTitle, 24), snote = clip(v.speakerNote, 60);
@@ -56,7 +58,7 @@
           dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper,
           slots: sl.slots,
           venue: clip(v.venue, 60), venueAddress: clip(v.venueAddress, 80),
-          qrUrl: clip(v.qrUrl, 200), qrNote: typeof v.qrNote === 'string' ? clip(v.qrNote, 40) : QR_NOTE,
+          qrUrl, qrNote: typeof v.qrNote === 'string' ? clip(v.qrNote, 40) : QR_NOTE,
           badge: clip(v.badge, 24),
           partnerLogoUrl: assets.partnerLogo || null,
           ...TY.baseState(c)

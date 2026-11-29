@@ -6,6 +6,9 @@
   const e = F.escapeHtml;
 
   // Başlık uzunluğuna göre boyut sınıfı: tl-l ≤16, tl-m ≤30, tl-s daha uzun
+  // Konuşmacı adı ve etiket uzunluğuna göre boyut sınıfları (uzun ad kelime ortasından bölünmesin, bloklar taşmasın)
+  const nameClass = (n) => (n.length <= 18 ? 'sn-l' : n.length <= 28 ? 'sn-m' : 'sn-s');
+  const tagClass = (t) => (t.length <= 10 ? 'tg-l' : t.length <= 14 ? 'tg-m' : 'tg-s');
   const titleClass = (t) => (t.length <= 16 ? 'tl-l' : t.length <= 30 ? 'tl-m' : 'tl-s');
 
   // İçerik yoğunluğu: çok uzun/çok satırlı içerikte yazılar kademeli küçülür (d0 normal, d1 sıkı, d2 çok sıkı)
@@ -17,7 +20,7 @@
   }
 
   const eyebrow = (s) => (s.eyebrow ? '<p class="eyebrow">' + e(s.eyebrow) + '</p>' : '');
-  const tag = (s) => (s.tag ? '<div class="kf-tag"><span>' + e(s.tag) + '</span></div>' : '');
+  const tag = (s) => (s.tag ? '<div class="kf-tag"><span class="' + tagClass(s.tag) + '">' + e(s.tag) + '</span></div>' : '');
   const titleBlock = (s) => '<h1 class="title ' + titleClass(s.title) + '">' + e(s.title) + '</h1>' +
     (s.script ? '<p class="script">' + e(s.script) + '</p>' : '') + (s.subtitle ? '<p class="subtitle">' + e(s.subtitle) + '</p>' : '');
   const badge = (s) => (s.badge ? '<div class="kf-badge"><span>' + e(s.badge) + '</span></div>' : '');
@@ -26,7 +29,7 @@
     const sp = s.speaker;
     if (!sp) return '';
     return '<div class="speaker">' + (sp.label ? '<p class="sp-label">' + e(sp.label) + (sp.label.slice(-1) === ':' ? '' : ':') + '</p>' : '') +
-      (sp.title ? '<p class="sp-title">' + e(sp.title) + '</p>' : '') + (sp.name ? '<p class="sp-name">' + e(sp.name) + '</p>' : '') +
+      (sp.title ? '<p class="sp-title">' + e(sp.title) + '</p>' : '') + (sp.name ? '<p class="sp-name ' + nameClass(sp.name) + '">' + e(sp.name) + '</p>' : '') +
       (sp.note ? '<p class="sp-note">' + e(sp.note) + '</p>' : '') + '</div>';
   }
 
@@ -59,7 +62,7 @@
   const pillVenue = (s) => (s.venue || s.venueAddress
     ? '<div class="pill pill-v">' + I.iconSvg('konum') + '<div>' + (s.venue ? '<b>' + e(s.venue) + '</b>' : '') + (s.venueAddress ? '<span>' + e(s.venueAddress) + '</span>' : '') + '</div></div>' : '');
 
-  const api = { pillDate, pillVenue, titleClass, density, eyebrow, tag, titleBlock, badge, speakerBlock, photoBlock, qrBlock, dateLine, timeLines, dateInfo, timeInfo, venueInfo };
+  const api = { nameClass, tagClass, pillDate, pillVenue, titleClass, density, eyebrow, tag, titleBlock, badge, speakerBlock, photoBlock, qrBlock, dateLine, timeLines, dateInfo, timeInfo, venueInfo };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).kf = api;
 })();
