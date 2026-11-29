@@ -183,7 +183,7 @@
 .tpl-ev-kemer .photo { position: absolute; inset: 20px; border-radius: 50%; overflow: hidden; background: var(--placeholder); box-shadow: 0 0 0 5px var(--sand); }
 .tpl-ev-kemer .guest-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tpl-ev-kemer .medallion { width: 100%; height: 100%; display: block; }
-.tpl-ev-kemer .lower { position: absolute; left: 150px; right: 150px; top: 1130px; bottom: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+.tpl-ev-kemer .lower { position: absolute; left: 150px; right: 150px; top: 1130px; bottom: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
 .tpl-ev-kemer .who-label { margin: 0; font-weight: 800; font-size: calc(26px * var(--k, 1) * var(--ts, 1)); letter-spacing: .3em; padding-left: .3em; color: var(--sand); }
 .tpl-ev-kemer .who-name { margin: 6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: calc(62px * var(--k, 1) * var(--ts, 1)); line-height: 1.1; color: var(--on-primary); }
 .tpl-ev-kemer .s-label { color: var(--sand); }
@@ -195,10 +195,6 @@
 .tpl-ev-kemer .notes, .tpl-ev-kemer .desc { font-size: calc(34px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-kemer .badge { color: var(--on-primary); }
 .tpl-ev-kemer .benefit, .tpl-ev-kemer .tebrik { color: var(--sand); }
-.tpl-ev-kemer .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: var(--sand); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-.tpl-ev-kemer .bar strong { font-weight: 800; font-size: 38px; letter-spacing: .06em; color: var(--primary); }
-.tpl-ev-kemer .addr { font-weight: 500; font-size: 30px; color: var(--sand-text); }
-.tpl-ev-kemer .addr span + span::before { content: ', '; }
 
 /* ev-serit (silüetli, krem zemin + alt şerit) */
 .tpl-ev-serit { background-color: var(--bg); background-image: var(--pattern); }
@@ -209,7 +205,7 @@
 .tpl-ev-serit .script { font-size: calc(124px * var(--sc, 1)); margin-top: -12px; }
 .tpl-ev-serit .pill { margin-top: 18px; padding: 10px 52px; font-size: 33px; }
 .tpl-ev-serit .arch { position: absolute; left: 470px; top: 700px; width: 560px; height: auto; }
-.tpl-ev-serit .lower { position: absolute; left: 170px; right: 170px; top: 1190px; bottom: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.tpl-ev-serit .lower { position: absolute; left: 170px; right: 170px; top: 1190px; bottom: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
 .tpl-ev-serit .s-time { color: var(--primary); }
 .tpl-ev-serit .n-1 .s-time { font-size: calc(150px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-serit .n-2 .s-time { font-size: calc(112px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-serit .n-3 .s-time { font-size: calc(80px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-serit .r.n-1 .s-time { font-size: calc(100px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-serit .r.n-2 .s-time { font-size: calc(70px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-serit .r.n-3 .s-time { font-size: calc(56px * var(--k, 1) * var(--ts, 1)); }
@@ -217,10 +213,6 @@
 .tpl-ev-serit .notes, .tpl-ev-serit .desc { font-size: calc(34px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-serit .badge { color: var(--primary); }
 .tpl-ev-serit .benefit { color: var(--bronze); } .tpl-ev-serit .tebrik { color: var(--primary); }
-.tpl-ev-serit .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: var(--primary); border-top: 4px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.tpl-ev-serit .bar strong { font-weight: 800; font-size: 42px; letter-spacing: .06em; color: var(--on-primary); }
-.tpl-ev-serit .addr { font-weight: 500; font-size: 34px; color: var(--on-primary-soft); }
-.tpl-ev-serit .addr span + span::before { content: ', '; }
 
 /* yoğunluk: içerik çoksa yazılar küçülür (d1, d2) */
 .tpl-ev.d1 { --k: .84; } .tpl-ev.d2 { --k: .68; }
@@ -357,3 +349,28 @@
 .tpl-kf-sade .qr-note { font-family: var(--f-script); font-size: calc(40px * var(--k)); line-height: 1.1; color: var(--primary); max-width: 360px; }
 .tpl-kf-sade .sade-badge { position: absolute; left: 0; right: 0; top: 1690px; display: flex; justify-content: center; }
 .tpl-kf-sade .kf-badge { background: transparent; border: 3px solid var(--accent); color: var(--primary); border-radius: 100px; padding: 8px 40px; font-size: 32px; letter-spacing: .14em; }
+
+/* ---- Standart alt banner: tüm posterlerde zorunlu (logo yüzeyi sabit beyaz) ---- */
+.tpl-siluet-serit .footer-strip, .tpl-konuklu .footer-strip, .tpl-ev-kemer .footer-strip, .tpl-ev-serit .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-siluet-serit .foot-left, .tpl-konuklu .foot-left, .tpl-ev-kemer .foot-left, .tpl-ev-serit .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-siluet-serit .foot-logo, .tpl-konuklu .foot-logo, .tpl-ev-kemer .foot-logo, .tpl-ev-serit .foot-logo { height: 80px; width: auto; display: block; }
+.footer-strip .foot-addr { text-align: center; font-weight: 800; font-size: 30px; line-height: 1.25; color: #12302a; }
+.footer-strip .foot-addr span { display: block; }
+.footer-strip.compact { height: 112px; padding: 0 50px; }
+.footer-strip.compact .foot-left { font-size: 21px; gap: 4px; }
+.footer-strip.compact .foot-logo { height: 62px; }
+/* banner üstündeki renkli saat çubuğu (silüetli, konuklu) */
+.tpl-siluet-serit .bar, .tpl-konuklu .bar { bottom: 112px; height: 150px; }
+.tpl-siluet-serit .saat b, .tpl-konuklu .saat b { font-size: 96px; }
+.tpl-siluet-serit .bar i, .tpl-konuklu .bar i { height: 88px; }
+.tpl-siluet-serit .where strong, .tpl-konuklu .where strong { font-size: 36px; }
+.tpl-siluet-serit .addr, .tpl-konuklu .addr { font-size: 29px; }
+.tpl-siluet-serit .arch { width: 700px; left: 400px; }
+.tpl-siluet-serit .lower { top: 1296px; bottom: 282px; }
+.tpl-konuklu .photo-ring { top: 890px; left: 560px; width: 380px; height: 380px; }
+.tpl-konuklu .lower { top: 1290px; bottom: 282px; }
+
+.footer-strip.has-addr { padding: 0 44px; gap: 18px; }
+.footer-strip.has-addr .foot-left { font-size: 20px; white-space: nowrap; }
+.footer-strip.has-addr .foot-addr { font-size: 27px; white-space: nowrap; }
+.footer-strip.has-addr .foot-logo { height: 60px; }

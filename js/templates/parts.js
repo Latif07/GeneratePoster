@@ -6,11 +6,15 @@
 
   const LOGO = 'assets/logo-icmg-egitim-merkezi.png';
 
-  // Çerçeveli A4 posterlerin alt şeridi: solda ICMG adı, (varsa) ortada ek kurum logosu, sağda logo.
-  function footerStrip(partnerUrl) {
-    return '<div class="footer-strip">' +
+  // Standart alt banner (her posterde zorunlu): solda ICMG adı, (varsa) ek kurum logosu, (isteğe bağlı) ortada adres, sağda logo.
+  // partnerUrl: ek kurum logosu veri URL'si; opts: {address: string, compact: boolean}
+  function footerStrip(partnerUrl, opts) {
+    const o = opts || {};
+    const hasAddr = !!(o.address && addressLines(o.address));
+    return '<div class="footer-strip' + (o.compact ? ' compact' : '') + (hasAddr ? ' has-addr' : '') + '">' +
       '<div class="foot-left"><span>Islamic Community Millî Görüş</span><span>www.icmg.org.uk</span></div>' +
       (partnerUrl ? '<img class="partner-logo" src="' + e(partnerUrl) + '" alt="">' : '') +
+      (hasAddr ? '<div class="foot-addr">' + addressLines(o.address) + '</div>' : '') +
       '<img class="foot-logo" src="' + LOGO + '" alt="ICMG Enfield Eğitim Merkezi">' +
       '</div>';
   }

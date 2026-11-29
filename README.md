@@ -47,6 +47,9 @@ Poster türü **Konferans**, konuşmacılı programlar içindir (referans: Konfe
 ### Ortak yetenekler (sonraki etkinlik türleri de kullanır)
 - `js/qr.js` (QR), `js/icons.js` (22 çizgi simge: takvim, saat, konum, telefon, e-posta, web, mikrofon, kişiler, kitap, Kur'an, yemek, çay, tatlı, çocuk, top, mangal, kalp, yıldız, hilal, cami, hediye, müzik), `Poster.types.register` (yeni tür = kendi dosyasında alan listesi + `build`), şemada `photo` ve `image` alan türleri.
 
+## Alt banner (zorunlu)
+Her posterin en altında standart ICMG logo bandı bulunur (beyaz şerit, "Islamic Community Millî Görüş", logo; etkinlik Kemerli/Silüetli tasarımlarında ortada adres). Silüetli (saat altta) ve Özel konuklu tasarımlarında renkli saat çubuğu bandın hemen üstündedir. Yeni bir tasarım yazarken `Poster.parts.footerStrip(ekLogo, {address, compact})` kullanın; `tests/banner.e2e.mjs` banda sahip olmayan her tasarımı yakalar.
+
 ## Önemli: metinlerin kontrolü
 `js/content.js` içindeki ayet ve hadis metinleri hazırlanırken derlenmiştir ve **hepsi `verified: false`** işaretlidir.
 Posterde kullanmadan önce hocanızın/imamınızın Arapça metni, mealini ve kaynağı kontrol etmesini rica ediyoruz.
@@ -71,6 +74,7 @@ node tests/e2e.mjs                # tarayıcı testi (Playwright gerekir)
 node tests/theme.e2e.mjs          # görünüm arayüzü testi
 node tests/layout.e2e.mjs         # tüm düzen × tema × metin boyutu taşma testi
 node tests/golden.mjs check       # eski görünümün bozulmadığı (ekran görüntüsü) testi
+node tests/banner.e2e.mjs         # her posterde alt logo bandı zorunlu testi (11 tasarım × 2 tema)
 node tests/types.e2e.mjs          # poster türü seçici ve etkinlik formları
 node tests/events-layout.e2e.mjs  # etkinlik düzenleri × tema × en uzun içerik taşma testi
 node tests/kf.e2e.mjs             # konferans formu, fotoğraf/logo/QR, indirme

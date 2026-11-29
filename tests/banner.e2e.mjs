@@ -1,0 +1,43 @@
+// Her posterin en altında standart logo bandı olmalı: tam genişlik, en altta, beyaz, logo yüklü, içerik üstüne binmez.
+// 11 tasarım × 2 tema. Sunucu: python3 -m http.server 8765
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
+await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
+const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'kf-buyuk', 'kf-kart', 'kf-sade'];
+let bad = 0;
+for (const id of ids) for (const theme of ['zumrut', 'siyah']) {
+  const problems = await p.evaluate(async ([id, theme]) => {
+    const preset = Poster.theme.PRESETS.find((x) => x.id === theme);
+    const addr = '197–205 High Street, Ponders End, EN3 4DZ';
+    let state;
+    if (id.startsWith('ev-')) state = Poster.types.buildEventState('etkinlik', { title: 'Gençlik Gecesi', date: '2026-11-29', slots: [{ time: '19:00' }], description: 'Sohbet ve ikram.' }, { theme: preset, address: addr }).state;
+    else if (id.startsWith('kf-')) state = Poster.types.buildEventState('konferans', { title: 'Konferans', date: '2026-11-29', slots: [{ time: '19:00' }], speakerName: 'Ali Veli', qrUrl: 'https://a.b' }, { theme: preset }).state;
+    else state = Poster.buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: addr, theme: preset }).state;
+    document.getElementById('stage').innerHTML = Poster.getTemplate(id).render(state);
+    await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    const root = document.querySelector('.poster'), pr = root.getBoundingClientRect(), out = [];
+    const ban = root.querySelector('.footer-strip, .foot');
+    if (!ban) return ['no banner'];
+    const br = ban.getBoundingClientRect();
+    if (Math.abs(br.bottom - pr.bottom) > 1) out.push('banner is not flush with the bottom (' + Math.round(pr.bottom - br.bottom) + 'px gap)');
+    if (Math.abs(br.width - pr.width) > 1) out.push('banner is not full width');
+    if (br.height < 100 || br.height > 175) out.push('banner height ' + Math.round(br.height));
+    if (getComputedStyle(ban).backgroundColor !== 'rgb(255, 255, 255)') out.push('banner is not white');
+    const logo = [...ban.querySelectorAll('img')].find((i) => /logo-icmg-egitim-merkezi/.test(i.getAttribute('src')));
+    if (!logo || !logo.naturalWidth) out.push('logo missing or not loaded'); else { const lr = logo.getBoundingClientRect(); if (lr.height < 50 || lr.right > pr.right - 10 || lr.bottom > pr.bottom) out.push('logo placement'); }
+    // üstündeki içerik banda binmez
+    for (const s of ['.bar', '.lower', '.body', '.invite', '.kf-info', '.kart-lower', '.speaker', '.qr-box', '.hadis']) {
+      const el = root.querySelector(s); if (!el) continue;
+      const kids = el.children.length ? [...el.children] : [el]; const bottom = Math.max(...kids.map((k) => k.getBoundingClientRect().bottom));
+      if (bottom > br.top + 1) out.push(s + ' overlaps the banner (' + Math.round(bottom - br.top) + 'px)');
+    }
+    return out;
+  }, [id, theme]);
+  console.log(problems.length ? 'FAIL ' + id + ' ' + theme + ' → ' + problems.join('; ') : 'PASS ' + id + ' ' + theme);
+  if (problems.length) bad++;
+}
+await b.close();
+console.log(bad ? bad + ' of 22 FAILED' : 'ALL 22 BANNER CASES PASSED');
+process.exit(bad ? 1 : 0);

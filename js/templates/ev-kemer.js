@@ -23,8 +23,7 @@
         '<div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="photo-ring"><div class="photo">' + photo + '</div></div>' +
         '<div class="lower">' + who + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + '</div>' +
-        '<div class="bar"><strong>' + P.MERKEZ + '</strong><div class="addr">' + P.addressLines(s.address) + '</div></div>' +
-        '</div>';
+        P.footerStrip(null, { address: s.address }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

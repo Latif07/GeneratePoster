@@ -1,0 +1,36 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const parts = require('../js/templates/parts.js');
+const { buildState } = require('../js/state.js');
+const TY = require('../js/types.js');
+require('../js/type-konferans.js');
+
+const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
+const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit'];
+const KF = ['kf-buyuk', 'kf-kart', 'kf-sade'];
+const sabahState = buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
+const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-29', slots: [{ time: '19:00' }] }, { address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
+const kfState = TY.buildEventState('konferans', { title: 'Konferans', date: '2026-11-29', slots: [{ time: '19:00' }] }, {}).state;
+const all = [...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState])];
+
+test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
+  const plain = parts.footerStrip();
+  assert.ok(plain.startsWith('<div class="footer-strip">') && plain.includes('class="foot-logo"') && plain.includes('Islamic Community Millî Görüş'));
+  assert.ok(!plain.includes('foot-addr'));
+  const withAddr = parts.footerStrip(null, { address: '197–205 High Street, Ponders End, EN3 4DZ' });
+  assert.ok(withAddr.includes('<div class="foot-addr"><span>197–205 High Street</span><span>Ponders End, EN3 4DZ</span></div>'));
+  assert.ok(parts.footerStrip(null, { compact: true }).startsWith('<div class="footer-strip compact">'));
+  assert.ok(parts.footerStrip('data:image/png;base64,AA').includes('<img class="partner-logo" src="data:image/png;base64,AA"'), 'the old string argument still means the partner logo');
+  assert.ok(parts.footerStrip(null, { address: '<b>x</b>' }).includes('&lt;b&gt;x&lt;/b&gt;'));
+});
+test('every poster layout ends with the logo banner', () => {
+  for (const [name, state] of all) {
+    const t = require('../js/templates/' + name + '.js');
+    const h = t.render(state);
+    assert.ok(h.includes('src="' + parts.LOGO + '"'), name + ' has the logo');
+    const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
+    assert.ok(i > 0, name + ' has a banner element');
+    assert.ok(h.indexOf('class="title') < i || h.indexOf('class="title') < 0, name + ': the banner comes after the content');
+    assert.ok(h.lastIndexOf('</div>') > i && h.slice(i).split('<div').length - 1 <= 7, name + ': the banner is the last block');
+  }
+});

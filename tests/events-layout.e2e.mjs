@@ -50,7 +50,7 @@ for (const c of cases) {
     const R = (el) => el.getBoundingClientRect();
     const textBox = (el) => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
     const out = [], rel = (n) => Math.round(n - poster.top);
-    const floorEl = $q('.invite') || $q('.bar');
+    const floorEl = $q('.invite') || $q('.bar') || $q('.footer-strip');
     const floor = R(floorEl).top;
     const kids = (s) => { const e = $q(s); return e ? [...e.children].map(R).filter((x) => x.height > 0) : []; };
     const union = (rs) => rs.length ? { top: Math.min(...rs.map((x) => x.top)), bottom: Math.max(...rs.map((x) => x.bottom)) } : null;
