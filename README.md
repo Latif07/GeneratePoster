@@ -36,6 +36,17 @@ Sayfanın üstünden poster türünü seçin: **Sabah namazı**, **Bayram namaz�
 - İndirilen dosya adı: `bayram-namazi-2027-03-09.png`, `kermes-2026-12-12.png` gibi.
 - Yeni tür eklemek: `js/types.js` içine alan listesiyle bir tür tanımı ekleyin; yeni görünüm eklemek için `js/templates/ev-*.js` dosyalarını örnek alın.
 
+## Konferans
+Poster türü **Konferans**, konuşmacılı programlar içindir (referans: Konferans afişi).
+- **Alanlar:** seri adı, etiket ("KONFERANS"), başlık (zorunlu), vurgulu alt başlık, açıklama satırı, konuşmacı (etiket, unvan, ad, not, **fotoğraf**), tarih, saat (en çok 2 satır, aralık olabilir), mekân ve adres, **QR kod** (link yazın, çevrimdışı üretilir ve taranabilirliği test edilmiştir; not metni değiştirilebilir), rozet (örn. ÜCRETSİZ), isteğe bağlı **ek kurum logosu** (şeffaf PNG en iyisi).
+- **3 tasarım:** Büyük konuşmacı, Fotoğraf ve kartlar, Başlık odaklı (arka plan fotoğrafı destekler). Görünüm (renkler, yazı tipleri, düzenleyici) hepsinde çalışır; QR her zaman siyah-beyaz kalır.
+- Fotoğraf ve logo **oturumluktur**: sayfayı yenileyince yeniden yüklenir; yazılar ise saklanır. Fotoğraf 1200 px, logo 600 px'e küçültülür.
+- Sınırlar: başlık 60, alt başlık 40, açıklama 80, seri adı 50, etiket 20, mekân 60, adres 80, QR bağlantısı 200, QR notu 40, rozet 24, unvan 24, ad 40, konuşmacı notu 60 karakter. İçerik çoksa yazılar otomatik küçülür.
+- Dosya adı: `konferans-2026-10-17.png`.
+
+### Ortak yetenekler (sonraki etkinlik türleri de kullanır)
+- `js/qr.js` (QR), `js/icons.js` (22 çizgi simge: takvim, saat, konum, telefon, e-posta, web, mikrofon, kişiler, kitap, Kur'an, yemek, çay, tatlı, çocuk, top, mangal, kalp, yıldız, hilal, cami, hediye, müzik), `Poster.types.register` (yeni tür = kendi dosyasında alan listesi + `build`), şemada `photo` ve `image` alan türleri.
+
 ## Önemli: metinlerin kontrolü
 `js/content.js` içindeki ayet ve hadis metinleri hazırlanırken derlenmiştir ve **hepsi `verified: false`** işaretlidir.
 Posterde kullanmadan önce hocanızın/imamınızın Arapça metni, mealini ve kaynağı kontrol etmesini rica ediyoruz.
@@ -62,5 +73,8 @@ node tests/layout.e2e.mjs         # tüm düzen × tema × metin boyutu taşma t
 node tests/golden.mjs check       # eski görünümün bozulmadığı (ekran görüntüsü) testi
 node tests/types.e2e.mjs          # poster türü seçici ve etkinlik formları
 node tests/events-layout.e2e.mjs  # etkinlik düzenleri × tema × en uzun içerik taşma testi
+node tests/kf.e2e.mjs             # konferans formu, fotoğraf/logo/QR, indirme
+node tests/kf-layout.e2e.mjs      # konferans düzenleri × tema × uç içerik taşma testi
+node tests/qr.e2e.mjs             # QR kodun gerçekten taranması (jsqr: npm i)
 python3 scripts/build-embedded.py # font/logo değişince
 ```

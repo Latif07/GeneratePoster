@@ -90,3 +90,8 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
   .slot-row, .slot-row.no-range { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
   .slot-row [data-f="place"], .slot-row [data-f="label"] { grid-column: 1 / -1; }
 }
+
+.slot-row.no-place { grid-template-columns: minmax(0, 1.3fr) 88px 88px auto; }
+.slot-row.no-place.no-range { grid-template-columns: minmax(0, 1.3fr) 88px auto; }
+.file-field { margin-bottom: 10px; } .file-field .btn { margin: 4px 0; }
+@media (max-width: 560px) { .slot-row.no-place { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .slot-row.no-place [data-f="label"] { grid-column: 1 / -1; } }

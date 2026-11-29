@@ -19,7 +19,7 @@ async function run(label, url) {
   const row = (n) => '#evSlots .slot-row:nth-child(' + n + ')';
   const poster = () => p.locator('#scaler .poster');
 
-  check(label + ': five type buttons', (await p.locator('.type-btn').count()) === 5);
+  check(label + ': six type buttons (sabah + 4 event types + konferans)', (await p.locator('.type-btn').count()) === 6);
   check(label + ': sabah is the default type and keeps its cards', (await p.getAttribute('.type-btn[data-type="sabah"]', 'aria-pressed')) === 'true' && await p.isVisible('#dateTimeCard') && !(await p.isVisible('#eventCard')));
 
   await p.click('.type-btn[data-type="bayram"]');

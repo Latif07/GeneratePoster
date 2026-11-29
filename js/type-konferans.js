@@ -8,7 +8,7 @@
 
   const def = {
     id: 'konferans', label: 'Konferans', slug: 'konferans',
-    motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 2, range: true, guest: false, slotPlace: false,
+    motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 2, range: true, guest: false, slotPlace: false, slotLabelHint: 'Gün (örn. Cumartesi)',
     fields: [
       { key: 'eyebrow', kind: 'text', label: 'Seri adı / üst başlık (isteğe bağlı)', max: 50 },
       { key: 'tag', kind: 'text', label: 'Etiket', def: 'KONFERANS', max: 20 },

@@ -32,6 +32,8 @@
     return out;
   }
   const eventValues = loadEventValues();
+  const eventAssets = {};   // oturumluk görseller (konuşmacı fotoğrafı, ek logo): tür -> {anahtar: veri URL'si}; kaydedilmez
+  TY.TYPES.forEach((t) => { eventAssets[t.id] = {}; });
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
   let theme = themeStore.current() || TH.DEFAULT_THEME;
@@ -46,7 +48,7 @@
   const esc = F.escapeHtml;
   const eventCtx = () => ({
     theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim,
-    address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl
+    address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl, assets: eventAssets[typeId] || {}
   });
   const buildCurrent = () => (typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
   // Form geçersizken önizleme: yazılanları korur, eksikleri (tarih, saat, başlık) yer tutucuyla doldurur
@@ -139,14 +141,20 @@
       if (f.kind === 'select') return '<label>' + lab + '<select id="' + id + '" data-key="' + f.key + '">' + f.options.map((o) => '<option' + (v[f.key] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></label>';
       if (f.kind === 'date') return '<label>' + lab + '<input type="date" id="' + id + '" data-key="' + f.key + '" value="' + esc(v[f.key]) + '"></label>';
       if (f.kind === 'textarea' || f.kind === 'lines') return '<label>' + lab + '<textarea id="' + id + '" data-key="' + f.key + '" rows="' + (f.kind === 'lines' ? 4 : 3) + '"' + (f.kind === 'textarea' && f.max ? ' maxlength="' + f.max + '"' : '') + '>' + esc(v[f.key] || '') + '</textarea></label>';
+      if (f.kind === 'photo' || f.kind === 'image') {
+        const has = !!(eventAssets[typeId] || {})[f.key];
+        return '<div class="file-field"><label>' + lab + '<input type="file" id="evf-' + f.key + '" data-asset="' + f.key + '" data-kind="' + f.kind + '" accept="image/*"></label>' +
+          '<button type="button" class="btn ghost" data-clear-asset="' + f.key + '"' + (has ? '' : ' hidden') + '>Kaldır</button><p class="note" id="evm-' + f.key + '" hidden></p>' +
+          (f.kind === 'image' ? '<p class="note">Şeffaf PNG en iyi sonucu verir. Bu oturumda geçerlidir, kaydedilmez.</p>' : '<p class="note">Fotoğraf bu oturumda geçerlidir, kaydedilmez.</p>') + '</div>';
+      }
       if (f.kind === 'checkbox') return '<label class="check-row"><input type="checkbox" id="' + id + '" data-key="' + f.key + '"' + (v[f.key] ? ' checked' : '') + '> ' + lab + '</label>';
       if (f.kind === 'slots') {
         const rows = v.slots.map((r, i) =>
-          '<div class="slot-row' + (T.range ? '' : ' no-range') + '">' +
-          '<input type="text" data-f="label" maxlength="20" placeholder="Etiket (örn. 1. namaz)" value="' + esc(r.label) + '">' +
+          '<div class="slot-row' + (T.range ? '' : ' no-range') + (T.slotPlace === false ? ' no-place' : '') + '">' +
+          '<input type="text" data-f="label" maxlength="20" placeholder="' + esc(T.slotLabelHint || 'Etiket (örn. 1. namaz)') + '" value="' + esc(r.label) + '">' +
           '<input type="text" data-f="time" inputmode="decimal" maxlength="6" placeholder="' + (T.range ? 'Başlangıç' : '06:45') + '" value="' + esc(r.time) + '">' +
           (T.range ? '<input type="text" data-f="timeTo" inputmode="decimal" maxlength="6" placeholder="Bitiş" value="' + esc(r.timeTo) + '">' : '') +
-          '<input type="text" data-f="place" maxlength="40" placeholder="Yer (isteğe bağlı)" value="' + esc(r.place) + '">' +
+          (T.slotPlace === false ? '' : '<input type="text" data-f="place" maxlength="40" placeholder="Yer (isteğe bağlı)" value="' + esc(r.place) + '">') +
           (v.slots.length > 1 ? '<button type="button" data-del-slot="' + i + '" aria-label="Bu satırı sil" title="Sil">✕</button>' : '') + '</div>').join('');
         return '<div class="slots-edit"><p class="note">' + esc(f.label) + (f.hint ? ' — ' + esc(f.hint) : '') + '</p><div id="evSlots">' + rows + '</div>' +
           '<button type="button" id="addSlot" class="btn ghost"' + (v.slots.length >= T.maxRows ? ' hidden' : '') + '>+ Satır ekle</button></div>';
@@ -314,10 +322,29 @@
 
     $('#typeBar').addEventListener('click', (e) => { const b = e.target.closest('.type-btn'); if (b) setType(b.dataset.type); });
     const evForm = $('#eventForm');
-    ['input', 'change'].forEach((ev) => evForm.addEventListener(ev, () => { readEventForm(); renderAll(); }));
+    ['input', 'change'].forEach((ev) => evForm.addEventListener(ev, (e) => {
+      if (e.target && e.target.matches && e.target.matches('input[type=file]')) return;   // dosyalar kendi işleyicisinde
+      readEventForm(); renderAll();
+    }));
+    evForm.addEventListener('change', async (e) => {
+      const inp = e.target; if (!inp || !inp.matches || !inp.matches('input[type=file][data-asset]')) return;
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const key = inp.dataset.asset, kind = inp.dataset.kind, msg = $('#evm-' + key);
+      try {
+        eventAssets[typeId][key] = await P.photo.downscaleImage(f, kind === 'image' ? 600 : 1200, { keepAlpha: kind === 'image' });
+        msg.hidden = true; msg.textContent = '';
+      } catch (err) {
+        inp.value = ''; msg.hidden = false;
+        msg.textContent = err && /resim/.test(err.message) ? err.message : 'Bu dosya resim olarak açılamadı. JPG veya PNG deneyin.';
+      }
+      const clr = $('[data-clear-asset="' + key + '"]'); if (clr) clr.hidden = !eventAssets[typeId][key];
+      renderAll();
+    });
     evForm.addEventListener('click', (e) => {
       const T = TY.getType(typeId), v = eventValues[typeId];
       if (e.target.closest('#addSlot')) { readEventForm(); if (v.slots.length < T.maxRows) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); return; }
+      const clr = e.target.closest('[data-clear-asset]');
+      if (clr) { const k = clr.dataset.clearAsset; delete eventAssets[typeId][k]; const inp = $('#evf-' + k); if (inp) inp.value = ''; clr.hidden = true; renderAll(); return; }
       const del = e.target.closest('[data-del-slot]');
       if (del) { readEventForm(); v.slots.splice(Number(del.dataset.delSlot), 1); if (!v.slots.length) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); }
     });
