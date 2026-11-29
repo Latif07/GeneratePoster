@@ -1,17 +1,22 @@
 (function () {
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const F = isNode ? require('../format.js') : window.Poster.format;
+  const Q = isNode ? require('../qr.js') : window.Poster.qr;
   const e = F.escapeHtml;
 
   const LOGO = 'assets/logo-icmg-egitim-merkezi.png';
 
-  // Çerçeveli A4 posterlerin alt şeridi: solda ICMG adı, sağda logo.
-  function footerStrip() {
+  // Çerçeveli A4 posterlerin alt şeridi: solda ICMG adı, (varsa) ortada ek kurum logosu, sağda logo.
+  function footerStrip(partnerUrl) {
     return '<div class="footer-strip">' +
       '<div class="foot-left"><span>Islamic Community Millî Görüş</span><span>www.icmg.org.uk</span></div>' +
+      (partnerUrl ? '<img class="partner-logo" src="' + e(partnerUrl) + '" alt="">' : '') +
       '<img class="foot-logo" src="' + LOGO + '" alt="ICMG Enfield Eğitim Merkezi">' +
       '</div>';
   }
+
+  // Link -> QR kod (satır içi SVG); boş/çok uzun link -> ''
+  const qrSvg = (url) => Q.qrSvg(url) || '';
 
   function domeIcon() {
     return '<svg class="dome" viewBox="0 0 136 70" aria-hidden="true">' +
@@ -171,7 +176,7 @@
     return h;
   }
 
-  const api = { uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();
