@@ -18,6 +18,9 @@
   let tplId = pickTpl(typeId);
   const lastStates = {};
 
+  // Tek türün varsayılan girdileri (tarih: bir sonraki Pazar)
+  const freshValues = (id) => { const v = TY.defaultValues(id); v.date = F.nextSunday(new Date()); return v; };
+
   // Etkinlik türlerinin girdileri (tür başına saklanır); bozuk/eksik kayıt varsayılanla tamamlanır
   function loadEventValues() {
     const saved = store.get('poster.events', {}) || {};
@@ -110,6 +113,8 @@
     const k = prev.clientWidth / t.size.w;
     $('#scaler').style.transform = 'scale(' + k + ')';
     prev.style.height = Math.round(t.size.h * k) + 'px';
+    const fw = r.ok ? P.fit.problems(document.querySelector('#scaler .poster')) : [];
+    $('#fitWarn').hidden = !fw.length; $('#fitWarn').textContent = fw.join(' ');
 
     templatesFor(typeId).forEach((tp) => {
       const card = document.querySelector('.tpl-card[data-id="' + tp.id + '"]');
@@ -147,7 +152,7 @@
       if (f.kind === 'photo' || f.kind === 'image') {
         const has = !!(eventAssets[typeId] || {})[f.key];
         return '<div class="file-field"><label>' + lab + '<input type="file" id="evf-' + f.key + '" data-asset="' + f.key + '" data-kind="' + f.kind + '" accept="image/*"></label>' +
-          '<button type="button" class="btn ghost" data-clear-asset="' + f.key + '"' + (has ? '' : ' hidden') + '>Kaldır</button><p class="note" id="evm-' + f.key + '" hidden></p>' +
+          '<button type="button" class="btn ghost" data-clear-asset="' + f.key + '"' + (has ? '' : ' hidden') + '>Varsayılana dön</button><p class="note" id="evm-' + f.key + '" hidden></p>' +
           (f.kind === 'image' ? '<p class="note">Şeffaf PNG en iyi sonucu verir. Bu oturumda geçerlidir, kaydedilmez.</p>' : '<p class="note">Fotoğraf bu oturumda geçerlidir, kaydedilmez.</p>') + '</div>';
       }
       if (f.kind === 'checkbox') return '<label class="check-row"><input type="checkbox" id="' + id + '" data-key="' + f.key + '"' + (v[f.key] ? ' checked' : '') + '> ' + lab + '</label>';
@@ -297,7 +302,7 @@
     $('#bgPhoto').addEventListener('change', async (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
       try {
-        const url = await P.photo.downscaleImage(f, 1600);
+        const url = await P.photo.downscaleImage(f, 2000);
         bgPhotoUrl = url; bgMsg('');
         bgDim = P.photo.suggestDim(await P.photo.averageLuminance(url));
         $('#bgDim').value = String(Math.round(bgDim * 100));
@@ -329,15 +334,34 @@
     draw();
   }
 
+  const saveForm = () => store.set('poster.form', { time: $('#time').value, address: $('#address').value, guestName: $('#guestName').value, selected });
+
+  // Bu türün (sabah veya etkinlik) tüm girdilerini varsayılana döndürür
+  function resetPoster() {
+    if (!window.confirm('Bu posterde yazdığınız her şey silinecek. Devam edilsin mi?')) return;
+    if (typeId === 'sabah') {
+      selected = []; photoUrl = null; $('#guestName').value = ''; $('#guestPhoto').value = ''; setPhotoMsg('');
+      $('#time').value = '06:45'; $('#date').value = F.nextSunday(new Date());
+      saveForm(); renderItems();
+    } else {
+      eventValues[typeId] = freshValues(typeId); eventAssets[typeId] = {};
+      store.set('poster.events', eventValues); renderEventForm();
+    }
+    renderAll();
+  }
+
   function init() {
     $('#date').value = F.nextSunday(new Date());
     const saved = store.get('poster.form', {});
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
+    if (typeof saved.guestName === 'string') $('#guestName').value = saved.guestName.slice(0, 80);
+    if (Array.isArray(saved.selected)) { const ok = new Set(allContent().map((x) => x.id)); selected = saved.selected.filter((id) => ok.has(id)); }
     buildTypeBar();
     buildIdent();
     $('#hijri').checked = showHijri;
     $('#hijri').addEventListener('change', () => { showHijri = $('#hijri').checked; store.set('poster.hijri', showHijri); renderAll(); });
+    $('#resetPoster').addEventListener('click', resetPoster);
     buildCards();
     renderEventForm();
     buildThemeCards();
@@ -358,7 +382,7 @@
       const f = inp.files && inp.files[0]; if (!f) return;
       const key = inp.dataset.asset, kind = inp.dataset.kind, msg = $('#evm-' + key);
       try {
-        eventAssets[typeId][key] = await P.photo.downscaleImage(f, kind === 'image' ? 600 : 1200, { keepAlpha: kind === 'image' });
+        eventAssets[typeId][key] = await P.photo.downscaleImage(f, kind === 'image' ? 600 : 2000, { keepAlpha: kind === 'image' });
         msg.hidden = true; msg.textContent = '';
       } catch (err) {
         inp.value = ''; msg.hidden = false;
@@ -378,10 +402,10 @@
     $('#cards').addEventListener('click', (e) => {
       const c = e.target.closest('.tpl-card'); if (!c) return;
       tplId = c.dataset.id; tplByType[typeId] = tplId; store.set('poster.tplByType', tplByType); store.set('poster.tpl', tplByType.sabah || 'sade');
-      selected = selected.slice(0, maxN()); renderItems(); renderAll();
+      selected = selected.slice(0, maxN()); saveForm(); renderItems(); renderAll();
     });
     ['#date', '#time', '#guestName', '#address'].forEach((s) => $(s).addEventListener('input', () => {
-      store.set('poster.form', { time: $('#time').value, address: $('#address').value });
+      saveForm();
       renderAll();
     }));
     $('#items').addEventListener('click', (e) => {
@@ -389,19 +413,19 @@
       e.preventDefault();
       const id = d.dataset.del;
       customItems = customItems.filter((x) => x.id !== id); store.set('poster.custom', customItems);
-      selected = selected.filter((x) => x !== id);
+      selected = selected.filter((x) => x !== id); saveForm();
       renderItems(); renderAll();
     });
     $('#search').addEventListener('input', renderItems);
     $('#typeFilter').addEventListener('change', renderItems);
     $('#items').addEventListener('change', (e) => {
       const id = e.target.dataset && e.target.dataset.id; if (!id) return;
-      selected = e.target.checked ? selected.concat(id).slice(0, maxN()) : selected.filter((x) => x !== id);
+      selected = e.target.checked ? selected.concat(id).slice(0, maxN()) : selected.filter((x) => x !== id); saveForm();
       renderItems(); renderAll();
     });
     $('#guestPhoto').addEventListener('change', async (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
-      try { photoUrl = await P.photo.downscaleImage(f); setPhotoMsg(''); }
+      try { photoUrl = await P.photo.downscaleImage(f, 2000); setPhotoMsg(''); }
       catch (err) { photoUrl = null; e.target.value = ''; setPhotoMsg(err.message); }
       renderAll();
     });

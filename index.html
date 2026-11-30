@@ -136,9 +136,11 @@
   <section class="side">
     <div class="card sticky">
       <div id="preview" class="preview"><div id="scaler"></div></div>
+      <p id="fitWarn" class="errors" role="status" aria-live="polite" hidden></p>
       <div class="actions">
         <label class="check"><input id="hq" type="checkbox"> 2× baskı kalitesi (büyük dosya)</label>
         <button id="download" class="btn" type="button">PNG olarak indir</button>
+        <button id="resetPoster" class="btn ghost" type="button">Bu posteri sıfırla</button>
       </div>
     </div>
   </section>
@@ -159,6 +161,7 @@
 <script src="js/theme-gen.js"></script>
 <script src="js/theme-store.js"></script>
 <script src="js/photo.js"></script>
+<script src="js/fit.js"></script>
 <script src="js/export.js"></script>
 <script src="js/templates/registry.js"></script>
 <script src="js/templates/parts.js"></script>

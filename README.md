@@ -90,3 +90,8 @@ python3 scripts/build-embedded.py # font/logo değişince
 - **Hicri tarih:** "Adres ve tarih" kartındaki kutu açılınca tarih gösteren düzenlerde (silüetli, hap, etkinlik düzenleri, konferans) hicri tarih küçük bir satır olarak eklenir. Sade, ayetli ve konuklu düzenler tarih göstermediği için etkilenmez.
 - **Tarih aralığı:** Kermes, ekstra etkinlik ve konferansta "Bitiş tarihi" doldurulursa "5–7 HAZİRAN 2026" gibi yazılır (bitiş başlangıçtan sonra olmalı).
 - **QR kod:** Bayramlaşma, kermes ve ekstra etkinlikte bağlantı yazılırsa posterde QR kod ve not çıkar (konferansta zaten vardı). Bayram namazı ve sabah posterinde QR yoktur.
+
+## Kalıcılık, sıfırlama, uyarı
+- Yazdıklarınız (etkinlik formları, sabah saati, seçili ayet/hadis, konuk adı, kimlik, hicri tarih seçeneği) tarayıcıda saklanır; sayfa yenilenince kalır. Fotoğraflar ve ek logo yalnızca açık oturumda geçerlidir.
+- "Bu posteri sıfırla" seçili türü varsayılana döndürür. Fotoğraf alanlarında yeni dosya seçmek değiştirir, "Varsayılana dön" kaldırır. Yüklenen fotoğraflar en fazla 2000 piksele küçültülür.
+- İçerik alt banda binerse önizlemenin altında "Metni kısaltın" uyarısı çıkar.
