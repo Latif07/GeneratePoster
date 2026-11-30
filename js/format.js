@@ -45,6 +45,18 @@
     return { dayName: pa.dayName + ' – ' + pb.dayName, dayUpper: pa.dayUpper + ' – ' + pb.dayUpper, dateUpper, hijriUpper: pa.hijriUpper };
   }
 
+  // Kısa tarih: "5 Haziran" / "5–7 Haziran" / "30 Haziran – 2 Temmuz" (bitiş geçersizse yalnız başlangıç); geçersizse null
+  function dateShort(a, b) {
+    if (!dateParts(a)) return null;
+    const [y1, m1, d1] = a.split('-').map(Number);
+    if (b && dateRange(a, b)) {
+      const [y2, m2, d2] = b.split('-').map(Number);
+      if (y1 === y2 && m1 === m2) return d1 + '–' + d2 + ' ' + MONTHS[m1 - 1];
+      return d1 + ' ' + MONTHS[m1 - 1] + (y1 === y2 ? '' : ' ' + y1) + ' – ' + d2 + ' ' + MONTHS[m2 - 1] + (y1 === y2 ? '' : ' ' + y2);
+    }
+    return d1 + ' ' + MONTHS[m1 - 1];
+  }
+
   function fileNameFor(iso, slug) {
     return (slug || 'sabah-namazi') + '-' + iso + '.png';
   }
@@ -67,7 +79,7 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
-  const api = { formatTime, dateParts, dateRange, fileNameFor, escapeHtml, lengthClass, nextSunday };
+  const api = { formatTime, dateParts, dateRange, dateShort, fileNameFor, escapeHtml, lengthClass, nextSunday };
   if (typeof module !== 'undefined') module.exports = api;
   else (window.Poster = window.Poster || {}).format = api;
 })();

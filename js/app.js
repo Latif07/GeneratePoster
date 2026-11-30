@@ -136,7 +136,11 @@
 
   // ---------- Poster türü ve etkinlik formu ----------
   function buildTypeBar() {
-    $('#typeBar').innerHTML = TY.TYPES.map((t) => '<button type="button" class="type-btn" data-type="' + esc(t.id) + '" aria-pressed="' + (t.id === typeId) + '">' + esc(t.label) + '</button>').join('');
+    let sepDone = false;
+    $('#typeBar').innerHTML = TY.TYPES.map((t) => {
+      const sep = t.group === 'program' && !sepDone ? (sepDone = true, '<p class="type-group">Hazır programlar</p>') : '';
+      return sep + '<button type="button" class="type-btn" data-type="' + esc(t.id) + '" aria-pressed="' + (t.id === typeId) + '">' + esc(t.label) + '</button>';
+    }).join('');
   }
 
   function renderEventForm() {

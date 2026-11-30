@@ -95,3 +95,9 @@ python3 scripts/build-embedded.py # font/logo değişince
 - Yazdıklarınız (etkinlik formları, sabah saati, seçili ayet/hadis, konuk adı, kimlik, hicri tarih seçeneği) tarayıcıda saklanır; sayfa yenilenince kalır. Fotoğraflar ve ek logo yalnızca açık oturumda geçerlidir.
 - "Bu posteri sıfırla" seçili türü varsayılana döndürür. Fotoğraf alanlarında yeni dosya seçmek değiştirir, "Varsayılana dön" kaldırır. Yüklenen fotoğraflar en fazla 2000 piksele küçültülür.
 - İçerik alt banda binerse önizlemenin altında "Metni kısaltın" uyarısı çıkar.
+
+## Hazır programlar
+Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvaltısı, Kahvaltılı sohbet, Kapanış programı, Cenaze yıkama semineri, Gençlik buluşması, Ev sohbetleri, Ortaöğretim kampı, Gençlik kampı, Hayırlı gece. Her birinde kendi formu ve iki düzen (Çerçeveli, Renkli başlık) vardır.
+- **Fotoğraf kolajı:** Kapanış (3 fotoğraf), Gençlik buluşması (çapraz 2 fotoğraf), kamplar (büyük + küçük) ve diğerlerinde tek fotoğraf yuvası. Yuva boşsa kolaj gizlenir; doldurdukça belirir. Fotoğraf üstüne etiket yazılabilir.
+- Kamplarda başlangıç ve bitiş tarihi, her programda QR ve hicri tarih seçenekleri geçerlidir.
+- Metin çoksa yazılar kademeli küçülür; yine de sığmazsa önizleme altında uyarı çıkar.
