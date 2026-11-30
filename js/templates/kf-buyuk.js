@@ -15,7 +15,7 @@
         '<div class="paper"></div>' +
         '<div class="photo-wrap">' + K.photoBlock(s) + '</div>' + K.badge(s) + K.speakerBlock(s) +
         '<div class="kf-info">' + K.pillDate(s) + K.pillVenue(s) + '</div>' +
-        P.footerStrip(s.partnerLogoUrl) + '</div>';
+        P.footerStrip(s.partnerLogoUrl, { ident: s.ident }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

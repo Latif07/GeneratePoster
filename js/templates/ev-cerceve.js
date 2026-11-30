@@ -17,7 +17,7 @@
         EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="body">' + EV.guestBlock(s) + P.slotsBlock(s, 'colon') + EV.noteBox(s) + EV.extras(s, false) + '</div>' +
         '<div class="invite">' + (s.tebrik ? F.escapeHtml(s.tebrik) : 'TÜM CEMAATİMİZ DAVETLİDİR') + '</div>' +
-        P.footerStrip() + '</div>';
+        P.footerStrip(null, { ident: s.ident }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

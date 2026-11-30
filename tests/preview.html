@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><base href="../">
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/posters.css">
 <body style="margin:0"><div id="stage"></div>
-<script src="vendor/qrcode.js"></script><script src="js/qr.js"></script><script src="js/icons.js"></script><script src="js/format.js"></script><script src="js/content.js"></script><script src="js/theme.js"></script><script src="js/state.js"></script>
+<script src="vendor/qrcode.js"></script><script src="js/qr.js"></script><script src="js/icons.js"></script><script src="js/format.js"></script><script src="js/ident.js"></script><script src="js/content.js"></script><script src="js/theme.js"></script><script src="js/state.js"></script>
 <script src="js/templates/registry.js"></script><script src="js/templates/parts.js"></script>
 <script src="js/photo.js"></script><script src="js/types.js"></script><script src="js/type-konferans.js"></script><script src="js/templates/sade.js"></script><script src="js/templates/ayetli.js"></script><script src="js/templates/siluet-serit.js"></script><script src="js/templates/siluet-hap.js"></script><script src="js/templates/konuklu.js"></script><script src="js/templates/ev-parts.js"></script><script src="js/templates/ev-cerceve.js"></script><script src="js/templates/ev-kemer.js"></script><script src="js/templates/ev-serit.js"></script><script src="js/templates/kf-parts.js"></script><script src="js/templates/kf-buyuk.js"></script><script src="js/templates/kf-kart.js"></script><script src="js/templates/kf-sade.js"></script>
 <script>
@@ -19,5 +19,6 @@
     if (!er.ok) throw new Error(er.errors.join(' | '));
     state = er.state;
   }
+  if (q.get('ident')) state.ident = JSON.parse(q.get('ident'));
   document.getElementById('stage').innerHTML = Poster.getTemplate(q.get('tpl') || 'sade').render(state);
 </script>

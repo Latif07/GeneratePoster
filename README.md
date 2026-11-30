@@ -82,3 +82,6 @@ node tests/kf-layout.e2e.mjs      # konferans düzenleri × tema × uç içerik 
 node tests/qr.e2e.mjs             # QR kodun gerçekten taranması (jsqr: npm i)
 python3 scripts/build-embedded.py # font/logo değişince
 ```
+
+## Kimlik ve alt bilgi
+"Kimlik ve alt bilgi" kartından alt bandın logosu ve yazıları seçilir: teşkilat (Eğitim Merkezi varsayılan, Şube, Kadınlar Kolları, Gençlik Kolları), birim (Eğitim, İrşad, … veya kendi yazınız), web sitesi, sosyal medya, e-posta. Seçim tarayıcıda saklanır, "Varsayılana döndür" ile sıfırlanır. Siluet-hap düzeninde sol tarafta yalnız ICMG yazı logosu vardır, web/sosyal/e-posta satırları orada gösterilmez.

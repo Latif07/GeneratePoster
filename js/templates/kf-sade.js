@@ -16,7 +16,7 @@
         '<div class="top">' + P.domeIcon() + K.tag(s) + K.eyebrow(s) + K.titleBlock(s) + '</div>' +
         '<div class="body">' + speaker + '<div class="sade-info">' + K.dateInfo(s) + K.timeInfo(s) + K.venueInfo(s) + '</div>' + K.qrBlock(s) + '</div>' +
         (s.badge ? '<div class="sade-badge">' + K.badge(s) + '</div>' : '') +
-        P.footerStrip(s.partnerLogoUrl) + '</div>';
+        P.footerStrip(s.partnerLogoUrl, { ident: s.ident }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

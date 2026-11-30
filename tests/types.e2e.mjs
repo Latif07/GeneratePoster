@@ -85,7 +85,7 @@ async function run(label, url) {
     const vis = [...document.querySelectorAll('.controls .card:not([hidden]) > h2 > .n')];
     return { n: vis.length, inc: vis.every((e) => getComputedStyle(e, '::before').counterIncrement.startsWith('step')), hiddenCards: document.querySelectorAll('.controls .card[hidden]').length };
   });
-  check(label + ': visible cards use the step counter (6 in sabah, hidden ones are skipped)', num.n === 6 && num.inc && num.hiddenCards >= 1, JSON.stringify(num));
+  check(label + ': visible cards use the step counter (7 in sabah, hidden ones are skipped)', num.n === 7 && num.inc && num.hiddenCards >= 1, JSON.stringify(num));
 
   await p.click('.type-btn[data-type="kermes"]');
   await p.reload(); await p.waitForSelector('.type-btn');

@@ -27,7 +27,7 @@
         '<div class="rule"><span>NAMAZ</span><i></i><span>ZİKİR</span><i></i><span>DUA</span><i></i><span>İKRAM</span></div></div>' +
         '<div class="lower">' + box + ex + '</div>' +
         '<div class="invite">TÜM CEMAATİMİZ DAVETLİDİR</div>' +
-        P.footerStrip() + '</div>';
+        P.footerStrip(null, { ident: s.ident }) + '</div>';
     }
   };
 

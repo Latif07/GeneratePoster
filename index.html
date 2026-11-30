@@ -114,6 +114,18 @@
       <p id="photoMsg" class="note" hidden></p>
     </div>
 
+    <div class="card" id="identCard">
+      <h2><span class="n"></span> Kimlik ve alt bilgi</h2>
+      <p class="note">Poster altındaki bandın logosu ve yazıları. Varsayılan: Enfield Eğitim Merkezi.</p>
+      <div id="tesList" class="chips" role="group" aria-label="Teşkilat"></div>
+      <div id="birimList" class="chips" role="group" aria-label="Birim"></div>
+      <label>Birim (başka ise yazın)<input id="birimOzel" type="text" maxlength="30" placeholder="Örn. Hafızlık"></label>
+      <label>Web sitesi<input id="identWeb" type="text" maxlength="40"></label>
+      <label>Sosyal medya<input id="identSocial" type="text" maxlength="40" placeholder="@kullaniciadi"></label>
+      <label>E-posta<input id="identEmail" type="text" maxlength="40" placeholder="info@..."></label>
+      <button id="identReset" class="btn secondary" type="button">Varsayılana döndür</button>
+    </div>
+
     <div class="card">
       <h2><span class="n"></span> Adres</h2>
       <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
@@ -137,6 +149,7 @@
 <script src="js/qr.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/format.js"></script>
+<script src="js/ident.js"></script>
 <script src="js/content.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/state.js"></script>

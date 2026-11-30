@@ -14,7 +14,7 @@
         '<div class="kart-photo">' + K.photoBlock(s) + '</div>' + K.badge(s) + K.qrBlock(s) +
         '<div class="kart-lower' + (s.speaker ? '' : ' nosp') + '">' + (s.speaker ? '<div class="kart-name">' + K.speakerBlock(s) + '</div>' : '') +
         '<div class="kart-cards">' + K.dateInfo(s) + K.timeInfo(s) + K.venueInfo(s) + '</div></div>' +
-        P.footerStrip(s.partnerLogoUrl) + '</div>';
+        P.footerStrip(s.partnerLogoUrl, { ident: s.ident }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

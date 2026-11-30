@@ -18,7 +18,7 @@
         '<div class="lower"><div class="rule">NAMAZ · ZİKİR · DUA · İKRAM</div>' + P.hadisBlock(s.items[0]) + '</div>' +
         '<div class="foot"><img class="wordmark" src="assets/icmg-wordmark.png" alt="">' +
         '<div class="addr">' + P.addressLines(s.address) + '</div>' +
-        '<img class="logo" src="' + P.LOGO + '" alt="ICMG Enfield Eğitim Merkezi"></div>' +
+        P.brandLogo(s.ident, 'logo') + '</div>' +
         '</div>';
     }
   };

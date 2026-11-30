@@ -374,3 +374,28 @@
 .footer-strip.has-addr .foot-left { font-size: 20px; white-space: nowrap; }
 .footer-strip.has-addr .foot-addr { font-size: 27px; white-space: nowrap; }
 .footer-strip.has-addr .foot-logo { height: 60px; }
+
+/* Kimlik: teşkilat/birim bloğu (alt bantta sağ) ve 3 satırlı sol metin */
+.footer-strip .foot-left.l3 { gap: 3px; font-size: 21px; }
+.footer-strip.compact .foot-left.l3 { font-size: 18px; gap: 1px; }
+.lockup { display: flex; align-items: center; gap: 16px; color: #12302a; }
+.lockup .lk-logo { height: 46px; width: auto; display: block; }
+.lockup .lk-text { display: flex; flex-direction: column; justify-content: center; border-left: 3px solid #12302a; padding-left: 16px; line-height: 1.15; }
+.lockup .lk-sube { font-size: 26px; font-weight: 500; letter-spacing: .06em; }
+.lockup .lk-tes { font-size: 26px; font-weight: 800; letter-spacing: .04em; }
+.lockup .lk-birim { font-size: 24px; font-weight: 600; }
+.lockup .lk-n3 .lk-sube, .lockup .lk-n3 .lk-tes { font-size: 22px; }
+.lockup .lk-n3 .lk-birim { font-size: 21px; }
+.footer-strip.compact .lockup .lk-logo, .tpl-siluet-hap .lockup .lk-logo { height: 36px; }
+.footer-strip.compact .lockup .lk-sube, .footer-strip.compact .lockup .lk-tes { font-size: 20px; }
+.footer-strip.compact .lockup .lk-birim { font-size: 19px; }
+.footer-strip.compact .lockup .lk-n3 .lk-sube, .footer-strip.compact .lockup .lk-n3 .lk-tes { font-size: 17px; }
+.footer-strip.compact .lockup .lk-n3 .lk-birim { font-size: 16px; }
+.footer-strip.has-addr .lockup .lk-logo { height: 34px; }
+.footer-strip.has-addr .lockup .lk-sube, .footer-strip.has-addr .lockup .lk-tes { font-size: 19px; }
+.footer-strip.has-addr .lockup .lk-birim { font-size: 18px; }
+.footer-strip.has-addr .lockup .lk-n3 .lk-sube, .footer-strip.has-addr .lockup .lk-n3 .lk-tes { font-size: 16px; }
+.footer-strip.has-addr .lockup .lk-n3 .lk-birim { font-size: 15px; }
+.footer-strip.has-addr .lockup, .footer-strip.has-addr .lk-text { white-space: nowrap; }
+.tpl-siluet-hap .lockup .lk-sube, .tpl-siluet-hap .lockup .lk-tes { font-size: 22px; }
+.tpl-siluet-hap .lockup .lk-birim { font-size: 20px; }

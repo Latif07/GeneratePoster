@@ -37,6 +37,7 @@
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
   let theme = themeStore.current() || TH.DEFAULT_THEME;
+  let ident = P.ident.validateIdent(store.get('poster.ident', null));
   let bgPhotoUrl = null, bgDim = 0.5;   // arka plan fotoğrafı oturumluktur, temaya kaydedilmez
 
   const allContent = () => P.content.mergeCustom(P.content.CONTENT, customItems);
@@ -50,17 +51,18 @@
     theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim,
     address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl, assets: eventAssets[typeId] || {}
   });
-  const buildCurrent = () => (typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
+  const withIdent = (r) => { if (r && r.ok) r.state.ident = ident; return r; };
+  const buildCurrent = () => withIdent(typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
   // Form geçersizken önizleme: yazılanları korur, eksikleri (tarih, saat, başlık) yer tutucuyla doldurur
   function fallbackState() {
-    if (typeId === 'sabah') return P.buildState({ date: F.nextSunday(new Date()), time: '06:45', itemIds: [], address: $('#address').value }).state;
+    if (typeId === 'sabah') return withIdent(P.buildState({ date: F.nextSunday(new Date()), time: '06:45', itemIds: [], address: $('#address').value })).state;
     const v = { ...TY.defaultValues(typeId), ...eventValues[typeId] };
     if (!F.dateParts(v.date)) v.date = F.nextSunday(new Date());
     const rows = (v.slots || []).filter((r) => r && F.formatTime(String(r.time || '').trim(), 'colon') && (!r.timeTo || F.formatTime(String(r.timeTo).trim(), 'colon')));
     v.slots = rows.length ? rows : [{ time: '06:45' }];
     if (!String(v.title || '').trim() && typeId !== 'bayram') v.title = (TY.getType(typeId).fields.find((f) => f.key === 'title') || {}).def || 'Etkinlik başlığı';
     const b = TY.buildEventState(typeId, v, eventCtx());
-    return b.ok ? b.state : lastStates[typeId];
+    return b.ok ? withIdent(b).state : lastStates[typeId];
   }
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
 
@@ -305,12 +307,34 @@
     $('#bgClear').addEventListener('click', () => { bgPhotoUrl = null; $('#bgPhoto').value = ''; bgMsg(''); renderAll(); });
   }
 
+  // Kimlik ve alt bilgi kartı
+  function buildIdent() {
+    const ID = P.ident;
+    const draw = () => {
+      $('#tesList').innerHTML = ID.TESKILATLAR.map((t) => '<button type="button" class="chip' + (t.id === ident.teskilat ? ' on' : '') + '" data-tes="' + t.id + '">' + esc(t.label) + '</button>').join('');
+      $('#birimList').innerHTML = '<button type="button" class="chip' + (!ident.birim ? ' on' : '') + '" data-birim="">Birim yok</button>' +
+        ID.BIRIMLER.map((b) => '<button type="button" class="chip' + (b === ident.birim ? ' on' : '') + '" data-birim="' + esc(b) + '">' + esc(b) + '</button>').join('');
+      $('#birimOzel').value = ID.BIRIMLER.includes(ident.birim) ? '' : ident.birim;
+      $('#identWeb').value = ident.web; $('#identSocial').value = ident.social; $('#identEmail').value = ident.email;
+    };
+    const apply = (patch, redraw) => { ident = ID.validateIdent({ ...ident, ...patch }); store.set('poster.ident', ident); if (redraw) draw(); renderAll(); };
+    $('#tesList').addEventListener('click', (e) => { const b = e.target.closest('[data-tes]'); if (b) apply({ teskilat: b.dataset.tes }, true); });
+    $('#birimList').addEventListener('click', (e) => { const b = e.target.closest('[data-birim]'); if (b) apply({ birim: b.dataset.birim }, true); });
+    $('#birimOzel').addEventListener('input', () => apply({ birim: $('#birimOzel').value }, false));
+    $('#identWeb').addEventListener('input', () => apply({ web: $('#identWeb').value }, false));
+    $('#identSocial').addEventListener('input', () => apply({ social: $('#identSocial').value }, false));
+    $('#identEmail').addEventListener('input', () => apply({ email: $('#identEmail').value }, false));
+    $('#identReset').addEventListener('click', () => { ident = ID.validateIdent(null); store.set('poster.ident', ident); draw(); renderAll(); });
+    draw();
+  }
+
   function init() {
     $('#date').value = F.nextSunday(new Date());
     const saved = store.get('poster.form', {});
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
     buildTypeBar();
+    buildIdent();
     buildCards();
     renderEventForm();
     buildThemeCards();

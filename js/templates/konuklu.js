@@ -29,7 +29,7 @@
         '<div class="lower"><div class="who">' + who + '</div>' + P.hadisBlock(s.items[0]) + '</div>' +
         '<div class="bar"><div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div><i></i>' +
         '<div class="where"><strong>' + P.MERKEZ + '</strong><div class="addr">' + P.addressLines(s.address) + '</div></div></div>' +
-        P.footerStrip(null, { compact: true }) + '</div>';
+        P.footerStrip(null, { compact: true, ident: s.ident }) + '</div>';
     }
   };
   if (isNode) module.exports = T;

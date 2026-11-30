@@ -2,6 +2,7 @@
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const F = isNode ? require('../format.js') : window.Poster.format;
   const Q = isNode ? require('../qr.js') : window.Poster.qr;
+  const ID = isNode ? require('../ident.js') : window.Poster.ident;
   const e = F.escapeHtml;
 
   const LOGO = 'assets/logo-icmg-egitim-merkezi.png';
@@ -12,11 +13,16 @@
     const o = opts || {};
     const hasAddr = !!(o.address && addressLines(o.address));
     return '<div class="footer-strip' + (o.compact ? ' compact' : '') + (hasAddr ? ' has-addr' : '') + '">' +
-      '<div class="foot-left"><span>Islamic Community Millî Görüş</span><span>www.icmg.org.uk</span></div>' +
+      ID.footTextHtml(o.ident) +
       (partnerUrl ? '<img class="partner-logo" src="' + e(partnerUrl) + '" alt="">' : '') +
       (hasAddr ? '<div class="foot-addr">' + addressLines(o.address) + '</div>' : '') +
-      '<img class="foot-logo" src="' + LOGO + '" alt="ICMG Enfield Eğitim Merkezi">' +
+      brandLogo(o.ident, 'foot-logo') +
       '</div>';
+  }
+
+  // Sağdaki marka alanı: varsayılan kimlikte bugünkü logo görseli, aksi halde teşkilat/birim bloğu
+  function brandLogo(ident, cls) {
+    return ID.lockupHtml(ident) || '<img class="' + cls + '" src="' + LOGO + '" alt="ICMG Enfield Eğitim Merkezi">';
   }
 
   // Link -> QR kod (satır içi SVG); boş/çok uzun link -> ''
@@ -180,7 +186,7 @@
     return h;
   }
 
-  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();
