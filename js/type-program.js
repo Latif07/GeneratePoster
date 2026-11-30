@@ -19,7 +19,7 @@
   const SPECS = [
     { id: 'egitim', label: 'Eğitime kayıt', slug: 'egitime-kayit', date: false, hero: { kind: 'single', photos: [{ key: 'foto', label: 'Fotoğraf' }], optional: true },
       fields: [t('bant', 'Üst bant', '4–15 YAŞ ARASI KIZ VE ERKEK ÇOCUKLARIMIZ İÇİN', 70), title('HAFTA SONU OKULU\nKAYITLARIMIZ BAŞLAMIŞTIR!'),
-        lines('dersler', 'Dersler (her satıra bir ders, en fazla 6)', "Kur'an-ı Kerim\nSosyal Aktiviteler\nİslam Ahlakı\nTürkçe\nDini Esaslar\nSiyer-i Nebi", 6), t('rozet', 'Rozet yazısı', 'KAYITLARIMIZ SINIRLI!', 30),
+        lines('dersler', 'Dersler (her satıra bir ders, en fazla 6; satır ≤30 karakter)', "Kur'an-ı Kerim\nSosyal Aktiviteler\nİslam Ahlakı\nTürkçe\nDini Esaslar\nSiyer-i Nebi", 6), t('rozet', 'Rozet yazısı', 'KAYITLARIMIZ SINIRLI!', 30),
         t('cta', 'Alt yazı', 'KAYIT İÇİN QR KODU OKUTUN', 50), ph('foto', 'Fotoğraf (isteğe bağlı)')],
       cards: () => [] },
     { id: 'kahvalti', label: 'Hayır kahvaltısı', slug: 'hayir-kahvaltisi', date: true, times: ['saat'], hero: { kind: 'single', photos: [{ key: 'foto', label: 'Fotoğraf' }], optional: true },
@@ -88,8 +88,9 @@
           const ok = F.formatTime(raw, 'colon');
           if (!ok) errors.push('Saat geçersiz (' + ((sp.fields.find((f) => f.key === k) || {}).label || k).replace(/ \(örn.*$/, '') + '). Örnek: 06:45'); else times[k] = ok;
         });
-        const tl = lineList(v.baslik, 3, 26);
+        const tl = lineList(v.baslik, 3, 60);
         if (!tl.length) errors.push('Başlık gerekli.');
+        if (String(v.baslik || '').split('\n').map((x) => x.trim()).filter(Boolean).length > 3) errors.push('Başlık en fazla 3 satır olabilir.');
         const qrUrl = String(v.qrUrl == null ? '' : v.qrUrl).trim();
         if (qrUrl.length > 200) errors.push('QR bağlantısı çok uzun (en fazla 200 karakter). Kısaltılmış bir bağlantı kullanın.');
         if (errors.length) return { ok: false, errors };

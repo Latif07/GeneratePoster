@@ -26,7 +26,9 @@
   // Hicri (Ümmülkura) tarih, örn. "19 CEMAZİYELAHİR 1448"; desteklenmiyorsa ''
   function hijri(dt) {
     try {
-      const p = new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(dt);
+      const fmt = new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      if (!/islamic/.test(fmt.resolvedOptions().calendar)) return '';
+      const p = fmt.formatToParts(dt);
       const g = (t) => (p.find((x) => x.type === t) || {}).value || '';
       return upper((parseInt(g('day'), 10) + ' ' + g('month') + ' ' + g('year')).trim());
     } catch (e) { return ''; }

@@ -45,7 +45,7 @@ test('kolaj: fotoğraf yoksa kahraman gizlenir, varsa yuvalara dolar', () => {
   assert.match(G.hero(d.state), /ph-empty/);
 });
 test('eğitime kayıt: dersler en fazla 6, başlık en fazla 3 satır, HTML kaçırılır', () => {
-  const r = build('egitim', { dersler: Array.from({ length: 9 }, (_, i) => 'Ders ' + i).join('\n'), baslik: 'a\nb\nc\nd', bant: '<b>x</b>' });
+  const r = build('egitim', { dersler: Array.from({ length: 9 }, (_, i) => 'Ders ' + i).join('\n'), baslik: 'a\nb\nc', bant: '<b>x</b>' });
   assert.strictEqual(r.state.lessons.length, 6);
   assert.strictEqual(r.state.title.split('\n').length, 3);
   const html = require('../js/templates/pg-kart.js').render(r.state);
@@ -76,4 +76,10 @@ test('esnek düzenler üç çıktı boyutu sunar ve yüksekliğe göre sıkıla�
 test('genel program türü', () => {
   const r = build('genel', { baslik: 'Aile günü', yer: 'Park', yerAlt: 'Enfield' });
   assert.ok(r.ok); assert.deepStrictEqual(r.state.cards.map((c) => c.label), ['Tarih', 'Saat', 'Yer']);
+});
+test('başlık: uzun satır kesilmez, 3 satırdan fazlası hata verir', () => {
+  const r = build('egitim', { baslik: 'HAFTA SONU OKULU KAYITLARIMIZ BAŞLAMIŞTIR' });
+  assert.ok(r.ok); assert.strictEqual(r.state.title, 'HAFTA SONU OKULU KAYITLARIMIZ BAŞLAMIŞTIR');
+  const bad = build('egitim', { baslik: 'a\nb\nc\nd' });
+  assert.ok(!bad.ok); assert.match(bad.errors.join(), /3 satır/);
 });

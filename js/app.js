@@ -71,7 +71,16 @@
     const rows = (v.slots || []).filter((r) => r && F.formatTime(String(r.time || '').trim(), 'colon') && (!r.timeTo || F.formatTime(String(r.timeTo).trim(), 'colon')));
     v.slots = rows.length ? rows : [{ time: '06:45' }];
     if (!String(v.title || '').trim() && typeId !== 'bayram') v.title = (TY.getType(typeId).fields.find((f) => f.key === 'title') || {}).def || 'Etkinlik başlığı';
-    const b = TY.buildEventState(typeId, v, eventCtx());
+    // Bu sürümde eklenen doğrulamalar: geçersiz bitiş tarihi, çok uzun QR, boş başlık, bozuk program saatleri
+    if (v.dateEnd && !F.dateRange(v.date, v.dateEnd)) v.dateEnd = '';
+    if (String(v.qrUrl || '').trim().length > 200) v.qrUrl = '';
+    const def = TY.defaultValues(typeId);
+    TY.getType(typeId).fields.forEach((f) => {
+      if (f.key === 'baslik' && !String(v.baslik || '').trim()) v.baslik = def.baslik || 'Başlık';
+      if (/^(saat|bas|bit)$/.test(f.key) && String(v[f.key] || '').trim() && !F.formatTime(String(v[f.key]).trim(), 'colon')) v[f.key] = def[f.key] || '';
+    });
+    let b = TY.buildEventState(typeId, v, eventCtx());
+    if (!b.ok) { const d = { ...def, date: v.date, slots: v.slots, title: v.title || def.title || 'Etkinlik başlığı', baslik: v.baslik || def.baslik || 'Başlık' }; b = TY.buildEventState(typeId, d, eventCtx()); }
     return b.ok ? withIdent(b).state : lastStates[typeId];
   }
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
@@ -105,6 +114,7 @@
     $('#download').disabled = !r.ok;
     if (r.ok) lastStates[typeId] = r.state;
     const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
+    if (state) { state.ident = ident; state.showHijri = showHijri; }
 
     const t = P.getTemplate(tplId), T = TY.getType(typeId);
     $('#dateTimeCard').hidden = typeId !== 'sabah';
@@ -370,7 +380,7 @@
 
   function init() {
     $('#date').value = F.nextSunday(new Date());
-    const saved = store.get('poster.form', {});
+    const saved = store.get('poster.form', {}) || {};
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
     if (typeof saved.guestName === 'string') $('#guestName').value = saved.guestName.slice(0, 80);
