@@ -85,3 +85,8 @@ python3 scripts/build-embedded.py # font/logo değişince
 
 ## Kimlik ve alt bilgi
 "Kimlik ve alt bilgi" kartından alt bandın logosu ve yazıları seçilir: teşkilat (Eğitim Merkezi varsayılan, Şube, Kadınlar Kolları, Gençlik Kolları), birim (Eğitim, İrşad, … veya kendi yazınız), web sitesi, sosyal medya, e-posta. Seçim tarayıcıda saklanır, "Varsayılana döndür" ile sıfırlanır. Siluet-hap düzeninde sol tarafta yalnız ICMG yazı logosu vardır, web/sosyal/e-posta satırları orada gösterilmez.
+
+## Tarih ve QR
+- **Hicri tarih:** "Adres ve tarih" kartındaki kutu açılınca tarih gösteren düzenlerde (silüetli, hap, etkinlik düzenleri, konferans) hicri tarih küçük bir satır olarak eklenir. Sade, ayetli ve konuklu düzenler tarih göstermediği için etkilenmez.
+- **Tarih aralığı:** Kermes, ekstra etkinlik ve konferansta "Bitiş tarihi" doldurulursa "5–7 HAZİRAN 2026" gibi yazılır (bitiş başlangıçtan sonra olmalı).
+- **QR kod:** Bayramlaşma, kermes ve ekstra etkinlikte bağlantı yazılırsa posterde QR kod ve not çıkar (konferansta zaten vardı). Bayram namazı ve sabah posterinde QR yoktur.

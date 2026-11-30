@@ -21,6 +21,7 @@
       { key: 'speakerNote', kind: 'text', label: 'Konuşmacı notu (örn. Moderatör: …)', max: 60 },
       { key: 'speakerPhoto', kind: 'photo', label: 'Konuşmacı fotoğrafı' },
       { key: 'date', kind: 'date', label: 'Tarih' },
+      { key: 'dateEnd', kind: 'date', label: 'Bitiş tarihi (çok günlü ise, isteğe bağlı)' },
       { key: 'slots', kind: 'slots', label: 'Saat', hint: 'Birden fazla gün/oturum varsa satır ekleyin (etiket: Cumartesi gibi).' },
       { key: 'venue', kind: 'text', label: 'Mekân (örn. konferans salonu)', max: 60 },
       { key: 'venueAddress', kind: 'text', label: 'Mekân adresi', max: 80 },
@@ -32,8 +33,12 @@
     build(values, ctx) {
       const v = values || {}, c = ctx || {}, assets = c.assets || {};
       const errors = [];
-      const parts = F.dateParts(v.date);
+      let parts = F.dateParts(v.date);
       if (!parts) errors.push('Lütfen geçerli bir tarih seçin.');
+      else if (v.dateEnd) {
+        const r = F.dateRange(v.date, v.dateEnd);
+        if (r) parts = r; else errors.push('Bitiş tarihi başlangıçtan sonra olmalı.');
+      }
       const title = clip(v.title, 60);
       if (!title) errors.push('Başlık gerekli.');
       const sl = TY.buildSlots(v.slots, def);
@@ -55,7 +60,7 @@
           tag: typeof v.tag === 'string' ? clip(v.tag, 20) : 'KONFERANS',
           title, script: clip(v.script, 40), subtitle: clip(v.subtitle, 80),
           speaker,
-          dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper,
+          dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper, hijriUpper: parts.hijriUpper,
           slots: sl.slots,
           venue: clip(v.venue, 60), venueAddress: clip(v.venueAddress, 80),
           qrUrl, qrNote: typeof v.qrNote === 'string' ? clip(v.qrNote, 40) : QR_NOTE,

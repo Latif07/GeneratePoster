@@ -25,6 +25,9 @@
     return ID.lockupHtml(ident) || '<img class="' + cls + '" src="' + LOGO + '" alt="ICMG Enfield Eğitim Merkezi">';
   }
 
+  // Hicri tarih satırı (yalnızca s.showHijri açıkken ve tarih biliniyorsa)
+  function hijriHtml(s) { return s.showHijri && s.hijriUpper ? '<span class="hj">' + e(s.hijriUpper) + '</span>' : ''; }
+
   // Link -> QR kod (satır içi SVG); boş/çok uzun link -> ''
   const qrSvg = (url) => Q.qrSvg(url) || '';
 
@@ -186,7 +189,7 @@
     return h;
   }
 
-  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();

@@ -37,6 +37,7 @@
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
   let theme = themeStore.current() || TH.DEFAULT_THEME;
+  let showHijri = !!store.get('poster.hijri', false);
   let ident = P.ident.validateIdent(store.get('poster.ident', null));
   let bgPhotoUrl = null, bgDim = 0.5;   // arka plan fotoğrafı oturumluktur, temaya kaydedilmez
 
@@ -51,7 +52,7 @@
     theme, bgPhotoUrl: P.getTemplate(tplId).bgPhoto ? bgPhotoUrl : null, bgDim,
     address: $('#address').value, guestName: $('#guestName').value, guestPhotoUrl: photoUrl, assets: eventAssets[typeId] || {}
   });
-  const withIdent = (r) => { if (r && r.ok) r.state.ident = ident; return r; };
+  const withIdent = (r) => { if (r && r.ok) { r.state.ident = ident; r.state.showHijri = showHijri; } return r; };
   const buildCurrent = () => withIdent(typeId === 'sabah' ? P.buildState(formValues()) : TY.buildEventState(typeId, eventValues[typeId], eventCtx()));
   // Form geçersizken önizleme: yazılanları korur, eksikleri (tarih, saat, başlık) yer tutucuyla doldurur
   function fallbackState() {
@@ -335,6 +336,8 @@
     if (saved.address) $('#address').value = saved.address;
     buildTypeBar();
     buildIdent();
+    $('#hijri').checked = showHijri;
+    $('#hijri').addEventListener('change', () => { showHijri = $('#hijri').checked; store.set('poster.hijri', showHijri); renderAll(); });
     buildCards();
     renderEventForm();
     buildThemeCards();

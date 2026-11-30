@@ -399,3 +399,24 @@
 .footer-strip.has-addr .lockup, .footer-strip.has-addr .lk-text { white-space: nowrap; }
 .tpl-siluet-hap .lockup .lk-sube, .tpl-siluet-hap .lockup .lk-tes { font-size: 22px; }
 .tpl-siluet-hap .lockup .lk-birim { font-size: 20px; }
+
+/* Hicri tarih satırı ve etkinlik QR satırı */
+.hj { display: block; font-size: .62em; font-weight: 500; letter-spacing: .06em; opacity: .9; margin-top: 2px; }
+.tpl-siluet-hap .pill .hj { text-align: center; }
+.ev-qr { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: calc(14px * var(--k, 1) * var(--ts, 1)); }
+.ev-qr svg { display: block; width: calc(150px * var(--k, 1) * var(--ts, 1)); height: calc(150px * var(--k, 1) * var(--ts, 1)); background: #fff; border: 2px solid var(--line); border-radius: 10px; }
+.ev-qr p { margin: 0; font-family: var(--f-script); font-size: calc(38px * var(--k, 1) * var(--ts, 1)); line-height: 1.1; color: var(--primary); max-width: 360px; text-align: left; }
+.tpl-ev-serit .ev-qr { margin-top: calc(8px * var(--k, 1) * var(--ts, 1)); gap: 16px; }
+.tpl-ev-serit .ev-qr svg { width: calc(118px * var(--k, 1) * var(--ts, 1)); height: calc(118px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-serit .ev-qr p { font-size: calc(32px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev.d2 .ev-qr svg { width: calc(110px * var(--k, 1) * var(--ts, 1)); height: calc(110px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-serit.d2 .ev-qr svg { width: calc(84px * var(--k, 1) * var(--ts, 1)); height: calc(84px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-serit.d2 .ev-qr { margin-top: 4px; }
+.tpl-ev .pill .hj { font-size: .55em; margin-top: 0; line-height: 1.2; }
+.tpl-ev.d3 { --k: .6; }
+.tpl-kf-buyuk.has-hj .pill { padding: 12px 28px; }
+.tpl-kf-buyuk.has-hj .pill b { font-size: calc(34px * var(--k)); } .tpl-kf-buyuk.has-hj .pill span { font-size: calc(27px * var(--k)); }
+.tpl-kf-buyuk.has-hj .pill .hj { font-size: calc(21px * var(--k)); margin-top: 0; }
+.tpl-kf-buyuk.has-hj .pill .ic { width: 50px; height: 50px; }
+.tpl-kf-kart .info .hj { font-size: calc(21px * var(--k)); margin-top: 0; }
+.tpl-kf-kart .info { padding: 18px 22px; gap: 6px; }

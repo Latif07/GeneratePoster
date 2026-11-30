@@ -12,7 +12,7 @@
       return '<div class="poster tpl-siluet tpl-siluet-hap" style="' + P.rootStyle(s, 1500, 2000) + '">' +
         '<div class="head"><p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p><p class="merkez">' + P.MERKEZ + '</p>' +
         '<h1 class="title">Sabah Namazı</h1><p class="script">Buluşması</p>' +
-        '<div class="pill"><div class="when"><b>' + s.dayUpper + '</b><span>' + s.dateUpper + '</span></div><i></i>' +
+        '<div class="pill"><div class="when"><b>' + s.dayUpper + '</b><span>' + s.dateUpper + '</span>' + P.hijriHtml(s) + '</div><i></i>' +
         '<div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div></div></div>' +
         P.archSvg(P.uid()) +
         '<div class="lower"><div class="rule">NAMAZ · ZİKİR · DUA · İKRAM</div>' + P.hadisBlock(s.items[0]) + '</div>' +

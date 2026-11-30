@@ -9,12 +9,12 @@ const { PRESETS } = require('../js/theme.js');
 const rep = (s, n) => s.repeat(Math.ceil(n / s.length)).slice(0, n);
 const W = (n) => rep('Büyük Gençlik ve Kimlik Konferansı ', n).trim().slice(0, n);
 const full = { eyebrow: rep('ALBERONIUS KONFERANSLAR SERİSİ ', 50), tag: 'KONFERANS', title: 'Köklerinden Kopmadan', script: 'Geleceğe Yürümek', subtitle: 'Seküler Dünya, Dijital Kültür ve İmânî Duruş Üzerine…', speakerTitle: 'Prof. Dr.', speakerName: 'Halis Aydemir',
-  date: '2026-12-02', slots: [{ label: '', time: '19:00' }], venue: 'ICMG UK Bölge Merkezi Konferans Salonu', venueAddress: '399-401 High Road, London, N17 6QN', qrUrl: 'https://education.icmg.org.uk/kayit', badge: 'ÜCRETSİZ' };
+  date: '2026-12-02', dateEnd: '2026-12-31', slots: [{ label: '', time: '19:00' }], venue: 'ICMG UK Bölge Merkezi Konferans Salonu', venueAddress: '399-401 High Road, London, N17 6QN', qrUrl: 'https://education.icmg.org.uk/kayit', badge: 'ÜCRETSİZ' };
 const variants = {
-  kisa: { title: 'Konferans', date: '2026-12-02', slots: [{ time: '19:00' }], speakerName: 'Ali Veli', tag: 'KONFERANS' },
+  kisa: { title: 'Konferans', date: '2026-12-02', dateEnd: '2026-12-31', slots: [{ time: '19:00' }], speakerName: 'Ali Veli', tag: 'KONFERANS' },
   orta: full,
   uzun: { eyebrow: rep('ALBERONIUS KONFERANSLAR SERİSİ ', 50), tag: rep('KONFERANS PANEL ', 20), title: W(60), script: rep('Hep Birlikte Güzel ', 40), subtitle: rep('Seküler Dünya, Dijital Kültür ve İmânî Duruş Üzerine ', 80), speakerLabel: 'Konuşmacı', speakerTitle: rep('Prof. Dr. Doç. ', 24), speakerName: rep('Muhammed Abdurrahman Yılmazoğlu ', 40), speakerNote: rep('Moderatör: Ahmet Yılmaz ', 60),
-    date: '2026-12-02', slots: [{ label: rep('Cumartesi gün ', 20), time: '19:00', timeTo: '21:30' }, { label: rep('Pazar sabah ', 20), time: '10:30', timeTo: '12:30' }], venue: rep('ICMG UK Bölge Merkezi Konferans Salonu ', 60), venueAddress: rep('399-401 High Road, London, N17 6QN ', 80), qrUrl: 'https://www.icmg.org.uk/' + 'x'.repeat(150), qrNote: rep('QR kodu okut ve ücretsiz kayıt ol! ', 40), badge: rep('KAYITLAR SINIRLI ', 24) },
+    date: '2026-12-02', dateEnd: '2026-12-31', slots: [{ label: rep('Cumartesi gün ', 20), time: '19:00', timeTo: '21:30' }, { label: rep('Pazar sabah ', 20), time: '10:30', timeTo: '12:30' }], venue: rep('ICMG UK Bölge Merkezi Konferans Salonu ', 60), venueAddress: rep('399-401 High Road, London, N17 6QN ', 80), qrUrl: 'https://www.icmg.org.uk/' + 'x'.repeat(150), qrNote: rep('QR kodu okut ve ücretsiz kayıt ol! ', 40), badge: rep('KAYITLAR SINIRLI ', 24) },
   b16: { ...full, title: W(16) }, b17: { ...full, title: W(17) }, b30: { ...full, title: W(30) }, b31: { ...full, title: W(31) },
   fotosuz: { ...full }, konussuz: { ...full, speakerName: '', speakerTitle: '' },
   // gerçekçi uzun konuşmacı adı, diğer alanlar kısa; QR'lı ve QR'sız
@@ -37,6 +37,7 @@ for (const c of cases) {
     const preset = Poster.theme.PRESETS.find((x) => x.id === c.theme);
     const r = Poster.types.buildEventState('konferans', c.values, { theme: { ...preset, textScale: c.scale }, assets });
     if (!r.ok) return ['state error: ' + r.errors.join(' | ')];
+    r.state.showHijri = true;
     document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state);
     document.querySelector('.poster').getBoundingClientRect();
     await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));

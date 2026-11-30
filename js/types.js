@@ -6,6 +6,11 @@
 
   const BAYRAMLAR = ['Ramazan Bayramı', 'Kurban Bayramı'];
   const TEBRIK = 'Bayramınız mübarek olsun.';
+  const QR_FIELDS = [
+    { key: 'qrUrl', kind: 'text', label: 'QR kod bağlantısı (isteğe bağlı, en fazla 200 karakter)' },
+    { key: 'qrNote', kind: 'text', label: 'QR notu (örn. Kayıt için okutun)', max: 40 }
+  ];
+  const DATE_END = { key: 'dateEnd', kind: 'date', label: 'Bitiş tarihi (çok günlü ise, isteğe bağlı)' };
   const SLOTS = (label, hint) => ({ key: 'slots', kind: 'slots', label, hint });
 
   const TYPES = [
@@ -25,25 +30,25 @@
         { key: 'date', kind: 'date', label: 'Tarih' },
         SLOTS('Saat ve yer', 'Birden fazla saat veya yer varsa satır ekleyin.'),
         { key: 'notes', kind: 'lines', label: 'Program / ikram notları (her satır ayrı, en fazla 4; satır ≤40 karakter)', max: 4 },
-        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 50 }
+        { key: 'tebrik', kind: 'text', label: 'Tebrik satırı', def: TEBRIK, max: 50 }, ...QR_FIELDS
       ] },
     { id: 'kermes', label: 'Kermes', slug: 'kermes', motif: 'kermes', bismillah: false, maxNotes: 8, maxRows: 3, range: true, guest: false,
       fields: [
         { key: 'title', kind: 'text', label: 'Başlık', def: 'Kermes', max: 40 },
         { key: 'script', kind: 'text', label: 'Vurgulu kelime', def: 'Şenliği', max: 24 },
-        { key: 'date', kind: 'date', label: 'Tarih' },
+        { key: 'date', kind: 'date', label: 'Tarih' }, DATE_END,
         SLOTS('Saat aralığı ve yer', 'Birden fazla gün için satır ekleyin (etiket: Cumartesi gibi).'),
         { key: 'notes', kind: 'lines', label: 'Neler var? (her satır ayrı, en fazla 8; satır ≤40 karakter)', max: 8 },
         { key: 'benefit', kind: 'text', label: 'Kimin yararına (isteğe bağlı)', max: 40 },
-        { key: 'badge', kind: 'checkbox', label: 'Giriş ücretsiz rozeti' }
+        { key: 'badge', kind: 'checkbox', label: 'Giriş ücretsiz rozeti' }, ...QR_FIELDS
       ] },
     { id: 'etkinlik', label: 'Ekstra etkinlik', slug: 'etkinlik', motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 3, range: true, guest: true,
       fields: [
         { key: 'title', kind: 'text', label: 'Başlık', def: '', max: 40, required: true },
         { key: 'script', kind: 'text', label: 'Vurgulu kelime (isteğe bağlı)', def: '', max: 24 },
-        { key: 'date', kind: 'date', label: 'Tarih' },
+        { key: 'date', kind: 'date', label: 'Tarih' }, DATE_END,
         SLOTS('Saat ve yer', 'Birden fazla saat veya yer varsa satır ekleyin.'),
-        { key: 'description', kind: 'textarea', label: 'Açıklama (en fazla 200 karakter)', max: 200 }
+        { key: 'description', kind: 'textarea', label: 'Açıklama (en fazla 200 karakter)', max: 200 }, ...QR_FIELDS
       ] }
   ];
 
@@ -105,8 +110,14 @@
     const field = (k) => T.fields.find((f) => f.key === k) || {};
     const errors = [];
 
-    const parts = F.dateParts(v.date);
+    let parts = F.dateParts(v.date);
     if (!parts) errors.push('Lütfen geçerli bir tarih seçin.');
+    else if (v.dateEnd) {
+      const r = F.dateRange(v.date, v.dateEnd);
+      if (r) parts = r; else errors.push('Bitiş tarihi başlangıçtan sonra olmalı.');
+    }
+    const qrUrl = String(v.qrUrl == null ? '' : v.qrUrl).trim();
+    if (qrUrl.length > 200) errors.push('QR bağlantısı çok uzun (en fazla 200 karakter). Kısaltılmış bir bağlantı kullanın.');
 
     let title;
     if (T.id === 'bayram') title = BAYRAMLAR.includes(v.bayram) ? v.bayram : BAYRAMLAR[0];
@@ -127,7 +138,8 @@
       ok: true,
       state: {
         type: T.id, title, script, motif: T.motif, bismillah: T.bismillah,
-        dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper,
+        dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper, hijriUpper: parts.hijriUpper,
+        qrUrl, qrNote: clip(v.qrNote, 40),
         slots, notes,
         description: T.id === 'etkinlik' ? clip(v.description, 200) : '',
         tebrik: typeof v.tebrik === 'string' ? clip(v.tebrik, 50) : (field('tebrik').def || ''),

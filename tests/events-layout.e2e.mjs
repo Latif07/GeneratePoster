@@ -16,12 +16,12 @@ const variants = (T) => {
     place: full ? rep('Eğitim Merkezi Ana Salon, Üst Kat ', 40) : (n > 1 ? 'Ana salon' : '')
   }));
   const base = { date: '2026-12-02', bayram: 'Kurban Bayramı' };   // 2026-12-02 = Çarşamba (en uzun gün adlarından biri)
-  const full = { ...base, title: rep('Büyük Yardım Kermesi ve Aile Şenliği Günü ', 40), script: rep('Hep Birlikte Güzel ', 24), slots: mk(rows, true),
+  const full = { ...base, date: '2026-11-30', dateEnd: '2026-12-03', qrUrl: 'https://forms.example.org/kayit/uzun-bir-baglanti', qrNote: rep('Kayıt için okutun ', 40), title: rep('Büyük Yardım Kermesi ve Aile Şenliği Günü ', 40), script: rep('Hep Birlikte Güzel ', 24), slots: mk(rows, true),
     notes: Array.from({ length: T.maxNotes }, (_, i) => rep('Ev yapımı yemekler ve tatlılar ' + i + ' ', 40)).join('\n'),
     description: rep('Sohbet, ilahiler, çocuk etkinlikleri ve ikram. Tüm cemaatimiz davetlidir. ', 200), tebrik: rep('Bayramınız mübarek, hayırlı ve bereketli olsun ', 50), benefit: rep('Cami yararına düzenlenmiştir ', 40), badge: true };
   return {
     kisa: { ...base, title: 'Gece', script: '', slots: mk(1, false).map((r) => ({ ...r, place: '' })), notes: '', description: '', badge: false },
-    orta: { ...base, title: 'Gençlik Gecesi', script: 'Buluşması', slots: mk(Math.min(2, rows), false), notes: 'Pide\nBaklava\nÇay ocağı', description: 'Sohbet, ilahiler ve ikram.', tebrik: 'Bayramınız mübarek olsun.', benefit: 'Cami yararına', badge: true },
+    orta: { ...base, title: 'Gençlik Gecesi', script: 'Buluşması', slots: mk(Math.min(2, rows), false), notes: 'Pide\nBaklava\nÇay ocağı', description: 'Sohbet, ilahiler ve ikram.', tebrik: 'Bayramınız mübarek olsun.', benefit: 'Cami yararına', qrUrl: 'https://a.example/k', qrNote: 'Kayıt', badge: true },
     uzun: full,
     sinir24: { ...base, title: 'Gençlik Buluşması Gecesi', script: 'Şemsiye Müğdat Ağırlama', slots: mk(Math.min(2, rows), false), notes: 'Pide\nBaklava', description: 'Sohbet ve ikram.', tebrik: 'Bayramınız mübarek olsun.' },
     sinir15: { ...base, title: 'Hayır Çarşısı Ğ', script: 'Hep Birlikte Güzel', slots: mk(rows, false), notes: 'Pide\nBaklava\nÇay\nTatlı\nKebap', description: 'Sohbet ve ikram.', badge: true }
@@ -42,6 +42,7 @@ for (const c of cases) {
     const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
     const r = Poster.types.buildEventState(c.type, c.values, { theme: { ...preset, textScale: c.scale }, address: '197–205 High Street, Ponders End, EN3 4DZ', guestName: c.guest, guestPhotoUrl: c.photo ? png : null });
     if (!r.ok) return ['state error: ' + r.errors.join(' | ')];
+    r.state.showHijri = c.vn !== 'kisa';
     document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state);
     document.querySelector('.poster').getBoundingClientRect();
     await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));

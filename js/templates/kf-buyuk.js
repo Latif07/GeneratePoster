@@ -9,7 +9,7 @@
     size: { w: 1414, h: 2000 },
     types: ['konferans'],
     render(s) {
-      return '<div class="poster tpl-kf tpl-kf-buyuk ' + K.density(s) + '" style="' + P.rootStyle(s, 1414, 2000) + '">' +
+      return '<div class="poster tpl-kf tpl-kf-buyuk ' + K.density(s) + (s.showHijri && s.hijriUpper ? ' has-hj' : '') + '" style="' + P.rootStyle(s, 1414, 2000) + '">' +
         '<div class="kf-head">' + K.eyebrow(s) + K.titleBlock(s) + '</div>' +
         K.tag(s) + K.qrBlock(s) +
         '<div class="paper"></div>' +

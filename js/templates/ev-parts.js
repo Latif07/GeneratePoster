@@ -17,7 +17,9 @@
     return '<div class="guest">' + (s.guestPhotoUrl ? '<img class="guest-photo" src="' + e(s.guestPhotoUrl) + '" alt="">' : '') +
       (s.guestName ? '<div class="who"><p class="who-label">ÖZEL KONUĞUMUZ</p><p class="who-name">' + e(s.guestName) + '</p></div>' : '') + '</div>';
   }
-  const datePill = (s) => '<div class="pill">' + e(s.dateUpper) + ' · ' + e(s.dayUpper) + '</div>';
+  const datePill = (s) => '<div class="pill">' + e(s.dateUpper) + ' · ' + e(s.dayUpper) + P.hijriHtml(s) + '</div>';
+  // QR satırı (bağlantı yoksa boş)
+  const qrRow = (s) => { const q = P.qrSvg(s.qrUrl); return q ? '<div class="ev-qr">' + q + (s.qrNote ? '<p>' + e(s.qrNote) + '</p>' : '') + '</div>' : ''; };
   const noteBox = (s) => { const n = P.notesBlock(s); return n ? '<div class="notebox">' + n + '</div>' : ''; };
 
   // Rozet, yarar ve (istenirse) tebrik satırı
@@ -32,11 +34,11 @@
   function density(s) {
     const longRows = s.slots.filter((r) => (r.place || '').length > 22 || (r.label || '').length > 14).length;
     const w = s.slots.length * 2 + longRows + s.notes.length + Math.ceil((s.description || '').length / 60) +
-      (s.badge ? 1 : 0) + (s.benefit ? 1 : 0) + (s.tebrik ? 1 : 0) + (s.guestName || s.guestPhotoUrl ? 2 : 0);
-    return w <= 9 ? 'd0' : w <= 14 ? 'd1' : 'd2';
+      (s.badge ? 1 : 0) + (s.qrUrl ? 5 : 0) + (s.benefit ? 1 : 0) + (s.tebrik ? 1 : 0) + (s.guestName || s.guestPhotoUrl ? 2 : 0);
+    return w <= 9 ? 'd0' : w <= 14 ? 'd1' : w < 23 ? 'd2' : 'd2 d3';
   }
 
-  const api = { density, guestBlock, scriptClass, titleClass, bismillah, titleBlock, datePill, noteBox, extras };
+  const api = { qrRow, density, guestBlock, scriptClass, titleClass, bismillah, titleBlock, datePill, noteBox, extras };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).ev = api;
 })();

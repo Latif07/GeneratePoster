@@ -21,6 +21,7 @@ for (const c of cases) {
   const problems = await p.evaluate(async (c) => {
     const preset = Poster.theme.PRESETS.find((x) => x.id === c.theme);
     const r = Poster.buildState({ date: '2026-11-29', time: '06.10', itemIds: c.ids, guestName: c.guest, address: '197–205 High Street, Ponders End, EN3 4DZ', theme: { ...preset, textScale: c.scale } });
+    r.state.showHijri = true;
     document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state);
     document.querySelector('.poster').getBoundingClientRect();
     await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));

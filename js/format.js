@@ -20,7 +20,29 @@
     const dt = new Date(Date.UTC(y, mo - 1, d));
     if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
     const dayName = DAYS[dt.getUTCDay()];
-    return { dayName, dayUpper: upper(dayName), dateUpper: d + ' ' + upper(MONTHS[mo - 1]) + ' ' + y };
+    return { dayName, dayUpper: upper(dayName), dateUpper: d + ' ' + upper(MONTHS[mo - 1]) + ' ' + y, hijriUpper: hijri(dt) };
+  }
+
+  // Hicri (Ümmülkura) tarih, örn. "19 CEMAZİYELAHİR 1448"; desteklenmiyorsa ''
+  function hijri(dt) {
+    try {
+      const p = new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(dt);
+      const g = (t) => (p.find((x) => x.type === t) || {}).value || '';
+      return upper((parseInt(g('day'), 10) + ' ' + g('month') + ' ' + g('year')).trim());
+    } catch (e) { return ''; }
+  }
+
+  // İki tarih (YYYY-MM-DD) -> aralık gösterimi; bitiş başlangıçtan sonra değilse null
+  // Aynı ay: "5–7 HAZİRAN 2026"; farklı ay: "30 HAZİRAN – 2 TEMMUZ 2026"; farklı yıl: tam tarihler
+  function dateRange(a, b) {
+    const pa = dateParts(a), pb = dateParts(b);
+    if (!pa || !pb || String(b) <= String(a)) return null;
+    const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number);
+    let dateUpper;
+    if (y1 === y2 && m1 === m2) dateUpper = d1 + '–' + d2 + ' ' + upper(MONTHS[m1 - 1]) + ' ' + y1;
+    else if (y1 === y2) dateUpper = d1 + ' ' + upper(MONTHS[m1 - 1]) + ' – ' + d2 + ' ' + upper(MONTHS[m2 - 1]) + ' ' + y1;
+    else dateUpper = pa.dateUpper + ' – ' + pb.dateUpper;
+    return { dayName: pa.dayName + ' – ' + pb.dayName, dayUpper: pa.dayUpper + ' – ' + pb.dayUpper, dateUpper, hijriUpper: pa.hijriUpper };
   }
 
   function fileNameFor(iso, slug) {
@@ -45,7 +67,7 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
-  const api = { formatTime, dateParts, fileNameFor, escapeHtml, lengthClass, nextSunday };
+  const api = { formatTime, dateParts, dateRange, fileNameFor, escapeHtml, lengthClass, nextSunday };
   if (typeof module !== 'undefined') module.exports = api;
   else (window.Poster = window.Poster || {}).format = api;
 })();

@@ -31,6 +31,7 @@
         dayName: parts.dayName,
         dayUpper: parts.dayUpper,
         dateUpper: parts.dateUpper,
+        hijriUpper: parts.hijriUpper,
         timeColon: colon,
         timeDot: dot,
         items,

@@ -22,7 +22,7 @@
         '<path d="M36,880 L36,544 C36,320 236,130 600,44 C964,130 1164,320 1164,544 L1164,880" style="fill:none;stroke:var(--line)" stroke-width="2.5"/></svg>' +
         '<div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="photo-ring"><div class="photo">' + photo + '</div></div>' +
-        '<div class="lower">' + who + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + '</div>' +
+        '<div class="lower">' + who + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div>' +
         P.footerStrip(null, { address: s.address, ident: s.ident }) + '</div>';
     }
   };
