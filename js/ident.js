@@ -11,7 +11,7 @@
     { id: 'genc', label: 'Gençlik Kolları', logo: 'assets/logo-genclik.png', name: 'Gençlik Kolları' }
   ];
   const BIRIMLER = ['Eğitim', 'İrşad', 'Kurumsal İletişim', 'Sosyal Hizmetler', 'Hac ve Umre', 'Teşkilatlanma'];
-  const DEFAULT_IDENT = { teskilat: 'merkez', birim: '', web: 'www.icmg.org.uk', social: '', email: '' };
+  const DEFAULT_IDENT = { teskilat: 'sube', birim: '', web: 'www.icmg.org.uk', social: '', email: '' };
 
   const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 
@@ -40,7 +40,7 @@
     return '<div class="foot-left' + (lines.length > 2 ? ' l3' : '') + '">' + lines.map((l) => '<span>' + e(l) + '</span>').join('') + '</div>';
   }
 
-  // Varsayılan (Eğitim Merkezi, birim yok) -> null: şablon bugünkü logo görselini kullanır.
+  // Eğitim Merkezi seçili ve birim yoksa null: şablon eski merkez logosunu kullanır.
   // Aksi halde: [logo] | ENFIELD ŞUBESİ / (teşkilat) / (birim)
   function lockupHtml(ident) {
     const i = validateIdent(ident), t = teskilatOf(i.teskilat);
@@ -52,7 +52,10 @@
     return '<div class="lockup"><img class="lk-logo" src="' + logo + '" alt="ICMG"><div class="lk-text lk-n' + lines.length + '">' + lines.join('') + '</div></div>';
   }
 
-  const api = { TESKILATLAR, BIRIMLER, DEFAULT_IDENT, validateIdent, footLines, footTextHtml, lockupHtml };
+  // Poster üstündeki kurum adı: Eğitim Merkezi seçiliyse merkez adı, aksi halde şube adı
+  function orgName(ident) { return validateIdent(ident).teskilat === 'merkez' ? 'ICMG ENFIELD EĞİTİM MERKEZİ' : 'ICMG ENFIELD ŞUBESİ'; }
+
+  const api = { orgName, TESKILATLAR, BIRIMLER, DEFAULT_IDENT, validateIdent, footLines, footTextHtml, lockupHtml };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).ident = api;
 })();

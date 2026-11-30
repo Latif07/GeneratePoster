@@ -10,7 +10,7 @@
     maxItems: 1,
     render(s) {
       return '<div class="poster tpl-siluet tpl-siluet-hap" style="' + P.rootStyle(s, 1500, 2000) + '">' +
-        '<div class="head"><p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p><p class="merkez">' + P.MERKEZ + '</p>' +
+        '<div class="head"><p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p><p class="merkez">' + P.merkez(s) + '</p>' +
         '<h1 class="title">Sabah Namazı</h1><p class="script">Buluşması</p>' +
         '<div class="pill"><div class="when"><b>' + s.dayUpper + '</b><span>' + s.dateUpper + '</span>' + P.hijriHtml(s) + '</div><i></i>' +
         '<div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div></div></div>' +

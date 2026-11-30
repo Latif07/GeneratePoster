@@ -14,7 +14,8 @@ const kfState = TY.buildEventState('konferans', { title: 'Konferans', date: '202
 const all = [...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState])];
 
 test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
-  const plain = parts.footerStrip();
+  assert.ok(parts.footerStrip().includes('ENFIELD ŞUBESİ'), 'default identity is Enfield Şubesi');
+  const plain = parts.footerStrip(null, { ident: { teskilat: 'merkez' } });
   assert.ok(plain.startsWith('<div class="footer-strip">') && plain.includes('class="foot-logo"') && plain.includes('Islamic Community Millî Görüş'));
   assert.ok(!plain.includes('foot-addr'));
   const withAddr = parts.footerStrip(null, { address: '197–205 High Street, Ponders End, EN3 4DZ' });
@@ -27,10 +28,10 @@ test('every poster layout ends with the logo banner', () => {
   for (const [name, state] of all) {
     const t = require('../js/templates/' + name + '.js');
     const h = t.render(state);
-    assert.ok(h.includes('src="' + parts.LOGO + '"'), name + ' has the logo');
+    assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
     assert.ok(i > 0, name + ' has a banner element');
     assert.ok(h.indexOf('class="title') < i || h.indexOf('class="title') < 0, name + ': the banner comes after the content');
-    assert.ok(h.lastIndexOf('</div>') > i && h.slice(i).split('<div').length - 1 <= 7, name + ': the banner is the last block');
+    assert.ok(h.lastIndexOf('</div>') > i && h.slice(i).split('<div').length - 1 <= 9, name + ': the banner is the last block');
   }
 });

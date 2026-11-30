@@ -13,7 +13,7 @@
     render(s) {
       return '<div class="poster tpl-ev tpl-ev-cerceve ' + EV.density(s) + '" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
         '<div class="frame-outer"></div><div class="frame-inner"></div>' +
-        '<div class="top">' + P.domeIcon() + '<div class="eyebrow">' + P.MERKEZ + '</div>' +
+        '<div class="top">' + P.domeIcon() + '<div class="eyebrow">' + P.merkez(s) + '</div>' +
         EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="body">' + EV.guestBlock(s) + P.slotsBlock(s, 'colon') + EV.noteBox(s) + EV.extras(s, false) + EV.qrRow(s) + '</div>' +
         '<div class="invite">' + (s.tebrik ? F.escapeHtml(s.tebrik) : 'TÜM CEMAATİMİZ DAVETLİDİR') + '</div>' +

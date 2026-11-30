@@ -2,13 +2,16 @@ const test = require('node:test');
 const assert = require('node:assert');
 const ID = require('../js/ident.js');
 
-test('varsayılan kimlik: logo bloğu yok, 2 satırlı sol metin', () => {
-  assert.strictEqual(ID.lockupHtml(null), null);
+test('varsayılan kimlik: Enfield Şubesi bloğu, 2 satırlı sol metin', () => {
+  assert.match(ID.lockupHtml(null), /ENFIELD ŞUBESİ/);
+  assert.strictEqual(ID.lockupHtml({ teskilat: 'merkez' }), null);
+  assert.strictEqual(ID.orgName(null), 'ICMG ENFIELD ŞUBESİ');
+  assert.strictEqual(ID.orgName({ teskilat: 'merkez' }), 'ICMG ENFIELD EĞİTİM MERKEZİ');
   assert.deepStrictEqual(ID.footLines(null), ['Islamic Community Millî Görüş', 'www.icmg.org.uk']);
 });
 test('bozuk kimlik varsayılana düşer, alanlar kırpılır', () => {
   const v = ID.validateIdent({ teskilat: 'x', birim: 'a'.repeat(99), web: 5 });
-  assert.strictEqual(v.teskilat, 'merkez');
+  assert.strictEqual(v.teskilat, 'sube');
   assert.strictEqual(v.birim.length, 30);
   assert.strictEqual(v.web, 'www.icmg.org.uk');
 });

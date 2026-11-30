@@ -52,6 +52,7 @@
 
   const BISMILLAH = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
   const MERKEZ = 'ICMG ENFIELD EĞİTİM MERKEZİ';
+  const merkez = (s) => ID.orgName(s && s.ident);
 
   // Kemerli şablonlar: ayet/hadis bloğu (öğe yoksa boş string)
   function hadisBlock(item) {
@@ -189,7 +190,7 @@
     return h;
   }
 
-  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, merkez, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();

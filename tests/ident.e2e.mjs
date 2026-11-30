@@ -6,7 +6,9 @@ const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
 let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + (x || ''))); if (!ok) bad++; };
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); await p.evaluate(() => document.fonts.ready);
 const txt = () => p.evaluate(() => document.querySelector('#scaler .footer-strip, #scaler .foot')?.innerText || '');
-check('default banner has no lockup', (await p.locator('#scaler .lockup').count()) === 0);
+check('default banner is Enfield Şubesi', (await p.locator('#scaler .lockup').count()) === 1 && /ENFIELD ŞUBESİ/.test(await txt()), await txt());
+await p.click('[data-tes="merkez"]');
+check('Eğitim Merkezi option has no lockup', (await p.locator('#scaler .lockup').count()) === 0);
 await p.click('[data-tes="kadin"]'); await p.click('[data-birim="İrşad"]');
 check('lockup shows teşkilat and birim', /KADINLAR KOLLARI/.test(await txt()) && /İrşad/.test(await txt()), await txt());
 await p.fill('#identSocial', '@icmgenfield'); await p.fill('#identEmail', 'info@icmg.org.uk');
@@ -19,6 +21,6 @@ check('identity survives reload', /Hafızlık/.test(await txt()) && /KADINLAR/.t
 await p.click('.type-btn >> nth=1');
 check('applies to event types', /KADINLAR KOLLARI/.test(await txt()), await txt());
 await p.click('#identReset');
-check('reset restores default', (await p.locator('#scaler .lockup').count()) === 0 && /www.icmg.org.uk/.test(await txt()));
+check('reset restores default', (await p.locator('#scaler .lockup').count()) === 1 && /www.icmg.org.uk/.test(await txt()));
 check('no page errors', errs.length === 0, errs.join('|'));
 await b.close(); process.exit(bad ? 1 : 0);
