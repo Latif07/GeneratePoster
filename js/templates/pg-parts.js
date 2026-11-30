@@ -51,11 +51,12 @@
   }
 
   // İçerik yoğunluğu: d0 normal, d1/d2/d3 kademeli sıkı
-  function density(s) {
+  function density(s, h) {
     const hk = s.hero && s.hero.kind;
     const w = (hk === 'none' || !hk ? 0 : 5) + (s.cards.length ? 3 : 0) + Math.ceil((s.detail || '').length / 70) + Math.ceil(((s.quote && s.quote.tr) || '').length / 80) + (s.lessons.length ? 3 + Math.ceil(s.lessons.length / 2) : 0) +
       s.boxes.reduce((n, b) => n + 1 + Math.ceil((b.text.length + (b.sub || '').length) / 70), 0) + (s.guest ? 3 : 0) + (s.qrUrl ? 4 : 0) + (s.cta ? 1 : 0) + (s.band ? 1 : 0) + (s.rozet ? 1 : 0) + (s.script ? 1 : 0) + String(s.title).split('\n').length * 2;
-    return w <= 11 ? 'dx' : w <= 17 ? 'd0' : w <= 22 ? 'd1' : w <= 28 ? 'd2' : 'd2 d3';
+    const w2 = w * 2000 / (h || 2000);
+    return w2 <= 11 ? 'dx' : w2 <= 17 ? 'd0' : w2 <= 22 ? 'd1' : w2 <= 28 ? 'd2' : 'd2 d3';
   }
 
   function body(s, withBand) {

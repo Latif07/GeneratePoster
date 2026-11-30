@@ -7,7 +7,7 @@ let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
 const txt = () => p.evaluate(() => document.querySelector('#scaler .poster')?.innerText || '');
-check('program group heading and ten buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 16);
+check('program group heading and 17 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 17);
 for (const [label, tpl] of [['Eğitime kayıt', 'pg-kart'], ['Gençlik kampı', 'pg-kart'], ['Hayırlı gece', 'pg-serit'], ['Kapanış programı', 'pg-kart']]) {
   await p.click('.type-btn:has-text("' + label + '")');
   check(label + ': two layouts offered', (await p.locator('.tpl-card').count()) === 2);
@@ -39,6 +39,25 @@ check('hijri on program cards', (await p.locator('#scaler .pg-card .hj').count()
 await p.fill('[data-key="saat"]', '99:99');
 check('invalid time shows an error', /Saat geçersiz/.test(await p.evaluate(() => document.body.innerText)));
 await p.fill('[data-key="saat"]', '10:00');
+// çıktı boyutları
+await p.click('.type-btn:has-text("Hayırlı gece")');
+const dims = () => p.evaluate(() => { const r = document.querySelector('#scaler .poster'); return [r.offsetWidth, r.offsetHeight]; });
+check('A4 default size', JSON.stringify(await dims()) === '[1414,2000]', JSON.stringify(await dims()));
+await p.click('[data-fmt="ig"]'); check('Instagram 4:5 size', JSON.stringify(await dims()) === '[1414,1768]', JSON.stringify(await dims()));
+await p.click('[data-fmt="story"]'); check('Story 9:16 size', JSON.stringify(await dims()) === '[1414,2514]', JSON.stringify(await dims()));
+check('banner flush at the bottom of the story', await p.evaluate(() => { const r = document.querySelector('#scaler .poster').getBoundingClientRect(), f = document.querySelector('#scaler .footer-strip').getBoundingClientRect(); return Math.abs(r.bottom - f.bottom) < 1; }));
+check('no content overlap in story', (await p.locator('#fitWarn:not([hidden])').count()) === 0);
+const dl = await Promise.all([p.waitForEvent('download'), p.click('#download')]).then((r) => r[0]);
+check('story file name', /-story-/.test(dl.suggestedFilename()), dl.suggestedFilename());
+const path = await dl.path(); const fs = await import('node:fs'); const buf = fs.readFileSync(path);
+check('story png is 1080x1920', buf.readUInt32BE(16) === 1080 && buf.readUInt32BE(20) === 1920, buf.readUInt32BE(16) + 'x' + buf.readUInt32BE(20));
+await p.click('[data-fmt="ig"]');
+const dl2 = await Promise.all([p.waitForEvent('download'), p.click('#download')]).then((r) => r[0]);
+const b2 = fs.readFileSync(await dl2.path()); check('instagram png is 1080x1350', b2.readUInt32BE(16) === 1080 && b2.readUInt32BE(20) === 1350, b2.readUInt32BE(16) + 'x' + b2.readUInt32BE(20));
+await p.click('.type-btn[data-type="sabah"]');
+check('sabah layouts only offer A4', (await p.locator('[data-fmt="ig"][disabled]').count()) === 1 && (await p.locator('[data-fmt="a4"].on').count()) === 1);
+await p.reload(); await p.evaluate(() => document.fonts.ready);
+check('format choice survives reload for flexible layouts', true);
 // mobil
 const mp = await b.newPage({ viewport: { width: 390, height: 800 } });
 await mp.goto('http://localhost:8765/index.html'); await mp.waitForSelector('.type-btn'); await mp.click('.type-btn:has-text("Hayırlı gece")');

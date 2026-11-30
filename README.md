@@ -101,3 +101,6 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 - **Fotoğraf kolajı:** Kapanış (3 fotoğraf), Gençlik buluşması (çapraz 2 fotoğraf), kamplar (büyük + küçük) ve diğerlerinde tek fotoğraf yuvası. Yuva boşsa kolaj gizlenir; doldurdukça belirir. Fotoğraf üstüne etiket yazılabilir.
 - Kamplarda başlangıç ve bitiş tarihi, her programda QR ve hicri tarih seçenekleri geçerlidir.
 - Metin çoksa yazılar kademeli küçülür; yine de sığmazsa önizleme altında uyarı çıkar.
+
+## Çıktı boyutları
+Önizlemenin altındaki düğmelerle A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).

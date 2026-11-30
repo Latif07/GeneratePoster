@@ -1,4 +1,4 @@
-// Hazır program düzenleri: 10 tür × 2 düzen × 4 doluluk × 8 tema × 2 metin ölçeği. İçerik alt banda, başlığa ve çerçeveye taşmaz.
+// Hazır program düzenleri (A4, Instagram 4:5, Story 9:16): 11 tür × 2 düzen × 4 doluluk × 8 tema × 2 metin ölçeği. İçerik alt banda, başlığa ve çerçeveye taşmaz.
 // Sunucu: python3 -m http.server 8765
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -18,7 +18,7 @@ const variants = (T) => {
   return { kisa, orta, uzun, ucsatir };
 };
 const cases = [];
-for (const id of PG.IDS) { const T = TY.getType(id); for (const [vn, values] of Object.entries(variants(T))) for (const tpl of ['pg-kart', 'pg-serit']) for (const theme of PRESETS.map((p) => p.id)) for (const scale of [1, 1.05]) cases.push({ id, vn, values, tpl, theme, scale, photos: vn !== 'kisa' }); }
+for (const id of PG.IDS) { const T = TY.getType(id); for (const [vn, values] of Object.entries(variants(T))) for (const tpl of ['pg-kart', 'pg-serit']) for (const theme of PRESETS.map((p) => p.id)) for (const fmt of ['a4', 'ig', 'story']) for (const scale of fmt === 'a4' ? [1, 1.05] : [1]) cases.push({ id, vn, values, tpl, theme, scale, fmt, photos: vn !== 'kisa' }); }
 
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
 await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
@@ -32,7 +32,7 @@ for (const c of cases) {
     const r = Poster.types.buildEventState(c.id, c.values, { theme: { ...preset, textScale: c.scale }, assets });
     if (!r.ok) return ['state error: ' + r.errors.join(' | ')];
     r.state.showHijri = true;
-    document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state);
+    document.getElementById('stage').innerHTML = Poster.getTemplate(c.tpl).render(r.state, Poster.getTemplate(c.tpl).formats[c.fmt]);
     await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     const root = document.querySelector('.poster'), pr = root.getBoundingClientRect(), out = [];
     const R = (el) => el.getBoundingClientRect(), rel = (n) => Math.round(n - pr.top);
@@ -53,7 +53,7 @@ for (const c of cases) {
     for (const el of root.querySelectorAll('.title, .pg-card b, .pg-box b, .pg-lessons li, .pg-cta, .pg-band')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') { out.push(el.className + ' clipped'); break; }
     return out;
   }, c);
-  if (problems.length) { fails++; console.log('FAIL ' + c.id + ' ' + c.vn + ' ' + c.tpl + ' ' + c.theme + ' ' + c.scale + ' → ' + problems.join('; ')); }
+  if (problems.length) { fails++; console.log('FAIL ' + c.id + ' ' + c.vn + ' ' + c.tpl + ' ' + c.theme + ' ' + c.scale + ' ' + c.fmt + ' → ' + problems.join('; ')); }
 }
 console.log(fails ? fails + ' of ' + cases.length + ' FAILED' : 'ALL ' + cases.length + ' PROGRAM LAYOUT CASES PASSED');
 await b.close(); process.exit(fails ? 1 : 0);

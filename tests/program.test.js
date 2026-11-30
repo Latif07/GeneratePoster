@@ -7,8 +7,8 @@ const G = require('../js/templates/pg-parts.js');
 
 const build = (id, over, assets) => { const v = { ...TY.defaultValues(id), date: '2026-06-05', ...over }; return TY.buildEventState(id, v, { assets: assets || {} }); };
 
-test('on hazır program türü kayıtlı ve düzenlere bağlı', () => {
-  assert.deepStrictEqual(PG.IDS, ['egitim', 'kahvalti', 'ksohbet', 'kapanis', 'cenaze', 'genclik', 'ev', 'okamp', 'gkamp', 'hgece']);
+test('on bir hazır program türü kayıtlı ve düzenlere bağlı', () => {
+  assert.deepStrictEqual(PG.IDS, ['egitim', 'kahvalti', 'ksohbet', 'kapanis', 'cenaze', 'genclik', 'ev', 'okamp', 'gkamp', 'genel', 'hgece']);
   for (const id of PG.IDS) { assert.strictEqual(TY.getType(id).group, 'program'); assert.ok(typeof TY.getType(id).build === 'function'); }
   const kart = require('../js/templates/pg-kart.js'), serit = require('../js/templates/pg-serit.js');
   assert.deepStrictEqual(kart.types, PG.IDS); assert.deepStrictEqual(serit.types, PG.IDS);
@@ -60,4 +60,20 @@ test('yoğunluk sınıfı içerik arttıkça sıkılaşır', () => {
   const heavy = G.density(build('egitim', { qrUrl: 'https://a.b', baslik: 'a\nb\nc' }, { foto: 'x' }).state);
   assert.ok(['dx', 'd0'].includes(light) || light.startsWith('d'));
   assert.notStrictEqual(heavy, 'dx');
+});
+test('esnek düzenler üç çıktı boyutu sunar ve yüksekliğe göre sıkılaşır', () => {
+  const kart = require('../js/templates/pg-kart.js'), serit = require('../js/templates/pg-serit.js');
+  for (const T of [kart, serit]) {
+    assert.deepStrictEqual(Object.keys(T.formats), ['a4', 'ig', 'story']);
+    assert.deepStrictEqual(T.formats.ig, { w: 1414, h: 1768 }); assert.deepStrictEqual(T.formats.story, { w: 1414, h: 2514 });
+  }
+  const s = build('genclik', { qrUrl: 'https://a.b', detay: 'x'.repeat(150) }, { f1: 'a', f2: 'b' }).state;
+  assert.match(kart.render(s, kart.formats.story), /width:1414px;height:2514px/);
+  assert.match(kart.render(s), /height:2000px/);
+  const rank = (c) => ['dx', 'd0', 'd1', 'd2', 'd2 d3'].indexOf(c);
+  assert.ok(rank(G.density(s, 1768)) >= rank(G.density(s, 2000)) && rank(G.density(s, 2514)) <= rank(G.density(s, 2000)));
+});
+test('genel program türü', () => {
+  const r = build('genel', { baslik: 'Aile günü', yer: 'Park', yerAlt: 'Enfield' });
+  assert.ok(r.ok); assert.deepStrictEqual(r.state.cards.map((c) => c.label), ['Tarih', 'Saat', 'Yer']);
 });

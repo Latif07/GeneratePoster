@@ -40,6 +40,12 @@
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
   let theme = themeStore.current() || TH.DEFAULT_THEME;
+  let format = store.get('poster.format', 'a4');
+  const FMT = [['a4', 'A4 baskı', 2480], ['ig', 'Instagram 4:5', 1080], ['story', 'Story / WhatsApp 9:16', 1080]];
+  if (!FMT.some((f) => f[0] === format)) format = 'a4';
+  // Seçili şablonun seçili boyutu; şablon o boyutu desteklemiyorsa A4
+  const effFormat = (t) => (t.formats && t.formats[format] ? format : 'a4');
+  const curSize = (t) => (t.formats && t.formats[format]) || t.size;
   let showHijri = !!store.get('poster.hijri', false);
   let ident = P.ident.validateIdent(store.get('poster.ident', null));
   let bgPhotoUrl = null, bgDim = 0.5;   // arka plan fotoğrafı oturumluktur, temaya kaydedilmez
@@ -109,10 +115,12 @@
     renderThemeState();
     const prev = $('#preview');
     prev.classList.toggle('dim', !r.ok);
-    $('#scaler').innerHTML = t.render(state);
-    const k = prev.clientWidth / t.size.w;
+    const size = curSize(t);
+    $('#scaler').innerHTML = t.render(state, size);
+    drawFormats(t);
+    const k = prev.clientWidth / size.w;
     $('#scaler').style.transform = 'scale(' + k + ')';
-    prev.style.height = Math.round(t.size.h * k) + 'px';
+    prev.style.height = Math.round(size.h * k) + 'px';
     const fw = r.ok ? P.fit.problems(document.querySelector('#scaler .poster')) : [];
     $('#fitWarn').hidden = !fw.length; $('#fitWarn').textContent = fw.join(' ');
 
@@ -123,6 +131,12 @@
       card.querySelector('.thumb').innerHTML = tp.render(state);
       fitThumb(card, tp);
     });
+  }
+
+  // Çıktı boyutu düğmeleri: yalnızca esnek düzenler (hazır programlar) A4 dışı boyut sunar
+  function drawFormats(t) {
+    const cur = effFormat(t);
+    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('');
   }
 
   function buildCards() {
@@ -366,6 +380,7 @@
     $('#hijri').checked = showHijri;
     $('#hijri').addEventListener('change', () => { showHijri = $('#hijri').checked; store.set('poster.hijri', showHijri); renderAll(); });
     $('#resetPoster').addEventListener('click', resetPoster);
+    $('#fmtBar').addEventListener('click', (e) => { const b = e.target.closest('[data-fmt]'); if (!b || b.disabled) return; format = b.dataset.fmt; store.set('poster.format', format); renderAll(); });
     buildCards();
     renderEventForm();
     buildThemeCards();
@@ -453,9 +468,11 @@
       const t = P.getTemplate(tplId), T = TY.getType(typeId), btn = $('#download'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
       try {
-        const blob = await P.exportPng(t.render(r.state), { width: t.size.w, height: t.size.h, pixelRatio: $('#hq').checked ? 2 : 1 });
+        const fid = effFormat(t), size = curSize(t), hq = $('#hq').checked ? 2 : 1;
+        const pr = fid === 'a4' ? hq : (FMT.find((f) => f[0] === fid)[2] / size.w) * hq;
+        const blob = await P.exportPng(t.render(r.state, size), { width: size.w, height: size.h, pixelRatio: pr });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = F.fileNameFor(typeId === 'sabah' ? $('#date').value : eventValues[typeId].date, T.slug);
+        a.href = URL.createObjectURL(blob); a.download = F.fileNameFor(typeId === 'sabah' ? $('#date').value : eventValues[typeId].date, T.slug + (effFormat(t) === 'a4' ? '' : '-' + effFormat(t)));
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       } catch (err) {

@@ -4,14 +4,17 @@
   const G = isNode ? require('./pg-parts.js') : window.Poster.pg;
   const ids = isNode ? require('../type-program.js').IDS : window.Poster.program.IDS;
 
+  const FORMATS = { a4: { w: 1414, h: 2000 }, ig: { w: 1414, h: 1768 }, story: { w: 1414, h: 2514 } };
   const T = {
     id: 'pg-kart',
     name: 'Çerçeveli',
-    size: { w: 1414, h: 2000 },
+    size: FORMATS.a4,
+    formats: FORMATS,
     types: ids,
     bgPhoto: true,
-    render(s) {
-      return '<div class="poster tpl-pg tpl-pg-kart ' + G.density(s) + '" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
+    render(s, size) {
+      const z = size || FORMATS.a4;
+      return '<div class="poster tpl-pg tpl-pg-kart ' + G.density(s, z.h) + '" style="' + P.rootStyle(s, z.w, z.h) + '">' + P.bgPhotoLayers(s) +
         '<div class="frame-outer"></div><div class="frame-inner"></div>' +
         '<div class="pg-main">' + G.body(s, true) + '</div>' +
         P.footerStrip(null, { ident: s.ident }) + '</div>';
