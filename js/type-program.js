@@ -63,7 +63,26 @@
         t('kad', 'Konuğun adı', '', 50), t('kun', 'Unvanı', '', 40), t('konu', 'Konu', '', 60), ta('icerik', 'İçerik', "Kur'an tilaveti · Sohbet · İlahiler · İkram", 120), ta('yer', 'Program yeri', '', 90), t('cta', 'Alt yazı', '', 50), ph('foto', 'Fotoğraf (isteğe bağlı)'), ph('konuk', 'Konuk fotoğrafı (isteğe bağlı)')],
       cards: (h) => [h.date('Tarih'), h.card('Başlangıç', h.time('bas'), 'program başlar', 'saat'), h.card('Bitiş', h.time('bit'), 'program biter', 'saat')],
       boxes: (g) => [['Konu', g('konu', 60)], ['Program', g('icerik', 120)], ['Program yeri', g('yer', 90)]],
-      guest: true }
+      guest: true },
+    // Örnek posterlerden (docs/ornekler) türetilen yeni hazır programlar.
+    { id: 'siyer', label: 'Siyer sohbetleri', slug: 'siyer-sohbetleri', date: false, times: ['saat'], hero: { kind: 'single', photos: [{ key: 'foto', label: 'Fotoğraf (isteğe bağlı)' }], optional: true },
+      fields: [t('script', 'Üst yazı', 'ICMG Enfield · Haftalık sohbet', 50), title('SİYER\nSOHBETLERİ'), t('gun', 'Gün', 'HER SALI AKŞAMI', 30), t('saat', 'Sohbet saati' + TIME_HINT, '19:15', 12), t('saatAlt', 'Saat notu', 'Namaz 19:00 · program sonu dua 20:00', 40),
+        t('konu', 'Konu', "Siyer-i Nebî · Hz. Peygamber'in hayatı", 60), t('yer', 'Yer', 'ICMG Enfield Eğitim Merkezi', 40), t('yerAlt', 'Yer notu / adres', '197–205 High Street, Ponders End, EN3 4DZ', 60),
+        t('cta', 'Alt yazı', 'Tüm erkek kardeşlerimiz davetlidir', 50), ph('foto', 'Fotoğraf (isteğe bağlı)')],
+      cards: (h) => [h.card('Gün', h.g('gun', 30), '', 'takvim'), h.card('Saat', h.time('saat'), h.g('saatAlt', 40), 'saat'), h.card('Yer', h.g('yer', 40), h.g('yerAlt', 60), 'cami')],
+      detail: (g) => g('konu', 60) },
+    { id: 'kandil', label: 'Regaib kandili', slug: 'regaib-kandili', date: true, times: [], hero: { kind: 'single', photos: [{ key: 'foto', label: 'Fotoğraf (isteğe bağlı)' }], optional: true },
+      fields: [t('script', 'Üst yazı', 'Üç ayların başlangıcı', 40), title('REGAİB\nKANDİLİ'), dt(), t('tnot', 'Tarih notu', "Perşembeyi Cuma'ya bağlayan mübarek gece", 70),
+        t('p1', '1. program (saat ve etkinlik)', "19:30 Kur'an-ı Kerim tilaveti ve sohbet", 60), t('p2', '2. program', 'Yatsı namazı ve ardından ikram', 60), t('p3', '3. program', 'Tesbih namazı', 60),
+        ta('detay', 'Giriş metni', 'Üç ayların başlangıcı olan Regaib Kandili\'ni hep birlikte idrak etmek üzere sizleri camimize davet ediyoruz.', 200), t('cta', 'Alt yazı', 'Tüm cemaatimiz davetlidir', 50), ph('foto', 'Fotoğraf (isteğe bağlı)')],
+      cards: (h) => [h.date('Tarih', h.g('tnot', 70))],
+      boxes: (g) => [['19:30', g('p1', 60)], ['20:30', g('p2', 60)], ['21:30', g('p3', 60)]].filter((b) => b[1]) },
+    { id: 'carsi', label: 'Hayır çarşısı', slug: 'hayir-carsisi', date: true, times: [], hero: { kind: 'single', photos: [{ key: 'foto', label: 'Fotoğraf (isteğe bağlı)' }], optional: true },
+      fields: [t('script', 'Üst yazı', 'Ailecek bir araya gelelim', 40), title('HAYIR\nÇARŞISI'), dt(), t('saat', 'Saat (örn. 12:30 - 16:30)', '12:30 - 16:30', 20), t('yer', 'Yer', 'ICMG Edmonton Camii', 40), t('yerAlt', 'Adres', '32-36 Claremont Street, N18 2RR', 60),
+        lines('urunler', 'Etkinlik ve ikramlar (her satıra bir tane, en fazla 8)', "Bouncy castle\nYüz boyama ve kına tasarımları\nBurger ve kebap çeşitleri\nEv yemekleri\nTatlı çeşitleri\nSoğuk ve sıcak içecekler", 8),
+        t('cta', 'Alt yazı', 'Tüm cemaatimiz davetlidir', 50), ph('foto', 'Fotoğraf (isteğe bağlı)')],
+      cards: (h) => [h.date('Tarih'), h.card('Saat', h.g('saat', 20), '', 'saat'), h.card('Yer', h.g('yer', 40), h.g('yerAlt', 60), 'konum')],
+      boxes: (g) => [['Etkinlikler ve ikramlar', g('urunler', 400)]].filter((b) => b[1]) }
   ];
 
   function lineList(s, n, w) { return String(s || '').split('\n').map((x) => clip(x, w)).filter(Boolean).slice(0, n); }

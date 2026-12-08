@@ -8,7 +8,7 @@ const G = require('../js/templates/pg-parts.js');
 const build = (id, over, assets) => { const v = { ...TY.defaultValues(id), date: '2026-06-05', ...over }; return TY.buildEventState(id, v, { assets: assets || {} }); };
 
 test('on bir hazır program türü kayıtlı ve düzenlere bağlı', () => {
-  assert.deepStrictEqual(PG.IDS, ['egitim', 'kahvalti', 'ksohbet', 'kapanis', 'cenaze', 'genclik', 'ev', 'okamp', 'gkamp', 'genel', 'hgece']);
+  assert.deepStrictEqual(PG.IDS, ['egitim', 'kahvalti', 'ksohbet', 'kapanis', 'cenaze', 'genclik', 'ev', 'okamp', 'gkamp', 'genel', 'hgece', 'siyer', 'kandil', 'carsi']);
   for (const id of PG.IDS) { assert.strictEqual(TY.getType(id).group, 'program'); assert.ok(typeof TY.getType(id).build === 'function'); }
   const kart = require('../js/templates/pg-kart.js'), serit = require('../js/templates/pg-serit.js');
   assert.deepStrictEqual(kart.types, PG.IDS); assert.deepStrictEqual(serit.types, PG.IDS);
