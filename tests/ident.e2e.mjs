@@ -15,8 +15,10 @@ await p.fill('#identSocial', '@icmgenfield'); await p.fill('#identEmail', 'info@
 check('social and email in the banner', /@icmgenfield · info@icmg.org.uk/.test(await txt()), await txt());
 await p.fill('#birimOzel', 'Hafızlık');
 check('custom birim', /Hafızlık/.test(await txt()), await txt());
+await p.fill('#identSube', 'Edmonton');
+check('şube name on banner and top line', /EDMONTON ŞUBESİ/.test(await txt()), await txt());
 await p.reload(); await p.evaluate(() => document.fonts.ready);
-check('identity survives reload', /Hafızlık/.test(await txt()) && /KADINLAR/.test(await txt()), await txt());
+check('identity survives reload', /Hafızlık/.test(await txt()) && /KADINLAR/.test(await txt()) && /EDMONTON/.test(await txt()), await txt());
 // diğer türlerde de uygulanır
 await p.click('.type-btn >> nth=1');
 check('applies to event types', /KADINLAR KOLLARI/.test(await txt()), await txt());

@@ -28,3 +28,10 @@ test('sosyal medya ve e-posta tek satırda birleşir', () => {
   assert.deepStrictEqual(l, ['Islamic Community Millî Görüş', 'icmg.org.uk', '@icmg · a@b.c']);
   assert.match(ID.footTextHtml({ social: '@x' }), /class="foot-left l3"/);
 });
+test('şube adı değiştirilebilir (Edmonton), boşsa Enfield', () => {
+  assert.match(ID.lockupHtml({ sube: 'Edmonton' }), /EDMONTON ŞUBESİ/);
+  assert.strictEqual(ID.orgName({ sube: 'Edmonton' }), 'ICMG EDMONTON ŞUBESİ');
+  assert.strictEqual(ID.orgName({ sube: 'Enfield' }), 'ICMG ENFIELD ŞUBESİ');
+  assert.strictEqual(ID.validateIdent({ sube: '   ' }).sube, 'Enfield');
+  assert.match(ID.lockupHtml({ sube: '<i>x</i>' }), /&lt;I&gt;X&lt;\/I&gt;/);
+});

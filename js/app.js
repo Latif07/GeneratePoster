@@ -349,12 +349,13 @@
       $('#birimList').innerHTML = '<button type="button" class="chip' + (!ident.birim ? ' on' : '') + '" data-birim="">Birim yok</button>' +
         ID.BIRIMLER.map((b) => '<button type="button" class="chip' + (b === ident.birim ? ' on' : '') + '" data-birim="' + esc(b) + '">' + esc(b) + '</button>').join('');
       $('#birimOzel').value = ID.BIRIMLER.includes(ident.birim) ? '' : ident.birim;
-      $('#identWeb').value = ident.web; $('#identSocial').value = ident.social; $('#identEmail').value = ident.email;
+      $('#identSube').value = ident.sube; $('#identWeb').value = ident.web; $('#identSocial').value = ident.social; $('#identEmail').value = ident.email;
     };
     const apply = (patch, redraw) => { ident = ID.validateIdent({ ...ident, ...patch }); store.set('poster.ident', ident); if (redraw) draw(); renderAll(); };
     $('#tesList').addEventListener('click', (e) => { const b = e.target.closest('[data-tes]'); if (b) apply({ teskilat: b.dataset.tes }, true); });
     $('#birimList').addEventListener('click', (e) => { const b = e.target.closest('[data-birim]'); if (b) apply({ birim: b.dataset.birim }, true); });
     $('#birimOzel').addEventListener('input', () => apply({ birim: $('#birimOzel').value }, false));
+    $('#identSube').addEventListener('input', () => apply({ sube: $('#identSube').value }, false));
     $('#identWeb').addEventListener('input', () => apply({ web: $('#identWeb').value }, false));
     $('#identSocial').addEventListener('input', () => apply({ social: $('#identSocial').value }, false));
     $('#identEmail').addEventListener('input', () => apply({ email: $('#identEmail').value }, false));
