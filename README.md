@@ -96,6 +96,11 @@ python3 scripts/build-embedded.py # font/logo değişince
 - "Bu posteri sıfırla" seçili türü varsayılana döndürür. Fotoğraf alanlarında yeni dosya seçmek değiştirir, "Varsayılana dön" kaldırır. Yüklenen fotoğraflar en fazla 2000 piksele küçültülür.
 - İçerik alt banda binerse önizlemenin altında "Metni kısaltın" uyarısı çıkar.
 
+## Program listesi ve Haftalık program
+- **Program listesi** (Regaib kandili tarzı): büyük başlık, alt başlık, tarih çubuğu, simgeli program maddeleri (7'ye kadar; simge satırdaki sözcüğe göre seçilir: Kur'an→kitap, sohbet, çay/ikram→fincan, tesbih/dua/namaz→tesbih) ve yer çubuğu. Sağ üstte kendi fotoğrafınızı kullanabilirsiniz; boşsa hazır gece/cami çizimi çıkar. İsteğe bağlı QR kodu.
+- **Haftalık program**: yeşil başlık ve renkli bölümler (Erkekler, Hanımlar & Genç Kızlar, Herkes, koyu vurgulu Çocuklar). Her satır `Gün | Yer | Etkinlik | Etiket | Saat` biçiminde yazılır (saat `19:30-21:30` ya da `Namaz vaktinde` gibi serbest metin); toplam en fazla 12 satır. Bölüm adı boşsa bölüm başlığı gizlenir; boş bölümler çizilmez.
+- Kod: `js/type-liste.js`, `js/templates/lst-parts.js`, `pl-liste.js`, `hf-liste.js`. Testler: `tests/liste.test.js`, `tests/liste-layout.e2e.mjs`.
+
 ## Hazır programlar
 Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvaltısı, Kahvaltılı sohbet, Kapanış programı, Cenaze yıkama semineri, Gençlik buluşması, Ev sohbetleri, Ortaöğretim kampı, Gençlik kampı, Hayırlı gece. Her birinde kendi formu ve iki düzen (Çerçeveli, Renkli başlık) vardır.
 - **Fotoğraf kolajı:** Kapanış (3 fotoğraf), Gençlik buluşması (çapraz 2 fotoğraf), kamplar (büyük + küçük) ve diğerlerinde tek fotoğraf yuvası. Yuva boşsa kolaj gizlenir; doldurdukça belirir. Fotoğraf üstüne etiket yazılabilir.

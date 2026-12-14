@@ -4,6 +4,7 @@ const parts = require('../js/templates/parts.js');
 const { buildState } = require('../js/state.js');
 const TY = require('../js/types.js');
 require('../js/type-konferans.js');
+require('../js/type-liste.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
 const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal'];
@@ -11,7 +12,9 @@ const KF = ['kf-buyuk', 'kf-kart', 'kf-sade'];
 const sabahState = buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
 const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-29', slots: [{ time: '19:00' }] }, { address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
 const kfState = TY.buildEventState('konferans', { title: 'Konferans', date: '2026-11-29', slots: [{ time: '19:00' }] }, {}).state;
-const all = [...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState])];
+const plState = TY.buildEventState('plist', { ...TY.defaultValues('plist'), date: '2026-11-29' }, {}).state;
+const hfState = TY.buildEventState('haftalik', TY.defaultValues('haftalik'), {}).state;
+const all = [...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
 
 test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
   assert.ok(parts.footerStrip().includes('ENFIELD ŞUBESİ'), 'default identity is Enfield Şubesi');

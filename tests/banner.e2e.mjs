@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
 await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
-const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit'];
+const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit', 'pl-liste', 'hf-liste'];
 let bad = 0;
 const IDENTS = [null, { teskilat: 'kadin', birim: 'Kurumsal İletişim', web: 'www.icmg.org.uk', social: '@icmgenfieldkadin', email: 'enfield@icmg.org.uk' }, { teskilat: 'genc', birim: 'Sosyal Hizmetler', web: 'icmgenfield.org.uk', social: '', email: '' }, { teskilat: 'sube', birim: '', web: '', social: '', email: '' }];
 for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, ident] of IDENTS.entries()) {
@@ -15,6 +15,7 @@ for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, i
     let state;
     if (id.startsWith('ev-')) state = Poster.types.buildEventState('etkinlik', { title: 'Gençlik Gecesi', date: '2026-11-29', slots: [{ time: '19:00' }], description: 'Sohbet ve ikram.' }, { theme: preset, address: addr }).state;
     else if (id.startsWith('pg-')) state = Poster.types.buildEventState('hgece', { ...Poster.types.defaultValues('hgece'), date: '2026-11-29' }, { theme: preset, assets: {} }).state;
+    else if (id === 'pl-liste' || id === 'hf-liste') { const ty = id === 'pl-liste' ? 'plist' : 'haftalik'; state = Poster.types.buildEventState(ty, { ...Poster.types.defaultValues(ty), date: '2026-11-29' }, { theme: preset }).state; }
     else if (id.startsWith('kf-')) state = Poster.types.buildEventState('konferans', { title: 'Konferans', date: '2026-11-29', slots: [{ time: '19:00' }], speakerName: 'Ali Veli', qrUrl: 'https://a.b' }, { theme: preset }).state;
     else state = Poster.buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: addr, theme: preset }).state;
     if (ident) state.ident = ident;
