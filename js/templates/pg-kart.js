@@ -15,7 +15,7 @@
     render(s, size) {
       const z = size || FORMATS.a4;
       return '<div class="poster tpl-pg tpl-pg-kart ' + G.density(s, z.h) + '" style="' + P.rootStyle(s, z.w, z.h) + '">' + P.bgPhotoLayers(s) +
-        '<div class="frame-outer"></div><div class="frame-inner"></div>' +
+        '<div class="frame-outer"></div><div class="frame-inner"></div>' + G.watermark() +
         '<div class="pg-main">' + G.body(s, true) + '</div>' +
         P.footerStrip(null, { ident: s.ident }) + '</div>';
     }

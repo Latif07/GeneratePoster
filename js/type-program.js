@@ -140,7 +140,7 @@
             lessons: sp.id === 'egitim' ? lineList(v.dersler, 6, 30) : [],
             hero, cards, boxes, quote,
             detail: sp.detail ? sp.detail(g) : g('detay', 200),
-            cta: g('cta', 50),
+            cta: /qr/i.test(g('cta', 50)) && !qrUrl ? '' : g('cta', 50),   // QR bağlantısı yokken "QR kodu okutun" yazısı basılmaz
             guest: kad || assets.konuk ? { name: kad, title: g('kun', 40), photo: assets.konuk || null } : null,
             dayName: parts ? parts.dayName : '', dayUpper: parts ? parts.dayUpper : '', dateUpper: parts ? parts.dateUpper : '', hijriUpper: parts ? parts.hijriUpper : '',
             qrUrl, qrNote: g('qrNote', 40),

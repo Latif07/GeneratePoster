@@ -13,7 +13,7 @@
     types: ids,
     render(s, size) {
       const z = size || FORMATS.a4;
-      return '<div class="poster tpl-pg tpl-pg-serit ' + G.density(s, z.h) + '" style="' + P.rootStyle(s, z.w, z.h) + '">' +
+      return '<div class="poster tpl-pg tpl-pg-serit ' + G.density(s, z.h) + '" style="' + P.rootStyle(s, z.w, z.h) + '">' + G.watermark() +
         '<div class="pg-main">' + G.body(s, true) + '</div>' +
         P.footerStrip(null, { ident: s.ident }) + '</div>';
     }

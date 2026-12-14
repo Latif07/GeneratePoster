@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const TY = require('../js/types.js');
+require('../js/type-program.js');
 const L = require('../js/type-liste.js');
 const PL = require('../js/templates/pl-liste.js');
 const HF = require('../js/templates/hf-liste.js');
@@ -55,4 +56,11 @@ test('haftalik time parsing', () => {
   assert.equal(L.parseTime('7:00'), '07:00');
   assert.equal(L.parseTime('Namaz vaktinde'), 'Namaz vaktinde');
   assert.equal(L.parseTime(''), '');
+});
+test('program types drop the "QR kodu okutun" call-to-action when there is no QR link', () => {
+  const v = { ...TY.defaultValues('egitim'), date: '2026-12-10' };
+  const no = TY.buildEventState('egitim', v, {});
+  assert.ok(no.ok); assert.equal(no.state.cta, '');
+  const yes = TY.buildEventState('egitim', { ...v, qrUrl: 'https://a.example/k' }, {});
+  assert.match(yes.state.cta, /QR/);
 });

@@ -63,7 +63,11 @@
     return head(s, withBand) + '<div class="pg-rest">' + hero(s) + guest(s) + cards(s) + lessons(s) + boxes(s) + detail(s) + quote(s) + rozet(s) + cta(s) + qr(s) + '</div>';
   }
 
-  const api = { body, head, hero, density, titleClass };
+  // Boş kalan dikey alanı dolduran büyük, soluk sekizgen yıldız süsü (içeriğin arkasında)
+  const watermark = () => '<svg class="pg-wm" viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" style="stroke:var(--accent)" stroke-width="3">' +
+    '<rect x="150" y="150" width="700" height="700"/><rect x="150" y="150" width="700" height="700" transform="rotate(45 500 500)"/>' +
+    '<circle cx="500" cy="500" r="360" stroke-opacity=".7"/><circle cx="500" cy="500" r="250" stroke-opacity=".5"/><circle cx="500" cy="500" r="40" stroke-opacity=".6"/></g></svg>';
+  const api = { body, head, hero, density, titleClass, watermark };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).pg = api;
 })();

@@ -100,3 +100,6 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
 .chip { border: 1px solid #c9d3cf; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
 .chip.on { background: #0f6b4f; color: #fff; border-color: #0f6b4f; }
 .type-group { grid-column: 1 / -1; margin: 8px 0 0; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #5b6b66); }
+
+/* Dokunma hedefleri: en az 44 px */
+@media (pointer: coarse) { .chip, .btn.ghost { min-height: 44px; } .item .del, [data-del-theme], [data-del-slot] { min-width: 44px; min-height: 44px; } }

@@ -21,7 +21,7 @@
 
   // Asılı fenerler (üstten iplerle)
   function lanterns() {
-    const L = [[150, 120, .8], [400, 190, 1], [750, 250, 1.25], [1100, 190, 1], [1350, 120, .8]];
+    const L = [[150, 90, .8], [400, 150, 1], [750, 190, 1.2], [1100, 150, 1], [1350, 90, .8]];
     let s = '';
     L.forEach(([x, len, k], idx) => {
       const w = 62 * k, h = 100 * k, top = len;
@@ -35,10 +35,15 @@
     return s;
   }
   // Serpiştirilmiş yıldızlar (tohumlu, kenarlarda ve üstte)
-  function stars(seed, n, box) {
+  const inside = (x, y, pad, rects) => (rects || []).some((q) => x > q[0] - pad && x < q[2] + pad && y > q[1] - pad && y < q[3] + pad);
+  // avoid: yıldız konmayacak dikdörtgenler [x1,y1,x2,y2] (metin bölgeleri)
+  function stars(seed, n, box, avoid) {
     const r = rng(seed); let s = '';
     for (let i = 0; i < n; i++) {
-      const x = box[0] + r() * (box[2] - box[0]), y = box[1] + r() * (box[3] - box[1]), k = 6 + r() * 12;
+      let x, y, tries = 0;
+      do { x = box[0] + r() * (box[2] - box[0]); y = box[1] + r() * (box[3] - box[1]); } while (inside(x, y, 24, avoid) && ++tries < 40);
+      const k = 6 + r() * 12;
+      if (inside(x, y, 24, avoid)) continue;
       s += star8(f(x), f(y), f(k), V(r() > .5 ? 'sand' : 'accent', .5 + r() * .45));
     }
     return s;
@@ -70,6 +75,7 @@
       const side = r(); let x = r() * 1500, y = r() * 520;
       if (side > .55) { x = r() < .5 ? r() * 150 : 1350 + r() * 150; y = r() * 1000; }
       const c = cols[Math.floor(r() * 4)];
+      if (inside(x, y, 20, [[300, 300, 1200, 720]])) { r(); r(); r(); continue; }
       s += r() > .5 ? '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(4 + r() * 6) + '" style="' + V(c, .85) + '"/>' : '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(8 + r() * 8) + '" height="' + f(14 + r() * 8) + '" rx="2" transform="rotate(' + Math.round(r() * 180) + ' ' + f(x) + ' ' + f(y) + ')" style="' + V(c, .85) + '"/>';
     }
     return s;
@@ -82,7 +88,7 @@
   }
   // Havai fişek patlamaları
   function bursts() {
-    const B = [[230, 330, 120, 'accent'], [1270, 300, 150, 'sand'], [1190, 640, 80, 'accent'], [330, 650, 70, 'sand']];
+    const B = [[150, 300, 105, 'accent'], [1355, 330, 115, 'sand'], [1340, 650, 70, 'accent'], [170, 640, 70, 'sand']];
     return B.map(([x, y, r, c]) => { let l = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; l += '<line x1="' + f(x + Math.cos(a) * r * .35) + '" y1="' + f(y + Math.sin(a) * r * .35) + '" x2="' + f(x + Math.cos(a) * r) + '" y2="' + f(y + Math.sin(a) * r) + '"/>'; } return '<g style="stroke:var(--' + c + ');stroke-width:5;stroke-linecap:round;opacity:.9">' + l + '</g><circle cx="' + x + '" cy="' + y + '" r="9" style="' + V(c) + '"/>'; }).join('');
   }
 

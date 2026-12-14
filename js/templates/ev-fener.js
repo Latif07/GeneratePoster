@@ -11,7 +11,7 @@
     types: ['bayram', 'bayramlasma', 'kermes', 'etkinlik'],
     render(s) {
       return '<div class="poster tpl-ev tpl-ev-fener ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">' +
-        D.svg(D.stars(7, 30, [0, 330, 1500, 1800]) + D.lanterns() + D.crescent(1340, 560, 74, 'fill:var(--sand)') + D.crescent(160, 620, 52, 'fill:var(--accent)')) +
+        D.svg(D.stars(7, 34, [0, 330, 1500, 1800], [[250, 380, 1250, 1720]]) + D.lanterns() + D.crescent(1340, 560, 74, 'fill:var(--sand)') + D.crescent(160, 620, 52, 'fill:var(--accent)')) +
         '<div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div>' +
         P.footerStrip(null, { address: s.address, ident: s.ident }) + '</div>';
