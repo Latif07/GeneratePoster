@@ -1,7 +1,14 @@
-# Sabah Namazı Poster
+# Poster Hazırlayıcı
 
-ICMG Enfield Eğitim Merkezi için haftalık sabah namazı posterini hazırlayan tek sayfalık site.
-Sunucu, hesap, kurulum yok. Çıktı: PNG resim.
+**Etkinlik posterini dakikalar içinde hazırlayan tek sayfalık web aracı.** Sabah namazı, bayram namazı, bayramlaşma, kermes, etkinlik ve konferans posterleri: türü ve tasarımı seç, bilgileri yaz, PNG olarak indir. Sunucu, hesap, kurulum yok.
+
+ICMG Enfield Eğitim Merkezi için geliştirildi.
+
+**[▶ Tarayıcıda dene](https://latif07.github.io/GeneratePoster/)**
+
+*In short: a single-page tool that makes event posters and exports them as PNG. No server, no account.*
+
+![Poster Hazırlayıcı ekranı](docs/ekran.jpg)
 
 ## Nasıl açılır
 - **En kolayı:** `index.html` dosyasına çift tıklayın (Chrome/Safari/Edge). İnternet gerekmez.
