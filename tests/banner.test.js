@@ -6,7 +6,7 @@ const TY = require('../js/types.js');
 require('../js/type-konferans.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
-const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit'];
+const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal'];
 const KF = ['kf-buyuk', 'kf-kart', 'kf-sade'];
 const sabahState = buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
 const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-29', slots: [{ time: '19:00' }] }, { address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;

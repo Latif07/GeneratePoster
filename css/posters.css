@@ -490,3 +490,48 @@
 .tpl-pg .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 66px; gap: 24px; }
 .tpl-pg .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 25px; font-weight: 500; color: #4a5a55; }
 .tpl-pg .foot-logo { height: 84px; width: auto; display: block; }
+
+/* ---- Süslü bayram/kermes düzenleri: ev-fener, ev-bayrak, ev-rozet, ev-hilal ---- */
+.tpl-ev .deco { position: absolute; left: 0; top: 0; width: 1500px; height: 2000px; pointer-events: none; }
+.tpl-ev-fener, .tpl-ev-hilal .head, .tpl-ev-hilal .lower { }
+.tpl-ev-fener { background-color: var(--primary); background-image: var(--pattern); }
+.tpl-ev-bayrak { background-color: var(--bg); background-image: var(--pattern); }
+.tpl-ev-rozet { background-color: var(--paper); }
+.tpl-ev-hilal { background-color: var(--paper); }
+.tpl-ev-fener .head, .tpl-ev-bayrak .head, .tpl-ev-rozet .head, .tpl-ev-hilal .head { position: absolute; left: 0; right: 0; padding: 0 170px; text-align: center; }
+.tpl-ev-fener .head { top: 420px; } .tpl-ev-bayrak .head { top: 330px; } .tpl-ev-rozet .head { top: 370px; } .tpl-ev-hilal .head { top: 150px; }
+.tpl-ev-fener .lower, .tpl-ev-bayrak .lower, .tpl-ev-rozet .lower, .tpl-ev-hilal .lower { position: absolute; left: 170px; right: 170px; bottom: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.tpl-ev-fener .lower { top: 830px; } .tpl-ev-bayrak .lower { top: 760px; } .tpl-ev-rozet .lower { top: 880px; } .tpl-ev-hilal .lower { top: 990px; }
+.tpl-ev-fener .bismillah, .tpl-ev-bayrak .bismillah, .tpl-ev-rozet .bismillah, .tpl-ev-hilal .bismillah { font-size: 60px; }
+.tpl-ev-fener .tl-l, .tpl-ev-bayrak .tl-l, .tpl-ev-rozet .tl-l, .tpl-ev-hilal .tl-l { font-size: 132px; }
+.tpl-ev-fener .tl-m, .tpl-ev-bayrak .tl-m, .tpl-ev-rozet .tl-m, .tpl-ev-hilal .tl-m { font-size: 98px; }
+.tpl-ev-fener .tl-s, .tpl-ev-bayrak .tl-s, .tpl-ev-rozet .tl-s, .tpl-ev-hilal .tl-s { font-size: 70px; }
+.tpl-ev-fener .script, .tpl-ev-bayrak .script, .tpl-ev-rozet .script, .tpl-ev-hilal .script { font-size: calc(104px * var(--sc, 1)); margin-top: -8px; }
+.tpl-ev-fener .pill, .tpl-ev-bayrak .pill, .tpl-ev-rozet .pill, .tpl-ev-hilal .pill { margin-top: 18px; padding: 8px 46px; font-size: 30px; }
+/* koyu zeminli: fener ve hilal paneli */
+.tpl-ev-fener .title, .tpl-ev-hilal .head .title { color: var(--on-primary); }
+.tpl-ev-fener .script, .tpl-ev-hilal .head .script { color: var(--sand); }
+.tpl-ev-fener .bismillah, .tpl-ev-hilal .head .bismillah { color: var(--sand); }
+.tpl-ev-fener .pill, .tpl-ev-hilal .head .pill { color: var(--on-primary); border-color: var(--sand); }
+.tpl-ev-fener .s-label { color: var(--sand); } .tpl-ev-fener .s-time { color: var(--on-primary); } .tpl-ev-fener .s-place { color: var(--on-primary-soft); }
+.tpl-ev-fener .who-label, .tpl-ev-fener .guest .who-label { color: var(--sand); } .tpl-ev-fener .guest .who-name { color: var(--on-primary); }
+.tpl-ev-fener .notebox { background: color-mix(in srgb, var(--on-primary) 10%, transparent); color: var(--on-primary); padding: 26px 44px; }
+.tpl-ev-fener .badge { color: var(--on-primary); } .tpl-ev-fener .benefit, .tpl-ev-fener .tebrik { color: var(--sand); }
+.tpl-ev-fener .ev-qr p { color: var(--sand); }
+/* açık zeminli lower bölümleri */
+.tpl-ev-bayrak .s-time, .tpl-ev-rozet .s-time, .tpl-ev-hilal .s-time { color: var(--primary); }
+.tpl-ev-bayrak .notebox, .tpl-ev-rozet .notebox, .tpl-ev-hilal .notebox { background: var(--primary); color: var(--on-primary); padding: 26px 48px; }
+.tpl-ev-bayrak .badge, .tpl-ev-rozet .badge, .tpl-ev-hilal .badge { color: var(--primary); }
+.tpl-ev-bayrak .benefit, .tpl-ev-rozet .benefit, .tpl-ev-hilal .benefit { color: var(--bronze); }
+.tpl-ev-bayrak .tebrik, .tpl-ev-rozet .tebrik, .tpl-ev-hilal .tebrik { color: var(--primary); }
+/* saat boyutları (ortak) */
+.tpl-ev-fener .n-1 .s-time, .tpl-ev-bayrak .n-1 .s-time, .tpl-ev-rozet .n-1 .s-time, .tpl-ev-hilal .n-1 .s-time { font-size: calc(146px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .n-2 .s-time, .tpl-ev-bayrak .n-2 .s-time, .tpl-ev-rozet .n-2 .s-time, .tpl-ev-hilal .n-2 .s-time { font-size: calc(110px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .n-3 .s-time, .tpl-ev-bayrak .n-3 .s-time, .tpl-ev-rozet .n-3 .s-time, .tpl-ev-hilal .n-3 .s-time { font-size: calc(80px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .r.n-1 .s-time, .tpl-ev-bayrak .r.n-1 .s-time, .tpl-ev-rozet .r.n-1 .s-time, .tpl-ev-hilal .r.n-1 .s-time { font-size: calc(100px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .r.n-2 .s-time, .tpl-ev-bayrak .r.n-2 .s-time, .tpl-ev-rozet .r.n-2 .s-time, .tpl-ev-hilal .r.n-2 .s-time { font-size: calc(70px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .r.n-3 .s-time, .tpl-ev-bayrak .r.n-3 .s-time, .tpl-ev-rozet .r.n-3 .s-time, .tpl-ev-hilal .r.n-3 .s-time { font-size: calc(56px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .notes, .tpl-ev-fener .desc, .tpl-ev-bayrak .notes, .tpl-ev-bayrak .desc, .tpl-ev-rozet .notes, .tpl-ev-rozet .desc, .tpl-ev-hilal .notes, .tpl-ev-hilal .desc { font-size: calc(34px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .footer-strip, .tpl-ev-bayrak .footer-strip, .tpl-ev-rozet .footer-strip, .tpl-ev-hilal .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-ev-fener .foot-left, .tpl-ev-bayrak .foot-left, .tpl-ev-rozet .foot-left, .tpl-ev-hilal .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-ev-fener .foot-logo, .tpl-ev-bayrak .foot-logo, .tpl-ev-rozet .foot-logo, .tpl-ev-hilal .foot-logo { height: 80px; width: auto; display: block; }
