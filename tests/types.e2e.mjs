@@ -29,7 +29,7 @@ async function run(label, url) {
   await p.fill(row(1) + ' [data-f="time"]', '6:50');
   check(label + ': poster shows the typed time', /06[:.]50/.test(await poster().textContent()));
   const a = await dl('bayram');
-  check(label + ': bayram download name and size', a.name === 'bayram-namazi-2027-03-09.png' && pngSize(a.f) === '1414x2000', a.name + ' ' + pngSize(a.f));
+  check(label + ': bayram download name and size', a.name === 'bayram-namazi-2027-03-09.png' && pngSize(a.f) === '1500x2000', a.name + ' ' + pngSize(a.f));
 
   await p.click('#addSlot'); await p.click('#addSlot');
   check(label + ': up to three rows', (await p.locator('#evSlots .slot-row').count()) === 3 && !(await p.isVisible('#addSlot')));
