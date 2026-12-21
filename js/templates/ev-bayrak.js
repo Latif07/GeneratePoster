@@ -11,8 +11,8 @@
     types: ['bayram', 'bayramlasma', 'kermes', 'etkinlik'],
     render(s) {
       return '<div class="poster tpl-ev tpl-ev-bayrak ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">' +
-        D.svg(D.confetti(11) + D.bunting() + D.balloons()) +
-        '<div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
+        D.svg(s.type === 'bayram' ? D.bunting() : D.confetti(11) + D.bunting() + D.balloons()) +
+        '<div class="head">' + (s.type === 'bayram' ? EV.bismillah(s) : '') + EV.titleBlock(s) + EV.datePill(s) + '</div>' +
         '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div>' +
         P.footerStrip(null, { address: s.address, ident: s.ident }) + '</div>';
     }

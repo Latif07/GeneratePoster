@@ -29,17 +29,17 @@
       '<g transform="translate(' + x + ' ' + len + ')"><rect x="-17" y="0" width="34" height="8" rx="3" fill="#c9a24a"/><path d="M-20 8h40l-6 62h-28z" fill="#e8b84f" opacity=".95"/><ellipse cx="0" cy="40" rx="8" ry="22" fill="#fff4cf"/><rect x="-15" y="68" width="30" height="8" rx="3" fill="#c9a24a"/><circle cx="0" cy="86" r="5" fill="#e8b84f"/></g>';
     const minaret = (x, h) => '<rect x="' + (x - 9) + '" y="' + (600 - h) + '" width="18" height="' + h + '" fill="#e9eef3"/><path d="M' + (x - 13) + ' ' + (600 - h) + 'l13-34 13 34z" fill="#cfd8e2"/><rect x="' + (x - 14) + '" y="' + (600 - h * .62) + '" width="28" height="7" fill="#cfd8e2"/>';
     return '<svg class="pl-scene" viewBox="-150 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs><linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31507f"/><stop offset=".55" stop-color="#8a8fb0"/><stop offset="1" stop-color="#f0c79a"/></linearGradient>' +
+      '<defs><linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a37"/><stop offset=".55" stop-color="#1f7a5c"/><stop offset="1" stop-color="#e3c6a2"/></linearGradient>' +
       '<radialGradient id="plGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs>' +
       '<rect x="-150" width="900" height="700" fill="url(#plSky)"/>' + stars +
       '<path d="M120 190a54 54 0 1 0 66 78 44 44 0 1 1-66-78z" fill="#fff6dc"/>' +
       lantern(360, 60) + lantern(450, 20) +
       '<ellipse cx="320" cy="560" rx="260" ry="90" fill="url(#plGlow)"/>' +
-      '<path d="M0 640c60-30 120-70 190-70 40-40 70-70 100-80V700H0z" fill="#16352f"/><path d="M600 630c-50-30-110-60-170-62-30-40-60-60-90-70V700h260z" fill="#16352f"/>' +
+      '<path d="M0 640c60-30 120-70 190-70 40-40 70-70 100-80V700H0z" fill="#073f2f"/><path d="M600 630c-50-30-110-60-170-62-30-40-60-60-90-70V700h260z" fill="#073f2f"/>' +
       minaret(150, 250) + minaret(500, 230) + minaret(560, 170) +
-      '<path d="M210 600v-70c0-50 50-80 110-80s110 30 110 80v70z" fill="#27487a"/><path d="M190 600v-45h260v45z" fill="#f2efe6"/>' +
+      '<path d="M210 600v-70c0-50 50-80 110-80s110 30 110 80v70z" fill="#0d5c46"/><path d="M190 600v-45h260v45z" fill="#f2efe6"/>' +
       '<path d="M270 600v-30a20 20 0 0140 0v30z" fill="#ffd98a"/><path d="M330 600v-30a20 20 0 0140 0v30z" fill="#ffd98a"/><path d="M215 600v-26a14 14 0 0128 0v26z" fill="#ffd98a" opacity=".8"/>' +
-      '<rect x="-150" y="598" width="900" height="102" fill="#16352f"/>' +
+      '<rect x="-150" y="598" width="900" height="102" fill="#073f2f"/>' +
       '</svg>';
   }
 

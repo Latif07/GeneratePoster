@@ -50,7 +50,7 @@
   }
   // İki sarkık bayrak dizisi
   function bunting() {
-    const cols = ['primary', 'accent', 'bronze', 'sand'];
+    const cols = ['primary', 'accent', 'sand'];
     let s = '';
     [[0, 70, 750, 215, 1500, 70], [0, 20, 750, 140, 1500, 20]].forEach(([x0, y0, cx, cy, x1, y1], row) => {
       s += '<path d="M' + x0 + ',' + y0 + ' Q' + cx + ',' + cy + ' ' + x1 + ',' + y1 + '" style="' + SW('ink-soft', 3) + '"/>';
@@ -58,23 +58,23 @@
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
         const dx = 34;
-        s += '<polygon points="' + f(x - dx) + ',' + f(y) + ' ' + f(x + dx) + ',' + f(y) + ' ' + f(x) + ',' + f(y + 78) + '" style="' + V(cols[(i + row) % 4]) + '"/>';
+        s += '<polygon points="' + f(x - dx) + ',' + f(y) + ' ' + f(x + dx) + ',' + f(y) + ' ' + f(x) + ',' + f(y + 78) + '" style="' + V(cols[(i + row) % 3]) + '"/>';
       }
     });
     return s;
   }
   // Balonlar (alt köşelerde, banner'ın üstünde değil yan kenarlarda yükselir)
   function balloons() {
-    const B = [[70, 560, 46, 'primary'], [130, 640, 38, 'accent'], [48, 700, 34, 'bronze'], [1430, 540, 46, 'accent'], [1370, 640, 38, 'primary'], [1452, 700, 34, 'sand']];
+    const B = [[70, 560, 46, 'primary'], [130, 640, 38, 'accent'], [48, 700, 34, 'accent'], [1430, 540, 46, 'accent'], [1370, 640, 38, 'primary'], [1452, 700, 34, 'sand']];
     return B.map(([x, y, r, c]) => '<path d="M' + x + ',' + f(y + r * 1.2) + ' q' + (x < 750 ? 18 : -18) + ',90 0,170" style="' + SW('ink-soft', 2) + '"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + f(r * 1.2) + '" style="' + V(c) + '"/><ellipse cx="' + f(x - r * .35) + '" cy="' + f(y - r * .4) + '" rx="' + f(r * .18) + '" ry="' + f(r * .3) + '" style="fill:#fff;fill-opacity:.45"/>').join('');
   }
   // Konfeti: yalnızca kenar şeritlerinde ve üstte
   function confetti(seed) {
-    const r = rng(seed), cols = ['primary', 'accent', 'bronze', 'sand']; let s = '';
+    const r = rng(seed), cols = ['primary', 'accent', 'sand']; let s = '';
     for (let i = 0; i < 46; i++) {
       const side = r(); let x = r() * 1500, y = r() * 520;
       if (side > .55) { x = r() < .5 ? r() * 150 : 1350 + r() * 150; y = r() * 1000; }
-      const c = cols[Math.floor(r() * 4)];
+      const c = cols[Math.floor(r() * 3)];
       if (inside(x, y, 20, [[300, 300, 1200, 720]])) { r(); r(); r(); continue; }
       s += r() > .5 ? '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(4 + r() * 6) + '" style="' + V(c, .85) + '"/>' : '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(8 + r() * 8) + '" height="' + f(14 + r() * 8) + '" rx="2" transform="rotate(' + Math.round(r() * 180) + ' ' + f(x) + ' ' + f(y) + ')" style="' + V(c, .85) + '"/>';
     }
