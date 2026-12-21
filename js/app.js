@@ -477,6 +477,10 @@
 
     $('#download').addEventListener('click', async () => {
       const r = buildCurrent(); if (!r.ok) return;
+      if (typeId === 'sabah') {
+        const bad = allContent().filter((x) => selected.includes(x.id) && x.verified === false);
+        if (bad.length && !window.confirm('Seçili ayet/hadis metni henüz bir hoca tarafından kontrol edilmedi:\n\n' + bad.map((x) => '• ' + x.source).join('\n') + '\n\nMetin, Arapça yazım ve kaynağı kontrol ettiniz mi? Yine de indirilsin mi?')) return;
+      }
       const t = P.getTemplate(tplId), T = TY.getType(typeId), btn = $('#download'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
       try {
