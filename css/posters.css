@@ -611,3 +611,9 @@
 .tpl-hf .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 66px; gap: 24px; }
 .tpl-hf .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 25px; font-weight: 500; color: #4a5a55; }
 .tpl-hf .foot-logo { height: 84px; width: auto; display: block; }
+
+/* Sabah: tarih satırı + adresli alt banner */
+.tpl-sade .when, .tpl-ayetli .when { margin-top: 12px; font-weight: 800; font-size: 38px; letter-spacing: .14em; padding-left: .14em; color: var(--primary-text); }
+.tpl-sade .when .hj, .tpl-ayetli .when .hj { display: block; margin-top: 4px; font-weight: 500; font-size: 28px; letter-spacing: .08em; color: var(--sand-text, var(--primary-text)); }
+.tpl-sade .rule, .tpl-ayetli .rule { margin-top: 34px; padding: 26px 0; }
+.tpl-sade .footer-strip.has-addr, .tpl-ayetli .footer-strip.has-addr { padding: 0 44px; }

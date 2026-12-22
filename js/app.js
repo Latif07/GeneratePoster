@@ -112,7 +112,7 @@
     const errs = $('#errors');
     errs.hidden = r.ok;
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
-    $('#download').disabled = !r.ok;
+    $('#download').disabled = !r.ok; $('#mDl').disabled = !r.ok;
     const wn = $('#warnings'); wn.hidden = !(r.ok && r.warnings && r.warnings.length); wn.innerHTML = wn.hidden ? '' : r.warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
     if (r.ok) lastStates[typeId] = r.state;
     const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
@@ -484,6 +484,10 @@
     });
     window.addEventListener('resize', renderAll);
 
+    const setPrev = (on) => { document.querySelector('.side').classList.toggle('open', on); document.body.classList.toggle('prev-open', on); if (on) window.scrollTo(0, 0); renderAll(); };
+    $('#mPrev').addEventListener('click', () => setPrev(true));
+    $('#closePrev').addEventListener('click', () => setPrev(false));
+    $('#mDl').addEventListener('click', () => $('#download').click());
     $('#download').addEventListener('click', async () => {
       const r = buildCurrent(); if (!r.ok) return;
       if (typeId === 'sabah') {

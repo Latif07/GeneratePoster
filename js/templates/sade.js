@@ -20,10 +20,11 @@
         '<div class="eyebrow">CEMAATLE</div>' +
         '<h1 class="title' + long + '">' + title + '</h1>' +
         '<div class="time">' + s.timeColon + '</div>' +
+        '<div class="when">' + s.dateUpper + P.hijriHtml(s) + '</div>' +
         '<div class="rule"><span>NAMAZ</span><i></i><span>ZİKİR</span><i></i><span>DUA</span><i></i><span>İKRAM</span></div></div>' +
         '<div class="lower">' + box + '</div>' +
         '<div class="invite">TÜM CEMAATİMİZ DAVETLİDİR</div>' +
-        P.footerStrip(null, { ident: s.ident }) + '</div>';
+        P.footerStrip(null, { ident: s.ident, address: s.address }) + '</div>';
     }
   };
 

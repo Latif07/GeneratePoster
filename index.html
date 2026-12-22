@@ -138,6 +138,7 @@
 
   <section class="side">
     <div class="card sticky">
+      <button id="closePrev" class="btn ghost close-prev" type="button">← Forma dön</button>
       <div id="preview" class="preview"><div id="scaler"></div></div>
       <p id="fitWarn" class="errors" role="status" aria-live="polite" hidden></p>
       <div id="fmtBar" class="chips" role="group" aria-label="Çıktı boyutu"></div>
@@ -149,6 +150,11 @@
     </div>
   </section>
 </main>
+
+<div class="mbar" id="mbar">
+  <button id="mPrev" class="btn ghost" type="button">Önizle</button>
+  <button id="mDl" class="btn" type="button">PNG indir</button>
+</div>
 
 <script src="vendor/html-to-image.min.js"></script>
 <script src="js/embedded.js"></script>
