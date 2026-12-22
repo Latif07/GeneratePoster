@@ -133,9 +133,17 @@
     errors.push(...sl.errors);
     if (errors.length) return { ok: false, errors };
 
+    const warnings = [];
+    const DAYN = ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'];
+    if (!v.dateEnd) slots.forEach((s) => {
+      const w = (s.label || '').toLocaleLowerCase('tr-TR').split(/\s+/)[0];
+      if (DAYN.includes(w) && w !== parts.dayName.toLocaleLowerCase('tr-TR')) warnings.push('Saat satırında "' + s.label + '" yazıyor ama seçilen tarih ' + parts.dayName + ' günü. Gün ya da tarihi kontrol edin.');
+    });
+    if (T.id === 'bayram' && slots.some((s) => parseInt(s.timeColon, 10) >= 12)) warnings.push('Bayram namazı kuşluk vaktinde, sabahleyin kılınır. Saati kontrol edin.');
+
     const notes = String(v.notes || '').split('\n').map((x) => clip(x, 40)).filter(Boolean).slice(0, T.maxNotes);
     return {
-      ok: true,
+      ok: true, warnings,
       state: {
         type: T.id, title, script, motif: T.motif, bismillah: T.bismillah,
         dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper, hijriUpper: parts.hijriUpper,

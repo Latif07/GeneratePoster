@@ -113,6 +113,7 @@
     errs.hidden = r.ok;
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
     $('#download').disabled = !r.ok;
+    const wn = $('#warnings'); wn.hidden = !(r.ok && r.warnings && r.warnings.length); wn.innerHTML = wn.hidden ? '' : r.warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
     if (r.ok) lastStates[typeId] = r.state;
     const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
     if (state) { state.ident = ident; state.showHijri = showHijri; }
@@ -343,6 +344,7 @@
   }
 
   // Kimlik ve alt bilgi kartı
+  const SUBELER = [{ sube: 'Enfield', address: '197–205 High Street, Ponders End, EN3 4DZ' }, { sube: 'Edmonton', address: '32-36 Claremont Street, N18 2RR' }];
   function buildIdent() {
     const ID = P.ident;
     const draw = () => {
@@ -350,9 +352,16 @@
       $('#birimList').innerHTML = '<button type="button" class="chip' + (!ident.birim ? ' on' : '') + '" data-birim="">Birim yok</button>' +
         ID.BIRIMLER.map((b) => '<button type="button" class="chip' + (b === ident.birim ? ' on' : '') + '" data-birim="' + esc(b) + '">' + esc(b) + '</button>').join('');
       $('#birimOzel').value = ID.BIRIMLER.includes(ident.birim) ? '' : ident.birim;
+      $('#subeList').innerHTML = SUBELER.map((s) => '<button type="button" class="chip' + (ident.sube === s.sube ? ' on' : '') + '" data-sube="' + s.sube + '">' + s.sube + '</button>').join('');
       $('#identSube').value = ident.sube; $('#identWeb').value = ident.web; $('#identSocial').value = ident.social; $('#identEmail').value = ident.email;
     };
     const apply = (patch, redraw) => { ident = ID.validateIdent({ ...ident, ...patch }); store.set('poster.ident', ident); if (redraw) draw(); renderAll(); };
+    $('#subeList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sube]'); if (!b) return;
+      const s = SUBELER.find((x) => x.sube === b.dataset.sube);
+      $('#address').value = s.address; $('#address').dispatchEvent(new Event('input', { bubbles: true }));
+      apply({ sube: s.sube }, true);
+    });
     $('#tesList').addEventListener('click', (e) => { const b = e.target.closest('[data-tes]'); if (b) apply({ teskilat: b.dataset.tes }, true); });
     $('#birimList').addEventListener('click', (e) => { const b = e.target.closest('[data-birim]'); if (b) apply({ birim: b.dataset.birim }, true); });
     $('#birimOzel').addEventListener('input', () => apply({ birim: $('#birimOzel').value }, false));

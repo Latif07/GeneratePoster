@@ -501,7 +501,7 @@
 .tpl-ev-rozet { background-color: var(--paper); }
 .tpl-ev-hilal { background-color: var(--paper); }
 .tpl-ev-fener .head, .tpl-ev-bayrak .head, .tpl-ev-rozet .head, .tpl-ev-hilal .head { position: absolute; left: 0; right: 0; padding: 0 170px; text-align: center; }
-.tpl-ev-fener .head { top: 420px; } .tpl-ev-bayrak .head { top: 330px; } .tpl-ev-rozet .head { top: 370px; } .tpl-ev-hilal .head { top: 150px; }
+.tpl-ev-fener .head { top: 420px; } .tpl-ev-bayrak .head { top: 400px; } .tpl-ev-rozet .head { top: 370px; } .tpl-ev-hilal .head { top: 150px; }
 .tpl-ev-fener .lower, .tpl-ev-bayrak .lower, .tpl-ev-rozet .lower, .tpl-ev-hilal .lower { position: absolute; left: 170px; right: 170px; bottom: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
 .tpl-ev-fener .lower { top: 830px; } .tpl-ev-bayrak .lower { top: 760px; } .tpl-ev-rozet .lower { top: 880px; } .tpl-ev-hilal .lower { top: 990px; }
 .tpl-ev-fener .bismillah, .tpl-ev-bayrak .bismillah, .tpl-ev-rozet .bismillah, .tpl-ev-hilal .bismillah { font-size: 60px; }
@@ -509,7 +509,7 @@
 .tpl-ev-fener .tl-m, .tpl-ev-bayrak .tl-m, .tpl-ev-rozet .tl-m, .tpl-ev-hilal .tl-m { font-size: 98px; }
 .tpl-ev-fener .tl-s, .tpl-ev-bayrak .tl-s, .tpl-ev-rozet .tl-s, .tpl-ev-hilal .tl-s { font-size: 70px; }
 .tpl-ev-fener .script, .tpl-ev-bayrak .script, .tpl-ev-rozet .script, .tpl-ev-hilal .script { font-size: calc(104px * var(--sc, 1)); margin-top: -8px; }
-.tpl-ev-fener .pill, .tpl-ev-bayrak .pill, .tpl-ev-rozet .pill, .tpl-ev-hilal .pill { margin-top: 18px; padding: 8px 46px; font-size: 30px; }
+.tpl-ev-fener .pill, .tpl-ev-bayrak .pill, .tpl-ev-rozet .pill, .tpl-ev-hilal .pill { margin-top: 18px; padding: 10px 52px; font-size: 36px; }
 /* koyu zeminli: fener ve hilal paneli */
 .tpl-ev-fener .title, .tpl-ev-hilal .head .title { color: var(--on-primary); }
 .tpl-ev-fener .script, .tpl-ev-hilal .head .script { color: var(--sand); }
