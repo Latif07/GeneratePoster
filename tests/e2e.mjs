@@ -16,6 +16,12 @@ async function run(label, url) {
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
+  // Onaylanmamış metinle indirmede uygulama onay ister: yalnız o soru kabul edilir, başkası reddedilip testi düşürür.
+  const confirms = [], otherDialogs = [];
+  p.on('dialog', (d) => {
+    if (d.type() === 'confirm' && d.message().includes('kontrol edilmedi')) { confirms.push(d.message()); return d.accept(); }
+    otherDialogs.push(d.message()); return d.dismiss();
+  });
   await p.goto(url);
   await p.waitForSelector('#download');
   await p.fill('#date', '2026-11-29');
@@ -28,6 +34,7 @@ async function run(label, url) {
   const a = await dl();
   check(label + ': file name', a.name === 'sabah-namazi-2026-11-29.png', a.name);
   check(label + ': size 1414x2000', pngSize(a.file) === '1414x2000', pngSize(a.file));
+  check(label + ': unverified text asks for confirmation', confirms.length === 1, String(confirms.length));
 
   await p.check('#hq');
   const h = await dl();
@@ -66,6 +73,7 @@ async function run(label, url) {
   await p.click('.tpl-card[data-id="sade"]');
   check(label + ': guest box hidden for normal template', !(await p.isVisible('#guestBox')));
 
+  check(label + ': no unexpected dialogs', otherDialogs.length === 0, otherDialogs.join(' | '));
   check(label + ': no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
