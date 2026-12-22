@@ -29,7 +29,7 @@ const variants = (T) => {
 };
 const cases = [];
 for (const T of TYPES.filter((t) => t.id !== 'sabah')) for (const [vn, values] of Object.entries(variants(T)))
-  for (const tpl of ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal']) for (const theme of PRESETS.map((p) => p.id))
+  for (const tpl of ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-davet', 'ev-sol']) for (const theme of PRESETS.map((p) => p.id))
     for (const scale of [1, 1.05]) cases.push({ type: T.id, vn, values, tpl, theme, scale, guest: T.guest && vn !== 'kisa' ? 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu' : '', photo: T.guest && vn === 'sinir24' });
 
 const b = await chromium.launch();

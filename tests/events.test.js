@@ -2,15 +2,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const TY = require('../js/types.js');
 const parts = require('../js/templates/parts.js');
-const TPL = { 'ev-cerceve': require('../js/templates/ev-cerceve.js'), 'ev-kemer': require('../js/templates/ev-kemer.js'), 'ev-serit': require('../js/templates/ev-serit.js'), 'ev-fener': require('../js/templates/ev-fener.js'), 'ev-bayrak': require('../js/templates/ev-bayrak.js'), 'ev-rozet': require('../js/templates/ev-rozet.js'), 'ev-hilal': require('../js/templates/ev-hilal.js') };
+const TPL = { 'ev-cerceve': require('../js/templates/ev-cerceve.js'), 'ev-kemer': require('../js/templates/ev-kemer.js'), 'ev-serit': require('../js/templates/ev-serit.js'), 'ev-fener': require('../js/templates/ev-fener.js'), 'ev-bayrak': require('../js/templates/ev-bayrak.js'), 'ev-rozet': require('../js/templates/ev-rozet.js'), 'ev-hilal': require('../js/templates/ev-hilal.js'), 'ev-davet': require('../js/templates/ev-davet.js'), 'ev-sol': require('../js/templates/ev-sol.js') };
 const TYPES4 = ['bayram', 'bayramlasma', 'kermes', 'etkinlik'];
 const BASE = { date: '2026-11-29', slots: [{ time: '6:10', place: 'Ana salon' }] };
 const mk = (type, over, ctx) => { const r = TY.buildEventState(type, { title: 'Gençlik Gecesi', ...BASE, ...over }, ctx || {}); assert.equal(r.ok, true, JSON.stringify(r)); return r.state; };
 
 test('three generic layouts declare size, types and background-photo support', () => {
-  assert.deepEqual(Object.keys(TPL), ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal']);
+  assert.deepEqual(Object.keys(TPL), ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-davet', 'ev-sol']);
   assert.deepEqual(TPL['ev-cerceve'].size, { w: 1414, h: 2000 });
-  for (const n of ['ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal']) assert.deepEqual(TPL[n].size, { w: 1500, h: 2000 });
+  for (const n of ['ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-davet', 'ev-sol']) assert.deepEqual(TPL[n].size, { w: 1500, h: 2000 });
   for (const t of Object.values(TPL)) { assert.deepEqual(t.types, TYPES4); assert.ok(t.name && t.id); assert.equal(typeof t.render, 'function'); }
   assert.equal(TPL['ev-cerceve'].bgPhoto, true);
   assert.ok(!TPL['ev-kemer'].bgPhoto && !TPL['ev-serit'].bgPhoto);
