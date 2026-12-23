@@ -26,7 +26,7 @@ test('arch templates render without items and without address', () => {
 });
 test('an ayet in an arch template prints meal without the Hadis prefix', () => {
   const h = serit.render(mk({ itemIds: ['isra-78'] }));
-  assert.ok(h.includes('Şüphesiz sabah namazı şahitlidir.'));
+  assert.ok(h.includes('Çünkü sabah namazı şahitlidir.'));
   assert.ok(!h.includes('Hadis-i Şerif · İsrâ'));
 });
 test('konuklu is a guest template and escapes the guest name', () => {
