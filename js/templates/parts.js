@@ -190,7 +190,14 @@
     return h;
   }
 
-  const api = { qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, merkez, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  // Soluk 16 köşeli yıldız rozeti (boş alanları dolduran filigran); w×h poster boyutu
+  function rosette(w, h, cx, cy, R) {
+    const ring = (RR, r, n, op, sw) => { const pts = []; for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? r : RR; pts.push(Math.round((cx + rr * Math.cos(a)) * 10) / 10 + ',' + Math.round((cy + rr * Math.sin(a)) * 10) / 10); } return '<polygon points="' + pts.join(' ') + '" style="fill:none;stroke:var(--accent);stroke-width:' + sw + ';stroke-opacity:' + op + '"/>'; };
+    return '<svg class="rosette" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + ring(R, R * .8, 16, .55, 3) + ring(R * .84, R * .66, 16, .35, 2) + ring(R * .6, R * .48, 8, .3, 2) +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.round(R * .3) + '" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-opacity:.5"/></svg>';
+  }
+
+  const api = { rosette, qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, merkez, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();

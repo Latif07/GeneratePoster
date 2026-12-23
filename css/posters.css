@@ -527,7 +527,7 @@
 .tpl-ev-bayrak .benefit, .tpl-ev-rozet .benefit, .tpl-ev-hilal .benefit { color: var(--bronze); }
 .tpl-ev-bayrak .tebrik, .tpl-ev-rozet .tebrik, .tpl-ev-hilal .tebrik { color: var(--primary); }
 /* saat boyutları (ortak) */
-.tpl-ev-fener .n-1 .s-time, .tpl-ev-bayrak .n-1 .s-time, .tpl-ev-rozet .n-1 .s-time, .tpl-ev-hilal .n-1 .s-time { font-size: calc(146px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-fener .n-1 .s-time, .tpl-ev-bayrak .n-1 .s-time, .tpl-ev-rozet .n-1 .s-time, .tpl-ev-hilal .n-1 .s-time { font-size: calc(200px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-fener .n-2 .s-time, .tpl-ev-bayrak .n-2 .s-time, .tpl-ev-rozet .n-2 .s-time, .tpl-ev-hilal .n-2 .s-time { font-size: calc(110px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-fener .n-3 .s-time, .tpl-ev-bayrak .n-3 .s-time, .tpl-ev-rozet .n-3 .s-time, .tpl-ev-hilal .n-3 .s-time { font-size: calc(80px * var(--k, 1) * var(--ts, 1)); }
 .tpl-ev-fener .r.n-1 .s-time, .tpl-ev-bayrak .r.n-1 .s-time, .tpl-ev-rozet .r.n-1 .s-time, .tpl-ev-hilal .r.n-1 .s-time { font-size: calc(100px * var(--k, 1) * var(--ts, 1)); }
@@ -617,3 +617,42 @@
 .tpl-sade .when .hj, .tpl-ayetli .when .hj { display: block; margin-top: 4px; font-weight: 500; font-size: 28px; letter-spacing: .08em; color: var(--sand-text, var(--primary-text)); }
 .tpl-sade .rule, .tpl-ayetli .rule { margin-top: 34px; padding: 26px 0; }
 .tpl-sade .footer-strip.has-addr, .tpl-ayetli .footer-strip.has-addr { padding: 0 44px; }
+
+/* ---- Yeni şık düzenler: ev-medalyon, ev-pencere, ev-ay ---- */
+.tpl-ev-medalyon { background-color: var(--primary); background-image: var(--pattern); }
+.tpl-ev-pencere { background-color: var(--paper); }
+.tpl-ev-ay { background-color: var(--primary-deep, var(--primary)); background-image: var(--pattern); }
+.tpl-ev-medalyon .head, .tpl-ev-pencere .head, .tpl-ev-ay .head { position: absolute; left: 0; right: 0; padding: 0 170px; text-align: center; }
+.tpl-ev-medalyon .head { top: 190px; } .tpl-ev-pencere .head { top: 745px; } .tpl-ev-ay .head { top: 250px; text-align: left; padding: 0 150px 0 170px; }
+.tpl-ev-medalyon .lower, .tpl-ev-pencere .lower, .tpl-ev-ay .lower { position: absolute; left: 170px; right: 170px; bottom: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.tpl-ev-medalyon .lower { top: 860px; } .tpl-ev-pencere .lower { top: 1210px; bottom: 200px; } .tpl-ev-ay .lower { top: 980px; align-items: flex-start; text-align: left; }
+.tpl-ev-medalyon .bismillah, .tpl-ev-pencere .bismillah, .tpl-ev-ay .bismillah { font-size: 60px; }
+.tpl-ev-medalyon .tl-l, .tpl-ev-pencere .tl-l, .tpl-ev-ay .tl-l { font-size: 136px; }
+.tpl-ev-medalyon .tl-m, .tpl-ev-pencere .tl-m, .tpl-ev-ay .tl-m { font-size: 100px; }
+.tpl-ev-medalyon .tl-s, .tpl-ev-pencere .tl-s, .tpl-ev-ay .tl-s { font-size: 72px; }
+.tpl-ev-pencere .tl-l { font-size: 120px; } .tpl-ev-pencere .tl-m { font-size: 90px; } .tpl-ev-pencere .tl-s { font-size: 66px; }
+.tpl-ev-medalyon .script, .tpl-ev-pencere .script, .tpl-ev-ay .script { font-size: calc(104px * var(--sc, 1)); margin-top: -8px; }
+.tpl-ev-pencere .script { font-size: calc(88px * var(--sc, 1)); }
+.tpl-ev-medalyon .pill, .tpl-ev-pencere .pill, .tpl-ev-ay .pill { margin-top: 18px; padding: 10px 52px; font-size: 36px; }
+.tpl-ev-medalyon .title, .tpl-ev-ay .title { color: var(--on-primary); }
+.tpl-ev-medalyon .script, .tpl-ev-ay .script, .tpl-ev-medalyon .bismillah, .tpl-ev-ay .bismillah { color: var(--sand); }
+.tpl-ev-medalyon .pill, .tpl-ev-ay .pill { color: var(--on-primary); border-color: var(--sand); }
+.tpl-ev-medalyon .s-label, .tpl-ev-ay .s-label { color: var(--sand); } .tpl-ev-medalyon .s-time, .tpl-ev-ay .s-time { color: var(--on-primary); } .tpl-ev-medalyon .s-place, .tpl-ev-ay .s-place { color: var(--on-primary-soft); }
+.tpl-ev-medalyon .notebox, .tpl-ev-ay .notebox { background: color-mix(in srgb, var(--on-primary) 10%, transparent); color: var(--on-primary); padding: 26px 44px; }
+.tpl-ev-medalyon .badge, .tpl-ev-ay .badge { color: var(--on-primary); } .tpl-ev-medalyon .benefit, .tpl-ev-medalyon .tebrik, .tpl-ev-ay .benefit, .tpl-ev-ay .tebrik, .tpl-ev-medalyon .ev-qr p, .tpl-ev-ay .ev-qr p { color: var(--sand); }
+.tpl-ev-pencere .s-time { color: var(--primary); } .tpl-ev-pencere .notebox { background: var(--primary); color: var(--on-primary); padding: 26px 48px; }
+.tpl-ev-pencere .benefit { color: var(--bronze); } .tpl-ev-pencere .tebrik, .tpl-ev-pencere .badge { color: var(--primary); }
+.tpl-ev-ay .slots { justify-content: flex-start; text-align: left; } .tpl-ev-ay .slot { align-items: flex-start; } .tpl-ev-ay .slots.r .slot { justify-content: flex-start; }
+.tpl-ev-ay .notes, .tpl-ev-ay .desc { text-align: left; } .tpl-ev-ay .extras { align-items: flex-start; }
+.tpl-ev-medalyon .n-1 .s-time, .tpl-ev-pencere .n-1 .s-time, .tpl-ev-ay .n-1 .s-time { font-size: calc(230px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .n-2 .s-time, .tpl-ev-pencere .n-2 .s-time, .tpl-ev-ay .n-2 .s-time { font-size: calc(120px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .n-3 .s-time, .tpl-ev-pencere .n-3 .s-time, .tpl-ev-ay .n-3 .s-time { font-size: calc(84px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .r.n-1 .s-time, .tpl-ev-pencere .r.n-1 .s-time, .tpl-ev-ay .r.n-1 .s-time { font-size: calc(110px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .r.n-2 .s-time, .tpl-ev-pencere .r.n-2 .s-time, .tpl-ev-ay .r.n-2 .s-time { font-size: calc(76px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .r.n-3 .s-time, .tpl-ev-pencere .r.n-3 .s-time, .tpl-ev-ay .r.n-3 .s-time { font-size: calc(58px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .notes, .tpl-ev-medalyon .desc, .tpl-ev-pencere .notes, .tpl-ev-pencere .desc, .tpl-ev-ay .notes, .tpl-ev-ay .desc { font-size: calc(34px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-medalyon .footer-strip, .tpl-ev-pencere .footer-strip, .tpl-ev-ay .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-ev-medalyon .foot-left, .tpl-ev-pencere .foot-left, .tpl-ev-ay .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-ev-medalyon .foot-logo, .tpl-ev-pencere .foot-logo, .tpl-ev-ay .foot-logo { height: 84px; width: auto; display: block; }
+
+.rosette { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }

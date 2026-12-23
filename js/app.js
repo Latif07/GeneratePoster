@@ -14,7 +14,7 @@
   let typeId = store.get('poster.type', 'sabah'); if (!typeOk(typeId)) typeId = 'sabah';
   const templatesFor = (id) => P.templates.filter((t) => (t.types || ['sabah']).includes(id));
   const tplByType = store.get('poster.tplByType', null) || { sabah: store.get('poster.tpl', 'sade') };
-  const DEFAULT_TPL = { bayram: 'ev-fener', bayramlasma: 'ev-rozet', kermes: 'ev-bayrak' };   // bayram ve kermes: süslü tasarımlar varsayılan
+  const DEFAULT_TPL = { bayram: 'ev-fener', bayramlasma: 'ev-medalyon', kermes: 'ev-bayrak' };   // bayram ve kermes: süslü tasarımlar varsayılan
   const pickTpl = (id) => { const list = templatesFor(id); return (list.find((t) => t.id === tplByType[id]) || list.find((t) => t.id === DEFAULT_TPL[id]) || list[0]).id; };
   let tplId = pickTpl(typeId);
   const lastStates = {};

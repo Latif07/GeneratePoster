@@ -12,7 +12,7 @@
     render(s) {
       const speaker = s.speaker ? '<div class="sade-speaker"><div class="sade-photo">' + K.photoBlock(s) + '</div>' + K.speakerBlock(s) + '</div>' : '';
       return '<div class="poster tpl-kf tpl-kf-sade ' + K.density(s) + '" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
-        '<div class="frame-outer"></div><div class="frame-inner"></div>' +
+        '<div class="frame-outer"></div><div class="frame-inner"></div>' + (s.speaker ? '' : P.rosette(1414, 2000, 707, 1180, 420)) +
         '<div class="top">' + P.domeIcon() + K.tag(s) + K.eyebrow(s) + K.titleBlock(s) + '</div>' +
         '<div class="body">' + speaker + '<div class="sade-info">' + K.dateInfo(s) + K.timeInfo(s) + K.venueInfo(s) + '</div>' + K.qrBlock(s) + '</div>' +
         (s.badge ? '<div class="sade-badge">' + K.badge(s) + '</div>' : '') +

@@ -15,7 +15,7 @@
       const long = title.length > 19 ? ' title-long' : '';
       const box = item ? '<div class="quote ' + (item.tr.length > 200 ? 'q-tall' : '') + '">' + P.quoteInner(item, false) + '</div>' : '';
       return '<div class="poster tpl-sade" style="' + P.rootStyle(s, 1414, 2000) + '">' + P.bgPhotoLayers(s) +
-        '<div class="frame-outer"></div><div class="frame-inner"></div>' +
+        '<div class="frame-outer"></div><div class="frame-inner"></div>' + (!item ? P.rosette(1414, 2000, 707, 1270, 390) : '') +
         '<div class="top">' + P.domeIcon() +
         '<div class="eyebrow">CEMAATLE</div>' +
         '<h1 class="title' + long + '">' + title + '</h1>' +

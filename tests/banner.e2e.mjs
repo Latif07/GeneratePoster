@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
 await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
-const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit', 'pl-liste', 'hf-liste'];
+const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit', 'pl-liste', 'hf-liste'];
 let bad = 0;
 const IDENTS = [null, { teskilat: 'kadin', birim: 'Kurumsal İletişim', web: 'www.icmg.org.uk', social: '@icmgenfieldkadin', email: 'enfield@icmg.org.uk' }, { teskilat: 'genc', birim: 'Sosyal Hizmetler', web: 'icmgenfield.org.uk', social: '', email: '' }, { teskilat: 'sube', birim: '', web: '', social: '', email: '' }];
 for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, ident] of IDENTS.entries()) {

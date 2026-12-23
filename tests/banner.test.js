@@ -7,7 +7,7 @@ require('../js/type-konferans.js');
 require('../js/type-liste.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
-const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal'];
+const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay'];
 const KF = ['kf-buyuk', 'kf-kart', 'kf-sade'];
 const sabahState = buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
 const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-29', slots: [{ time: '19:00' }] }, { address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
@@ -29,7 +29,8 @@ test('footerStrip draws the standard banner, with optional centre address and co
 });
 test('every poster layout ends with the logo banner', () => {
   for (const [name, state] of all) {
-    const t = require('../js/templates/' + name + '.js');
+    const YENI = { 'ev-medalyon': 'medalyon', 'ev-pencere': 'pencere', 'ev-ay': 'ay' };
+    const t = YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
     const h = t.render(state);
     assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
