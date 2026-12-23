@@ -23,7 +23,7 @@ const variants = {
   tag16: { ...full, tag: 'GENÇLİK SEMİNERİ' }, tag20: { ...full, tag: 'GENÇLİK SEMİNERİ PAN' }, tag12: { ...full, tag: 'PANEL SÖYLEŞİ' }
 };
 const cases = [];
-for (const tpl of ['kf-buyuk', 'kf-kart', 'kf-sade']) for (const [vn, values] of Object.entries(variants))
+for (const tpl of ['kf-buyuk', 'kf-kart', 'kf-sade', 'kf-sahne', 'kf-edit']) for (const [vn, values] of Object.entries(variants))
   for (const theme of PRESETS.map((p) => p.id)) for (const scale of [1, 1.05]) cases.push({ tpl, vn, values, theme, scale });
 
 const b = await chromium.launch();
@@ -50,7 +50,7 @@ for (const c of cases) {
     const out = [];
     const above = (a, b2, gap, name) => { const A = U(a), B = U(b2); if (A && B && A.bottom > B.top - gap) out.push(name + ': ' + a + ' bottom ' + rel(A.bottom) + ' > ' + b2 + ' top ' + rel(B.top) + ' - ' + gap); };
     const footer = U('.footer-strip');
-    for (const s of ['.kf-head', '.top', '.kf-info', '.kart-cards', '.kart-name', '.body', '.speaker', '.qr-box', '.sade-badge']) { const A = U(s); if (A && footer && A.bottom > footer.top - 4) out.push(s + ' reaches the footer (' + rel(A.bottom) + ' > ' + rel(footer.top) + ')'); }
+    for (const s of ['.kf-head', '.top', '.kf-info', '.kart-cards', '.kart-name', '.body', '.kf-main', '.ed-left', '.ed-right', '.speaker', '.qr-box', '.sade-badge']) { const A = U(s); if (A && footer && A.bottom > footer.top - 4) out.push(s + ' reaches the footer (' + rel(A.bottom) + ' > ' + rel(footer.top) + ')'); }
     if (c.tpl === 'kf-buyuk') {
       above('.kf-head', '.kf-tag', 6, 'head/tag'); above('.kf-head', '.qr-box', 6, 'head/qr'); above('.kf-tag', '.qr-box', 6, 'tag/qr'); above('.qr-box', '.speaker', 4, 'qr/speaker'); above('.kf-tag', '.speaker', 4, 'tag/speaker'); above('.speaker', '.kf-info', 6, 'speaker/info');
       const ph = U('.photo-wrap');
@@ -58,6 +58,8 @@ for (const c of cases) {
     }
     if (c.tpl === 'kf-buyuk') { const ph2 = U('.photo-wrap'), tg = q('.kf-tag span')[0]; if (tg && ph2 && R(tg).right > ph2.left - 8) out.push('tag reaches the photo (' + Math.round(R(tg).right - poster.left) + ' > ' + Math.round(ph2.left - poster.left - 8) + ')'); if (tg) { const t = textRect(tg); if (t.right > R(tg).right + 1 || t.bottom > R(tg).bottom + 1) out.push('tag text overflows its chip'); } }
     for (const el of q('.sp-name')) { const fs = parseFloat(getComputedStyle(el).fontSize); if (R(el).height > fs * 1.06 * 3.4) out.push('speaker name wraps over 3 lines (' + Math.round(R(el).height / (fs * 1.06)) + ')'); }
+    if (c.tpl === 'kf-sahne') { above('.kf-head', '.sh-mid', 6, 'head/mid'); above('.sh-mid', '.kf-info', 6, 'mid/info'); }
+    if (c.tpl === 'kf-edit') { above('.ed-right .kf-head', '.ed-right .kf-info', 6, 'head/info'); above('.ed-left .sh-photo', '.ed-left .speaker', 4, 'photo/speaker'); }
     if (c.tpl === 'kf-kart') { above('.kf-head', '.kart-photo', 6, 'head/photo'); above('.kart-name', '.kart-cards', 4, 'name/cards'); above('.kart-photo', '.kart-cards', 4, 'photo/cards'); }
     if (c.tpl === 'kf-sade') {
       above('.top', '.body > *', 6, 'top/body');

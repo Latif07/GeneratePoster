@@ -123,7 +123,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Modern düzenler
 
-Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
+Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
 
 ## Diğer uygulamalarımız
 
