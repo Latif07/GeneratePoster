@@ -211,12 +211,12 @@ body { background: var(--ui-night); }
   .tabs button { flex: 1; min-width: 44px; min-height: 48px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ui-muted); font: 500 13px 'Montserrat', sans-serif; cursor: pointer; }
   .tabs button[aria-selected="true"] { color: var(--ui-plum); font-weight: 800; border-bottom-color: var(--ui-accent); }
   .tabs button:disabled { opacity: .35; cursor: not-allowed; }
-  .panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 16px; }
+  #panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 16px; }
   .controls[data-tab="tur"] .panel > .card:not([data-tab="tur"]), .controls[data-tab="bilgi"] .panel > .card:not([data-tab="bilgi"]),
   .controls[data-tab="tasarim"] .panel > .card:not([data-tab="tasarim"]), .controls[data-tab="renk"] .panel > .card:not([data-tab="renk"]),
   .controls[data-tab="ayet"] .panel > .card:not([data-tab="ayet"]) { display: none; }
   .controls:not([data-tab="bilgi"]) #errors { display: none; }
-  .panel > .errors { margin: 0 0 10px; }
+  #panel > .errors { margin: 0 0 10px; }
   .card { padding: 0; margin: 0 0 14px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
   .card h2 { font-size: 16px; margin-bottom: 8px; }
   .card h2 > span.n { visibility: hidden; width: 0; height: 0; margin-right: -10px; overflow: hidden; }
@@ -255,7 +255,7 @@ body { background: var(--ui-night); }
   .preview { max-height: 70vh; max-height: 70svh; }
   .controls { height: auto; overflow: visible; }
   .tabs { position: sticky; top: 0; z-index: 5; background: var(--ui-sheet); }
-  .panel { overflow: visible; min-height: 200px; }
+  #panel { overflow: visible; min-height: 200px; }
   .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; }
 }
 .mbar-err[hidden] { display: none; }
