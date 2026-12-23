@@ -743,3 +743,24 @@
 .tpl-kv-bolme .kv-b3 { position: relative; width: 300px; height: 300px; border-radius: 50%; border: 8px solid var(--accent); flex: none; }
 .tpl-kv-bolme .kv-davet { color: var(--on-primary); font-size: 40px; } .tpl-kv-bolme .kv-note { margin-top: 0; padding: 12px 24px; font-size: 27px; border-radius: 40px; }
 .tpl-kv-bolme .kv-div { margin: 0; }
+/* kv-iki */
+.tpl-kv-iki .kv-head2 { position: absolute; left: 0; right: 0; top: 0; height: 620px; background: var(--primary); background-image: var(--pattern); }
+.tpl-kv-iki .kv-tx7 { position: absolute; left: 60px; right: 60px; top: 46px; display: flex; flex-direction: column; align-items: center; }
+.tpl-kv-iki .kv-duo { position: absolute; left: 60px; right: 60px; top: 560px; height: 900px; }
+.tpl-kv-iki .kv-d { top: 0; width: 660px; height: 900px; border-radius: 330px 330px 40px 40px; border: 8px solid var(--accent); }
+.tpl-kv-iki .kv-d:nth-child(1) { left: 0; } .tpl-kv-iki .kv-d:nth-child(2) { left: 720px; }
+.tpl-kv-iki .kv-p8 { top: 1400px; }
+.tpl-kv-iki .kv-tail8 { top: 1560px; } .tpl-kv-iki .kv-davet { font-size: 46px; } .tpl-kv-iki .kv-tail8 .kv-note { margin-top: 16px; padding: 14px 40px; font-size: 30px; }
+/* kv-yatay (2000x1500) */
+.tpl-kv-yatay { background: var(--paper); }
+.tpl-kv-yatay .kv-lp { position: absolute; left: 0; top: 0; width: 840px; height: 1353px; background: var(--primary); background-image: var(--pattern); }
+.tpl-kv-yatay .kv-lt { position: absolute; left: 40px; right: 40px; top: 44px; bottom: 36px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.tpl-kv-yatay .kv-top { font-size: 22px; } .tpl-kv-yatay .kv-slogan { font-size: 70px; }
+.tpl-kv-yatay .kv-p9 { position: static; transform: none; flex-direction: column; gap: 2px; height: auto; padding: 16px 56px; border-radius: 60px; font-size: 42px; border-color: var(--primary); }
+.tpl-kv-yatay .kv-p9 b { font-size: 90px; line-height: 1; }
+.tpl-kv-yatay .kv-davet { color: var(--on-primary); font-size: 42px; } .tpl-kv-yatay .kv-note { margin-top: 0; padding: 12px 26px; font-size: 27px; border-radius: 40px; }
+.tpl-kv-yatay .kv-div { margin: 0; }
+.tpl-kv-yatay .kv-y0 { left: 880px; top: 40px; width: 1080px; height: 740px; border-radius: 36px; border: 8px solid var(--accent); }
+.tpl-kv-yatay .kv-y1 { left: 880px; top: 810px; width: 530px; height: 503px; border-radius: 30px; border: 6px solid var(--accent); }
+.tpl-kv-yatay .kv-y2 { left: 1430px; top: 810px; width: 530px; height: 503px; border-radius: 30px; border: 6px solid var(--accent); }
+.tpl-kv-yatay .footer-strip { padding: 0 66px; }

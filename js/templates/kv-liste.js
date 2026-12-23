@@ -19,8 +19,8 @@
   const titleHtml = (s, boxW, boxH) => { const px = titlePx(s.titleLines, boxW, boxH, 1.0); return '<h1 class="kv-title" style="font-size:' + px + 'px">' + s.titleLines.map((l) => '<span>' + e(l) + '</span>').join('') + '</h1>'; };
   const top = (s) => (s.top ? '<p class="kv-top">' + e(s.top) + '</p>' : '') + (s.slogan ? '<p class="kv-slogan">' + e(s.slogan) + '</p>' : '');
   const foot = (s) => P.footerStrip(null, { address: s.address, ident: s.ident });
-  const root = (id, s) => '<div class="poster tpl-kv tpl-kv-' + id + '" style="' + P.rootStyle(s, 1500, 2000) + '">';
-  const make = (id, name, render) => ({ id, name, size: { w: 1500, h: 2000 }, types: ['kvfoto'], render });
+  const root = (id, s, w, h) => '<div class="poster tpl-kv tpl-kv-' + id + '" style="' + P.rootStyle(s, w || 1500, h || 2000) + '">';
+  const make = (id, name, render, size) => ({ id, name, size: size || { w: 1500, h: 2000 }, types: ['kvfoto'], render });
 
   const klasik = make('kv-klasik', 'Klasik (yeşil başlık, kemerli fotoğraflar)', (s) =>
     root('klasik', s) + '<div class="kv-head"></div><div class="kv-tx">' + top(s) + diamond + titleHtml(s, 1180, 380) + '</div>' +
@@ -54,7 +54,17 @@
     '<div class="kv-col">' + top(s) + diamond + titleHtml(s, 640, 340) + '<div class="kv-pill kv-p7"><span>' + dateText(s) + '</span>' + (s.timeColon ? '<b>' + e(s.timeColon) + '</b>' : '') + '</div>' +
     photo(s, 3, 'kv-b3') + tail(s) + '</div>' + foot(s) + '</div>');
 
-  const all = [klasik, ustte, mozaik, serit, polaroid, bolme];
-  if (isNode) module.exports = { klasik, ustte, mozaik, serit, polaroid, bolme, all };
+  const iki = make('kv-iki', 'İki fotoğraf (yan yana)', (s) =>
+    root('iki', s) + '<div class="kv-head2"></div><div class="kv-tx7">' + top(s) + diamond + titleHtml(s, 1200, 360) + '</div>' +
+    '<div class="kv-duo">' + photo(s, 0, 'kv-d') + photo(s, 1, 'kv-d') + '</div>' + pill(s, 'kv-p8') +
+    '<div class="kv-tail kv-tail8">' + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const yatay = make('kv-yatay', 'Yatay (2000×1500)', (s) =>
+    root('yatay', s, 2000, 1500) + '<div class="kv-lp"><div class="kv-lt">' + top(s) + diamond + titleHtml(s, 740, 330) +
+    '<div class="kv-pill kv-p9"><span>' + dateText(s) + '</span>' + (s.timeColon ? '<b>' + e(s.timeColon) + '</b>' : '') + '</div>' + tail(s) + '</div></div>' +
+    photo(s, 0, 'kv-y0') + photo(s, 1, 'kv-y1') + photo(s, 2, 'kv-y2') + foot(s) + '</div>', { w: 2000, h: 1500 });
+
+  const all = [klasik, ustte, mozaik, serit, polaroid, bolme, iki, yatay];
+  if (isNode) module.exports = { klasik, ustte, mozaik, serit, polaroid, bolme, iki, yatay, all };
   else all.forEach((t) => window.Poster.templates.push(t));
 })();
