@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const { PRESETS } = require('../js/theme.js');
 const LONG_NAME = 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu';
 const cases = [];
-for (const tpl of ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'])
+for (const tpl of ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'sb-gece', 'sb-safak'])
   for (const ids of [['hadis-hac-umre'], ['hadis-gece'], ['hadis-emekleyerek'], ['kaf-39', 'hadis-hac-umre']])
     for (const guest of tpl === 'konuklu' ? ['Ali Veli', LONG_NAME] : [''])
       for (const theme of PRESETS.map((p) => p.id))

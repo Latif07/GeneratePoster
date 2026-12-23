@@ -806,3 +806,70 @@
 .tpl-kv-kare .kv-k:nth-child(1) { left: 0; } .tpl-kv-kare .kv-k:nth-child(2) { left: 470px; } .tpl-kv-kare .kv-k:nth-child(3) { left: 940px; }
 .tpl-kv-kare .kv-p13 { top: 960px; height: 104px; font-size: 44px; } .tpl-kv-kare .kv-p13 b { font-size: 68px; }
 .tpl-kv-kare .kv-tail13 { top: 1110px; } .tpl-kv-kare .kv-davet { color: var(--on-primary); font-size: 42px; } .tpl-kv-kare .kv-note { margin-top: 10px; padding: 10px 36px; font-size: 27px; }
+
+/* ---- Sabah: modern düzenler (sb-gece, sb-safak) ---- */
+.tpl-sb { font-family: 'Montserrat', sans-serif; overflow: hidden; }
+.tpl-sb-gece { background-color: var(--primary); background-image: var(--pattern); color: var(--on-primary); }
+.tpl-sb-safak { background: var(--paper); color: var(--on-primary); }
+.tpl-sb .rosette { z-index: 0; }
+.tpl-sb-safak::after { content: ''; position: absolute; left: 0; right: 0; top: 1000px; bottom: 0; background: var(--primary); background-image: var(--pattern); z-index: 0; }
+.tpl-sb .sb-sky { position: absolute; left: 0; top: 0; width: 1500px; height: 1000px; z-index: 0; }
+.tpl-sb .sb-head { position: absolute; left: 0; right: 0; text-align: center; z-index: 2; }
+.tpl-sb-gece .sb-head { top: 80px; } .tpl-sb-safak .sb-head { top: 70px; }
+.tpl-sb .bismillah { margin: 0; font-family: var(--f-arabic); font-size: 64px; line-height: 1.4; color: var(--sand); }
+.tpl-sb .merkez { margin: 10px 0 0; font-weight: 800; font-size: 28px; letter-spacing: .28em; padding-left: .28em; color: var(--sand); }
+.tpl-sb-safak .merkez { color: var(--primary); }
+.tpl-sb .title { margin: 22px 0 0; font-family: var(--f-display); font-weight: 800; font-size: 150px; line-height: 1; color: var(--on-primary); }
+.tpl-sb-safak .title { color: var(--primary); }
+.tpl-sb .script { margin: -6px 0 0; font-family: var(--f-script); font-size: 118px; line-height: 1.1; color: var(--sand); }
+.tpl-sb-safak .script { color: var(--bronze); }
+.tpl-sb .sb-mid { position: absolute; left: 0; right: 0; text-align: center; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.tpl-sb-gece .sb-mid { top: 700px; } .tpl-sb-safak .sb-mid { top: 1030px; }
+.tpl-sb .sb-mid small { font-weight: 800; font-size: 32px; letter-spacing: .4em; padding-left: .4em; color: var(--sand); }
+.tpl-sb .sb-time { font-family: var(--f-display); font-weight: 800; font-size: 330px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; color: var(--on-primary); }
+.tpl-sb-safak .sb-time { font-size: 240px; }
+.tpl-sb .sb-date { margin-top: 16px; display: flex; align-items: center; gap: 28px; font-size: 38px; letter-spacing: .14em; color: var(--on-primary); flex-wrap: wrap; justify-content: center; }
+.tpl-sb .sb-date b { font-weight: 800; } .tpl-sb .sb-date span { font-weight: 500; } .tpl-sb .sb-date i { width: 3px; height: 46px; background: var(--sand); display: block; }
+.tpl-sb .sb-date .hj { flex-basis: 100%; font-size: 28px; letter-spacing: .08em; color: var(--sand); }
+.tpl-sb .sb-low { position: absolute; left: 150px; right: 150px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.tpl-sb-gece .sb-low { top: 1380px; bottom: 190px; justify-content: center; } .tpl-sb-safak .sb-low { top: 1420px; bottom: 190px; justify-content: center; }
+.tpl-sb .sb-rule { font-weight: 800; font-size: 34px; letter-spacing: .12em; color: var(--sand); display: flex; align-items: center; gap: 24px; }
+.tpl-sb .sb-rule i { width: 12px; height: 12px; background: var(--sand); transform: rotate(45deg); display: block; }
+.tpl-sb .sb-card { width: 100%; box-sizing: border-box; background: color-mix(in srgb, var(--on-primary) 10%, transparent); border: 2px solid color-mix(in srgb, var(--sand) 60%, transparent); border-radius: 36px; padding: 28px 44px; text-align: center; }
+.tpl-sb .h-text { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; line-height: 1.3; color: var(--on-primary); }
+.tpl-sb .hadis.len-l .h-text { font-size: calc(44px * var(--ts, 1)); } .tpl-sb .hadis.len-m .h-text { font-size: calc(38px * var(--ts, 1)); } .tpl-sb .hadis.len-s .h-text { font-size: calc(32px * var(--ts, 1)); }
+.tpl-sb .h-src { margin: 12px 0 0; font-size: 24px; color: var(--sand); }
+.tpl-sb .sb-guest { display: flex; align-items: center; gap: 22px; text-align: left; }
+.tpl-sb .sb-guest img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--sand); }
+.tpl-sb .sb-guest small { display: block; font-weight: 800; font-size: 22px; letter-spacing: .16em; color: var(--sand); } .tpl-sb .sb-guest b { font-family: var(--f-display); font-size: 46px; }
+.tpl-sb .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; z-index: 3; }
+.tpl-sb .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-sb .foot-logo { height: 80px; width: auto; display: block; }
+
+/* ---- Hazır programlar: pg-modern (panel) ve pg-koyu ---- */
+.tpl-pg-modern, .tpl-pg-koyu { background: var(--primary); background-image: var(--pattern); }
+.tpl-pg-modern.dx { --k: 1.5; } .tpl-pg-koyu.dx { --k: 1.25; } .tpl-pg-modern.d0 { --k: 1.18; } .tpl-pg-modern.d1 { --k: .84; } .tpl-pg-modern.d2 { --k: .62; } .tpl-pg-modern.d3 { --k: .5; }
+.tpl-pg-koyu.d0 { --k: 1.08; } .tpl-pg-koyu.d1 { --k: .78; } .tpl-pg-koyu.d2 { --k: .6; } .tpl-pg-koyu.d3 { --k: .48; }
+.tpl-pg-modern .pg-wm { display: none; }
+.tpl-pg-modern .pgm-sheet { position: absolute; left: 56px; right: 56px; top: 640px; bottom: 190px; background: var(--paper); border-radius: 56px; box-shadow: 0 -6px 0 var(--accent), 0 24px 50px rgba(0,0,0,.28); }
+.tpl-pg-modern .pg-main { left: 0; right: 0; top: 0; bottom: 147px; justify-content: flex-start; gap: 0; }
+.tpl-pg-modern .pg-head { margin-top: 70px; height: 530px; justify-content: center; width: 100%; box-sizing: border-box; padding: 0 100px; }
+.tpl-pg-modern .pg-rest { position: absolute; left: 110px; right: 110px; top: 690px; bottom: 240px; width: auto; justify-content: center; gap: calc(34px * var(--k)); }
+.tpl-pg-modern .title, .tpl-pg-koyu .title { color: var(--on-primary); }
+.tpl-pg-modern .script, .tpl-pg-koyu .script { color: var(--sand); }
+.tpl-pg-modern .tl-l, .tpl-pg-koyu .tl-l { font-size: calc(124px * var(--ts, 1)); } .tpl-pg-modern .tl-m, .tpl-pg-koyu .tl-m { font-size: calc(98px * var(--ts, 1)); } .tpl-pg-modern .tl-s, .tpl-pg-koyu .tl-s { font-size: calc(74px * var(--ts, 1)); }
+.tpl-pg-modern .tl-l, .tpl-pg-modern .tl-m, .tpl-pg-modern .tl-s { max-height: 400px; }
+.tpl-pg-modern .pg-card, .tpl-pg-modern .pg-lessons li { background: #fff; }
+/* koyu */
+.tpl-pg-koyu .pgm-top, .tpl-pg-koyu .pgm-sheet { display: none; }
+.tpl-pg-koyu .pg-wm { opacity: .16; top: 58%; }
+.tpl-pg-koyu .pg-main { left: 70px; right: 70px; top: 90px; bottom: 190px; justify-content: space-between; gap: 0; }
+.tpl-pg-koyu .pg-head { margin-top: 20px; padding-bottom: 30px; border-bottom: 4px solid var(--accent); width: 100%; box-sizing: border-box; }
+.tpl-pg-koyu .pg-rest { flex: 1; justify-content: space-evenly; padding-top: 30px; }
+.tpl-pg-koyu .pg-detail { color: var(--on-primary); } .tpl-pg-koyu .pg-quote p { color: var(--on-primary); } .tpl-pg-koyu .pg-quote small { color: var(--sand); }
+.tpl-pg-koyu .pg-box { background: color-mix(in srgb, var(--on-primary) 14%, transparent); color: var(--on-primary); border: 2px solid color-mix(in srgb, var(--sand) 55%, transparent); }
+.tpl-pg-koyu .pg-box small { color: var(--sand); opacity: 1; }
+.tpl-pg-koyu .pg-cta { background: var(--accent); color: var(--ink); }
+.tpl-pg-koyu .pg-qr p { color: var(--sand); } .tpl-pg-koyu .pg-guest { color: var(--on-primary); } .tpl-pg-koyu .pg-guest span { color: var(--on-primary-soft); } .tpl-pg-koyu .pg-guest small { color: var(--sand); }
+.tpl-pg-modern.h-short .pgm-sheet { top: 500px; } .tpl-pg-modern.h-short .pg-head { margin-top: 40px; height: 420px; } .tpl-pg-modern.h-short .pg-rest { top: 545px; }
+.tpl-pg-modern.h-short .tl-l { font-size: calc(104px * var(--ts, 1)); } .tpl-pg-modern.h-short .tl-m { font-size: calc(84px * var(--ts, 1)); } .tpl-pg-modern.h-short .tl-s { font-size: calc(64px * var(--ts, 1)); }

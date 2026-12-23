@@ -120,3 +120,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 ## Fotoğraflı davet (kahvaltı, ikram…)
 
 "Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). On iki düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız o oturumda tutulur.
+
+## Modern düzenler
+
+Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.

@@ -18,7 +18,7 @@ const variants = (T) => {
   return { kisa, orta, uzun, ucsatir };
 };
 const cases = [];
-for (const id of PG.IDS) { const T = TY.getType(id); for (const [vn, values] of Object.entries(variants(T))) for (const tpl of ['pg-kart', 'pg-serit']) for (const theme of PRESETS.map((p) => p.id)) for (const fmt of ['a4', 'ig', 'story']) for (const scale of fmt === 'a4' ? [1, 1.05] : [1]) cases.push({ id, vn, values, tpl, theme, scale, fmt, photos: vn !== 'kisa' }); }
+for (const id of PG.IDS) { const T = TY.getType(id); for (const [vn, values] of Object.entries(variants(T))) for (const tpl of (process.env.PG_TPLS ? process.env.PG_TPLS.split(',') : ['pg-kart', 'pg-serit', 'pg-modern', 'pg-koyu'])) for (const theme of PRESETS.map((p) => p.id)) for (const fmt of ['a4', 'ig', 'story']) for (const scale of fmt === 'a4' ? [1, 1.05] : [1]) cases.push({ id, vn, values, tpl, theme, scale, fmt, photos: vn !== 'kisa' }); }
 
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
 await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
@@ -45,9 +45,9 @@ for (const c of cases) {
       if (top < R(head).bottom - 2) out.push('content top ' + rel(top) + ' overlaps the head bottom ' + rel(R(head).bottom));
     }
     if (R(head).bottom > ban.top - 10) out.push('head reaches the banner');
-    const inset = c.tpl === 'pg-kart' ? 90 : 20;
+    const inset = c.tpl === 'pg-kart' ? 90 : c.tpl === 'pg-modern' ? 70 : 20;
     for (const el of root.querySelectorAll('.pg-main *')) {
-      if (el.closest('svg') || !el.getBoundingClientRect().width || (c.tpl === 'pg-serit' && el.matches('.pg-head, .pg-rest'))) continue;
+      if (el.closest('svg') || !el.getBoundingClientRect().width || (/^pg-(serit|modern)$/.test(c.tpl) && el.matches('.pg-head, .pg-rest'))) continue;
       const rr = R(el); if (rr.left < pr.left + inset - 1 || rr.right > pr.right - inset + 1) { out.push(el.className + ' leaves the safe area (' + Math.round(rr.left - pr.left) + '..' + Math.round(rr.right - pr.left) + ')'); break; }
     }
     for (const el of root.querySelectorAll('.title, .pg-card b, .pg-box b, .pg-lessons li, .pg-cta, .pg-band')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') { out.push(el.className + ' clipped'); break; }
