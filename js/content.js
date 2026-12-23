@@ -1,7 +1,8 @@
 (function () {
   // Tüm kayıtlar verified:false — yayından önce kullanıcı/hoca kontrol etmeli.
   // Meâller: © Diyanet İşleri Başkanlığı, Kur'an-ı Kerim Meâli (webdosya.diyanet.gov.tr, kuran_meal.pdf, 12. baskı 2011).
-  // Arapça metin ve hadisler bu kaynakla doğrulanmadı.
+  // Arapça metin doğrulanmadı. himaye, emekleyerek ve melekler hadisleri Diyanet «Hadislerle İslam» c.1-2 metnindeki sözlerle yazıldı;
+  // diğer hadislerin sözleri birebir doğrulanmadı.
   const CONTENT = [
     { id: 'isra-78', type: 'ayet', verified: false, source: 'İsrâ Sûresi, 78 · Diyanet Meâli',
       ar: 'إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا',
@@ -25,10 +26,10 @@
       ar: 'إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا',
       tr: 'Çünkü namaz, mü’minlere belirli vakitlere bağlı olarak farz kılınmıştır.' },
 
-    { id: 'hadis-himaye', type: 'hadis', verified: false, source: 'Müslim',
-      tr: 'Sabah namazını kılan kimse Allah’ın himayesindedir.' },
-    { id: 'hadis-emekleyerek', type: 'hadis', verified: false, source: 'Buhârî, Müslim',
-      tr: 'İnsanlar yatsı namazı ile sabah namazındaki fazilet ve sevabı bilselerdi, emekleyerek bile olsa mutlaka camiye, cemaate gelirlerdi.' },
+    { id: 'hadis-himaye', type: 'hadis', verified: false, source: 'Müslim, Mesâcid, 262',
+      tr: 'Her kim sabah namazını kılarsa, o kimse Allah’ın koruması altındadır.' },
+    { id: 'hadis-emekleyerek', type: 'hadis', verified: false, source: 'Buhârî, Ezân, 9; Müslim, Salât, 129',
+      tr: 'Eğer (insanlar) yatsı ve sabah namazlarındaki fazileti bilselerdi, sürünerek de olsa o ikisini cemaatle kılmaya gelirlerdi.' },
     { id: 'hadis-nur', type: 'hadis', verified: false, source: 'Ebû Dâvûd, Salât 50; Tirmizî, Salât 51',
       tr: 'Karanlıklarda mescitlere yürüyenleri, kıyamet günü tam bir nur ile müjdele.' },
     { id: 'hadis-gece', type: 'hadis', verified: false, source: 'Müslim, Mesâcid',
@@ -39,8 +40,8 @@
       tr: 'Güneşin doğmasından ve batmasından önce namaz kılan (sabah ve ikindi namazlarını kılan) kimse Cehenneme girmeyecektir.' },
     { id: 'hadis-hac-umre', type: 'hadis', verified: false, source: 'Tirmizî, Cum’a',
       tr: 'Kim sabah namazını cemaatle kılar, sonra güneş doğuncaya kadar oturup Allah’ı zikreder, sonra iki rekât namaz kılarsa, kendisine tam bir hac ve umre sevabı verilir.' },
-    { id: 'hadis-melekler', type: 'hadis', verified: false, source: 'Buhârî, Müslim',
-      tr: 'Gece melekleri ile gündüz melekleri sizin aranızda nöbetleşe gelirler; sabah ve ikindi namazında bir araya gelirler.' }
+    { id: 'hadis-melekler', type: 'hadis', verified: false, source: 'Buhârî, Tevhîd, 23',
+      tr: 'Gece ve gündüz melekleri dönüşümlü olarak aranızda bulunurlar. Bu melekler sabah ve ikindi namazlarında buluşurlar.' }
   ];
 
   function filterContent(list, opts) {

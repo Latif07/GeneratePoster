@@ -37,8 +37,8 @@ test('sade shows day title and colon time', () => {
   const h = sade.render(stateOf({ itemIds: ['hadis-himaye'] }));
   assert.ok(h.includes('Pazar Sabah Namazı'));
   assert.ok(h.includes('06:10'));
-  assert.ok(h.includes('Allah’ın himayesindedir'));
-  assert.ok(h.includes('(Müslim)'));
+  assert.ok(h.includes('Allah’ın koruması altındadır'));
+  assert.ok(h.includes('(Müslim, Mesâcid, 262)'));
 });
 test('sade renders without items and has no quote box', () => {
   const h = sade.render(stateOf({}));
