@@ -10,10 +10,6 @@ ICMG Enfield Eğitim Merkezi için geliştirildi.
 
 ![Poster Hazırlayıcı ekranı](docs/ekran.jpg)
 
-## Hemen kullan
-
-- **[▶ Tarayıcıda dene](https://latif07.github.io/GeneratePoster/)**
-
 ## Nasıl açılır
 - **En kolayı:** `index.html` dosyasına çift tıklayın (Chrome/Safari/Edge). İnternet gerekmez.
 - **Telefondan kullanmak için:** klasörü ücretsiz bir yere (örn. GitHub Pages) yükleyin, linki açın.
