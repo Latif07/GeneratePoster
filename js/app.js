@@ -113,6 +113,7 @@
     errs.hidden = r.ok;
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
     $('#download').disabled = !r.ok; $('#mDl').disabled = !r.ok;
+    const mErr = $('#mErr'); mErr.hidden = r.ok; mErr.textContent = r.ok ? '' : r.errors[0];
     const wn = $('#warnings'); wn.hidden = !(r.ok && r.warnings && r.warnings.length); wn.innerHTML = wn.hidden ? '' : r.warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
     if (r.ok) lastStates[typeId] = r.state;
     const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
@@ -148,7 +149,7 @@
   // Çıktı boyutu düğmeleri: yalnızca esnek düzenler (hazır programlar) A4 dışı boyut sunar
   function drawFormats(t) {
     const cur = effFormat(t);
-    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('');
+    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Bu düzen yalnızca A4 çıktı verir. Instagram ve Story için hazır programlardan birini seçin.</p>');
   }
 
   function buildCards() {
@@ -164,9 +165,9 @@
   function buildTypeBar() {
     let sepDone = false;
     $('#typeBar').innerHTML = TY.TYPES.map((t) => {
-      const sep = t.group === 'program' && !sepDone ? (sepDone = true, '<p class="type-group">Hazır programlar</p>') : '';
+      const sep = t.group === 'program' && !sepDone ? (sepDone = true, '<p class="type-group">Hazır programlar</p><div class="prog-strip">') : '';
       return sep + '<button type="button" class="type-btn" data-type="' + esc(t.id) + '" aria-pressed="' + (t.id === typeId) + '">' + esc(t.label) + '</button>';
-    }).join('');
+    }).join('') + (sepDone ? '</div>' : '');
   }
 
   function renderEventForm() {

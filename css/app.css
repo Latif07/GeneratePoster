@@ -107,6 +107,8 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
 
 /* Telefon: sabit alt çubuk + tam ekran önizleme */
 .mbar, .close-prev { display: none; }
+.prog-strip { display: contents; }
+.fmt-note { flex-basis: 100%; margin: 4px 0 0; }
 @media (max-width: 900px) {
   .layout { padding-bottom: 96px; }
   .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
@@ -118,3 +120,13 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
   body.prev-open .mbar { z-index: 50; }
   body.prev-open #mPrev { display: none; }
 }
+
+/* Telefon: hazır programlar iki sıralı yatay şerit, böylece tarih ve tasarım ilk ekrana yaklaşır */
+@media (max-width: 900px) {
+  .type-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prog-strip { display: grid; grid-column: 1 / -1; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 42%; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+  .prog-strip .type-btn { scroll-snap-align: start; }
+  .mbar { flex-wrap: wrap; }
+  .mbar-err { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 700; color: #8a1f17; }
+}
+.mbar-err[hidden] { display: none; }
