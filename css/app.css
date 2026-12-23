@@ -105,14 +105,103 @@ input[type=range] { display: block; width: 100%; margin-top: 10px; accent-color:
 /* Dokunma hedefleri: en az 44 px */
 @media (pointer: coarse) { .chip, .btn.ghost { min-height: 44px; } .item .del, [data-del-theme], [data-del-slot] { min-width: 44px; min-height: 44px; } }
 
+/* ---------- Identity: lamp-lit courtyard (plum, terracotta, apricot, paper) ----------
+   Posters are drawn inside this page and reuse some class names (.top, .badge), so the rules above
+   that reach them, plus :root and body typography, stay untouched. New rules are scoped to app chrome. */
+:root { --ui-plum: #3a1d24; --ui-clay: #a8481f; --ui-clay-dark: #8a3814; --ui-apricot: #f2b266; --ui-paper: #fbf4e9; --ui-tint: #f6e6d3; --ui-line: #e8d6c0; --ui-muted: #735a52; }
+body { background: var(--ui-paper); }
+.masthead { background: var(--ui-plum); color: #fbf4e9; position: relative; margin-bottom: 14px; }
+.masthead::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; background: radial-gradient(circle at 12px 0, var(--ui-plum) 9.5px, transparent 10px) repeat-x; background-size: 24px 10px; }
+.masthead-in { max-width: 1180px; margin: 0 auto; padding: 14px 18px 12px; display: flex; align-items: center; gap: 14px; }
+.masthead h1 { margin: 0; font: 800 26px/1.15 'PlayfairDisplay', serif; color: #fbf4e9; }
+.masthead p { margin: 2px 0 0; font-size: 13px; color: var(--ui-apricot); }
+.mark { flex: none; width: 34px; height: 46px; border-radius: 17px 17px 5px 5px; border: 2px solid var(--ui-apricot); background: radial-gradient(circle at 50% 62%, #ffe2ae 0 5px, var(--ui-clay) 6px 11px, transparent 12px); }
+
+.card { border-color: var(--ui-line); border-radius: 20px; box-shadow: 0 2px 10px rgba(58,29,36,.05); }
+.card h2 { font-family: 'PlayfairDisplay', serif; font-size: 20px; color: var(--ui-plum); }
+.card h2 span { background: var(--ui-clay); width: 28px; height: 32px; border-radius: 14px 14px 5px 5px; font-family: 'Montserrat', sans-serif; flex: none; }
+.card h2 small, .controls .custom summary { color: var(--ui-clay); }
+.controls label { color: #5a3a36; }
+.controls .note, .side .note { color: var(--ui-muted); }
+.controls input:not([type=checkbox]):not([type=range]):not([type=color]), .controls select, .controls textarea { min-height: 44px; border-color: #d9c3a8; border-radius: 12px; background: #fffdf9; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline-color: var(--ui-clay); }
+input[type=range], .item input, .check input, .check-row input { accent-color: var(--ui-clay); }
+input[type=range] { min-height: 44px; }
+.colors input[type=color] { height: 44px; }
+.btn { min-height: 44px; background: var(--ui-clay); border-radius: 14px; }
+.btn:hover:not(:disabled) { background: var(--ui-clay-dark); }
+.btn:disabled { background: #c9b6a8; }
+.btn.ghost { background: var(--ui-tint); color: var(--ui-clay-dark); }
+.btn.ghost:hover:not(:disabled) { background: #efd8bd; }
+.chip { min-height: 44px; border-color: var(--ui-line); color: var(--ui-plum); }
+.chip.on { background: var(--ui-plum); border-color: var(--ui-plum); }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+.custom summary { min-height: 44px; line-height: 44px; }
+.check, .check-row { min-height: 44px; }
+.item input { width: 22px; height: 22px; }
+.item .del, .saved [data-del-theme], .slot-row [data-del-slot] { min-width: 44px; min-height: 44px; }
+.saved .pick { min-height: 44px; }
+.items, .item, .saved li { border-color: var(--ui-line); }
+
+/* Poster type gallery */
+.type-bar { display: block; }
+.type-rail { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.type-tile { position: relative; display: flex; flex-direction: column; padding: 14px 8px 0; background: var(--ui-tint); border: 2px solid transparent; border-radius: 56px 56px 16px 16px; min-width: 0; }
+.type-art { position: relative; width: 100%; aspect-ratio: 1414 / 2000; overflow: hidden; border-radius: 4px; background: #fffaf2; box-shadow: 0 4px 10px rgba(58,29,36,.18); pointer-events: none; }
+.type-art .poster { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.type-btn { border: 0; background: none; color: var(--ui-plum); min-height: 48px; padding: 6px 0; line-height: 1.2; font-size: 13px; flex: 1; }
+.type-btn::after { content: ""; position: absolute; inset: -2px; border-radius: 56px 56px 16px 16px; }
+.type-btn[aria-pressed="true"] { background: none; color: #fff; }
+.type-tile.on { background: var(--ui-clay); border-color: var(--ui-clay); }
+.type-btn:focus-visible { outline: none; }
+.type-btn:focus-visible::after { outline: 3px solid var(--ui-plum); outline-offset: 2px; }
+.type-group { margin: 16px 0 8px; color: var(--ui-muted); }
+
+.tpl-card, .theme-card { border-color: var(--ui-line); border-radius: 14px; color: var(--ui-plum); }
+.tpl-card[aria-pressed="true"], .theme-card[aria-pressed="true"] { border-color: var(--ui-clay); box-shadow: 0 0 0 3px rgba(168,72,31,.22); }
+
+/* Stage: the live poster on a dark wall */
+.side { align-self: stretch; }
+.stage { background: var(--ui-plum); border-radius: 22px; padding: 14px; margin-bottom: 16px; }
+.preview { background: transparent; border-radius: 6px; max-height: calc(100vh - 260px); max-height: max(360px, calc(100svh - 260px)); }
+.stage .errors { margin-top: 10px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .type-tile, .tpl-card, .theme-card, .btn { transition: transform .15s ease, background-color .15s ease; }
+  .type-tile:hover, .tpl-card:hover, .theme-card:hover { transform: translateY(-2px); }
+}
+
+/* Phones: preview pinned on top, swipeable galleries (download lives in the bottom bar below) */
+@media (max-width: 900px) {
+  html { scroll-padding: calc(38vh + 40px) 0 90px; }
+  .masthead h1 { font-size: 22px; }
+  .masthead-in { padding: 10px 16px 8px; }
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 12px calc(92px + env(safe-area-inset-bottom)); }
+  .side, .side > .sticky { display: contents; }
+  .stage { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -12px 14px; padding: 10px 12px; border-radius: 0 0 22px 22px; box-shadow: 0 8px 18px rgba(58,29,36,.22); }
+  .preview { max-height: 38vh; max-height: 38svh; }
+  .card { padding: 14px; }
+  .type-rail, .cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px; margin: 0 -4px; }
+  .type-tile { flex: 0 0 108px; scroll-snap-align: start; }
+  .tpl-card { flex: 0 0 122px; scroll-snap-align: start; }
+}
+/* Short screens (landscape phones): a pinned preview would leave no room for the form */
+@media (max-width: 900px) and (max-height: 520px) {
+  html { scroll-padding-top: 0; }
+  .stage { position: static; }
+  .preview { max-height: 80vh; max-height: 80svh; }
+}
 /* Telefon: sabit alt çubuk + tam ekran önizleme */
 .mbar, .close-prev { display: none; }
 @media (max-width: 900px) {
-  .layout { padding-bottom: 96px; }
-  .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
+  .layout { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,244,233,.96); border-top: 1px solid var(--ui-line); box-shadow: 0 -6px 18px rgba(58,29,36,.12); }
   .mbar .btn { width: auto; flex: 1; min-height: 48px; }
   .mbar #mDl { flex: 1.4; }
-  .side.open { position: fixed; inset: 0; z-index: 40; background: var(--bg, #f6f1e4); overflow-y: auto; padding: 12px 12px 90px; }
+  .side.open { display: block; position: fixed; inset: 0; z-index: 40; background: var(--ui-paper); overflow-y: auto; padding: 12px 12px 90px; }
+  .side.open > .sticky { display: block; }
+  .side.open .stage { position: static; margin: 0 0 12px; padding: 10px; border-radius: 22px; }
+  .side.open .preview { max-height: none; }
   .side.open .card { margin: 0; }
   .side.open .close-prev { display: block; width: 100%; margin-bottom: 10px; min-height: 44px; }
   body.prev-open .mbar { z-index: 50; }

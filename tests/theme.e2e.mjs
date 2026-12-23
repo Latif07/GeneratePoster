@@ -17,6 +17,12 @@ async function run(label, url) {
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+  // Onaylanmamış metinle indirmede uygulama onay ister: yalnız o soru kabul edilir, başkası reddedilip testi düşürür.
+  const confirms = [], otherDialogs = [];
+  p.on('dialog', (d) => {
+    if (d.type() === 'confirm' && d.message().includes('kontrol edilmedi')) { confirms.push(d.message()); return d.accept(); }
+    otherDialogs.push(d.message()); return d.dismiss();
+  });
   await p.goto(url);
   await p.waitForSelector('#themeCards .theme-card');
   const style = () => p.getAttribute('#scaler .poster', 'style');
@@ -101,6 +107,8 @@ async function run(label, url) {
   const [pd] = await Promise.all([p.waitForEvent('download', { timeout: 30000 }), p.click('#download')]);
   const pf = path.join(root, '.superpowers', 'theme-export-' + label + '.png'); await pd.saveAs(pf);
   check(label + ': PNG export works with a theme and a photo (1414x2000)', pngSize(pf) === '1414x2000', pngSize(pf));
+  check(label + ': unverified text asked for confirmation before the download', confirms.length >= 1);
+  check(label + ': no unexpected dialogs', otherDialogs.length === 0, otherDialogs.join(' | '));
   check(label + ': no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

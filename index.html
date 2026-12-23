@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a1d24">
 <title>Sabah Namazı Poster</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/posters.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="top"><h1>Poster Hazırlayıcı</h1><p>ICMG Enfield Eğitim Merkezi · sabah namazı, bayram, kermes ve etkinlik posterleri</p></header>
+<header class="masthead"><div class="masthead-in"><span class="mark" aria-hidden="true"></span><div><h1>Poster Hazırlayıcı</h1><p>ICMG Enfield Eğitim Merkezi</p></div></div></header>
 <main class="layout">
   <section class="controls">
     <div class="card" id="typeCard">
@@ -137,15 +138,19 @@
   </section>
 
   <section class="side">
-    <div class="card sticky">
+    <div class="sticky">
       <button id="closePrev" class="btn ghost close-prev" type="button">← Forma dön</button>
+      <div class="stage">
       <div id="preview" class="preview"><div id="scaler"></div></div>
       <p id="fitWarn" class="errors" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="card dock">
       <div id="fmtBar" class="chips" role="group" aria-label="Çıktı boyutu"></div>
       <div class="actions">
         <label class="check"><input id="hq" type="checkbox"> 2× baskı kalitesi (büyük dosya)</label>
         <button id="download" class="btn" type="button">PNG olarak indir</button>
         <button id="resetPoster" class="btn ghost" type="button">Bu posteri sıfırla</button>
+      </div>
       </div>
     </div>
   </section>

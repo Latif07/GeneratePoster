@@ -107,6 +107,27 @@
     if (el) el.style.transform = 'scale(' + k + ')';
   }
 
+  // Thumbnails repeat SVG ids used by the live preview and the export; prefix them so url(#…) never resolves to a thumbnail.
+  const uniqueIds = (html, prefix) => html.replace(/(\sid=")([^"]+")/g, '$1' + prefix + '$2').replace(/url\(#/g, 'url(#' + prefix);
+
+  // Sample state for a poster type picture (never touches the user's inputs)
+  function sampleState(id) {
+    const date = F.nextSunday(new Date()), address = $('#address').value;
+    if (id === 'sabah') return withIdent(P.buildState({ date, time: '06:45', itemIds: ['hadis-himaye'], address, content: P.content.CONTENT, theme })).state;
+    const v = freshValues(id);
+    if (!String(v.title || '').trim()) v.title = TY.getType(id).label;
+    if (!(v.slots || []).some((s) => s && s.time)) v.slots = [{ label: '', time: '06:45', timeTo: '', place: '' }];
+    const b = TY.buildEventState(id, v, { theme, address, assets: {} });
+    return b.ok ? withIdent(b).state : null;
+  }
+
+  function fitTypeArt() {
+    document.querySelectorAll('.type-art').forEach((box) => {
+      const el = box.firstElementChild;
+      if (el && box.clientWidth) el.style.transform = 'scale(' + box.clientWidth / Number(box.dataset.w) + ')';
+    });
+  }
+
   function renderAll() {
     const r = buildCurrent();
     const errs = $('#errors');
@@ -130,8 +151,10 @@
     const size = curSize(t);
     $('#scaler').innerHTML = t.render(state, size);
     drawFormats(t);
-    const k = prev.clientWidth / size.w;
-    $('#scaler').style.transform = 'scale(' + k + ')';
+    // Fit the whole poster: the stylesheet caps the preview height, the poster is centred in the free width
+    const cap = parseFloat(getComputedStyle(prev).maxHeight) || Infinity;
+    const k = Math.min(prev.clientWidth / size.w, cap / size.h);
+    $('#scaler').style.transform = 'translateX(' + Math.max(0, (prev.clientWidth - size.w * k) / 2) + 'px) scale(' + k + ')';
     prev.style.height = Math.round(size.h * k) + 'px';
     const fw = r.ok ? P.fit.problems(document.querySelector('#scaler .poster')) : [];
     $('#fitWarn').hidden = !fw.length; $('#fitWarn').textContent = fw.join(' ');
@@ -140,7 +163,7 @@
       const card = document.querySelector('.tpl-card[data-id="' + tp.id + '"]');
       if (!card) return;
       card.setAttribute('aria-pressed', String(tp.id === tplId));
-      card.querySelector('.thumb').innerHTML = tp.render(state);
+      card.querySelector('.thumb').innerHTML = uniqueIds(tp.render(state), 'd-' + tp.id + '-');
       fitThumb(card, tp);
     });
   }
@@ -161,12 +184,28 @@
 
 
   // ---------- Poster türü ve etkinlik formu ----------
+  // Picture gallery of poster types: a small real poster behind a button that only holds the label
   function buildTypeBar() {
-    let sepDone = false;
-    $('#typeBar').innerHTML = TY.TYPES.map((t) => {
-      const sep = t.group === 'program' && !sepDone ? (sepDone = true, '<p class="type-group">Hazır programlar</p>') : '';
-      return sep + '<button type="button" class="type-btn" data-type="' + esc(t.id) + '" aria-pressed="' + (t.id === typeId) + '">' + esc(t.label) + '</button>';
-    }).join('');
+    const tile = (t) => {
+      const tp = P.getTemplate(pickTpl(t.id)), state = sampleState(t.id);
+      return '<div class="type-tile"><div class="type-art" aria-hidden="true" data-w="' + tp.size.w + '">' + (state ? uniqueIds(tp.render(state), 't-' + t.id + '-') : '') + '</div>' +
+        '<button type="button" class="type-btn" data-type="' + esc(t.id) + '">' + esc(t.label) + '</button></div>';
+    };
+    const rail = (list) => '<div class="type-rail">' + list.map(tile).join('') + '</div>';
+    const programs = TY.TYPES.filter((t) => t.group === 'program');
+    $('#typeBar').innerHTML = rail(TY.TYPES.filter((t) => t.group !== 'program')) + (programs.length ? '<p class="type-group">Hazır programlar</p>' + rail(programs) : '');
+    fitTypeArt();
+    syncTypeBar();
+  }
+
+  function syncTypeBar() {
+    document.querySelectorAll('.type-btn').forEach((b) => {
+      const on = b.dataset.type === typeId;
+      b.setAttribute('aria-pressed', String(on));
+      b.parentElement.classList.toggle('on', on);
+      // keep the chosen picture visible inside its rail without scrolling the page
+      if (on) { const rail = b.closest('.type-rail'), tl = b.parentElement; rail.scrollLeft = tl.offsetLeft - (rail.clientWidth - tl.offsetWidth) / 2; }
+    });
   }
 
   function renderEventForm() {
@@ -222,7 +261,7 @@
     if (!typeOk(id)) return;
     typeId = id; store.set('poster.type', id);
     tplId = pickTpl(id);
-    buildTypeBar(); buildCards(); renderEventForm(); renderItems(); renderAll();
+    syncTypeBar(); buildCards(); renderEventForm(); renderItems(); renderAll();
   }
 
   // ---------- Görünüm (tema) ----------
@@ -482,7 +521,7 @@
       $('#cTr').value = ''; $('#cSrc').value = ''; $('#cAr').value = '';
       msg.textContent = 'Eklendi.'; renderItems(); renderAll();
     });
-    window.addEventListener('resize', renderAll);
+    window.addEventListener('resize', () => { fitTypeArt(); renderAll(); });
 
     const setPrev = (on) => { document.querySelector('.side').classList.toggle('open', on); document.body.classList.toggle('prev-open', on); if (on) window.scrollTo(0, 0); renderAll(); };
     $('#mPrev').addEventListener('click', () => setPrev(true));
