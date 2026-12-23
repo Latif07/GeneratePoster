@@ -5,6 +5,10 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(500);
 ok(await p.locator('#mbar').isVisible(), 'alt çubuk görünür');
+for (const [tab, el] of [['tur', '.type-btn'], ['bilgi', '#date'], ['tasarim', '.tpl-card'], ['renk', '.theme-card'], ['ayet', '#search'], ['tasarim', '#hq']]) {
+  await p.click('.tabs [data-tab="' + tab + '"]');
+  ok(await p.locator(el).first().isVisible() && await p.locator('#preview').isVisible(), 'sekme ' + tab + ': ' + el + ' ve poster görünür');
+}
 await p.click('#mPrev'); await p.waitForTimeout(300);
 ok(await p.locator('.side.open').count() === 1, 'önizleme açıldı');
 ok(await p.locator('#preview').isVisible(), 'önizleme görünür');

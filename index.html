@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3a1d24">
+<meta name="theme-color" content="#15111a">
 <title>Sabah Namazı Poster</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/posters.css">
@@ -12,15 +12,23 @@
 <body>
 <header class="masthead"><div class="masthead-in"><span class="mark" aria-hidden="true"></span><div><h1>Poster Hazırlayıcı</h1><p>ICMG Enfield Eğitim Merkezi</p></div></div></header>
 <main class="layout">
-  <section class="controls">
-    <div class="card" id="typeCard">
+  <section class="controls" data-tab="tur">
+    <nav class="tabs" role="tablist" aria-label="Ayar grupları">
+      <button type="button" role="tab" data-tab="tur" aria-selected="true">Tür</button>
+      <button type="button" role="tab" data-tab="bilgi" aria-selected="false">Bilgi</button>
+      <button type="button" role="tab" data-tab="tasarim" aria-selected="false">Tasarım</button>
+      <button type="button" role="tab" data-tab="renk" aria-selected="false">Renk</button>
+      <button type="button" role="tab" data-tab="ayet" aria-selected="false">Ayet</button>
+    </nav>
+    <div class="panel" id="panel">
+    <div class="card" id="typeCard" data-tab="tur">
       <h2><span class="n"></span> Poster türü</h2>
       <div id="typeBar" class="type-bar"></div>
     </div>
     <ul id="errors" class="errors" hidden></ul>
     <ul id="warnings" class="errors warn" hidden></ul>
 
-    <div class="card" id="dateTimeCard">
+    <div class="card" id="dateTimeCard" data-tab="bilgi">
       <h2><span class="n"></span> Tarih ve saat</h2>
       <div class="row">
         <label>Tarih<input id="date" type="date"></label>
@@ -28,17 +36,17 @@
       </div>
     </div>
 
-    <div class="card" id="eventCard" hidden>
+    <div class="card" id="eventCard" data-tab="bilgi" hidden>
       <h2><span class="n"></span> <b id="eventTitle">Bilgiler</b></h2>
       <div id="eventForm"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="designCard" data-tab="tasarim">
       <h2><span class="n"></span> Tasarım seç</h2>
       <div id="cards" class="cards"></div>
     </div>
 
-    <div class="card" id="themeCard">
+    <div class="card" id="themeCard" data-tab="renk">
       <h2><span class="n"></span> Görünüm</h2>
       <div id="themeCards" class="theme-cards"></div>
       <p id="themeWarn" class="errors" aria-live="polite" hidden></p>
@@ -89,7 +97,7 @@
       </div>
     </div>
 
-    <div class="card" id="itemsCard">
+    <div class="card" id="itemsCard" data-tab="ayet">
       <h2><span class="n"></span> Ayet / hadis seç <small id="selCount">0/1</small></h2>
       <p class="note" id="selHint"></p>
       <p class="note">Listedeki metinler yayından önce hocanız tarafından kontrol edilmelidir.</p>
@@ -109,14 +117,14 @@
       </details>
     </div>
 
-    <div class="card" id="guestBox" hidden>
+    <div class="card" id="guestBox" data-tab="tasarim" hidden>
       <h2><span class="n"></span> Özel konuk</h2>
       <label>Konuğun adı<input id="guestName" type="text" placeholder="Prof. Dr. Ad Soyad"></label>
       <label>Fotoğraf<input id="guestPhoto" type="file" accept="image/*"></label>
       <p id="photoMsg" class="note" hidden></p>
     </div>
 
-    <div class="card" id="identCard">
+    <div class="card" id="identCard" data-tab="bilgi">
       <h2><span class="n"></span> Kimlik ve alt bilgi</h2>
       <p class="note">Poster altındaki bandın logosu ve yazıları. Varsayılan: Enfield Şubesi.</p>
       <label>Şube adı (örn. Enfield, Edmonton)<input id="identSube" type="text" maxlength="24"></label>
@@ -129,11 +137,13 @@
       <button id="identReset" class="btn ghost" type="button">Varsayılana döndür</button>
     </div>
 
-    <div class="card">
+    <div class="card" id="addressCard" data-tab="bilgi">
       <h2><span class="n"></span> Adres ve tarih</h2>
       <label class="check"><input id="hijri" type="checkbox"> Hicri tarihi de göster <span class="note">(tarih gösteren düzenlerde)</span></label>
       <div id="subeList" class="chips" role="group" aria-label="Şube"></div>
       <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
+    </div>
+    <div class="card out-card" id="outCard" data-tab="tasarim"><p id="fmtHint" class="note fmt-note" hidden>Bu düzen yalnızca A4 çıktı verir. Instagram ve Story için hazır programlardan birini seçin.</p></div>
     </div>
   </section>
 
@@ -141,8 +151,9 @@
     <div class="sticky">
       <button id="closePrev" class="btn ghost close-prev" type="button">← Forma dön</button>
       <div class="stage">
-      <div id="preview" class="preview"><div id="scaler"></div></div>
+      <div id="fit" class="fit"><div id="preview" class="preview"><div id="scaler"></div></div></div>
       <p id="fitWarn" class="errors" role="status" aria-live="polite" hidden></p>
+      <button id="mPrev" class="zoom" type="button" aria-label="Posteri büyüt" title="Büyüt">⤢</button>
       </div>
       <div class="card dock">
       <div id="fmtBar" class="chips" role="group" aria-label="Çıktı boyutu"></div>
@@ -158,8 +169,7 @@
 
 <div class="mbar" id="mbar">
   <p id="mErr" class="mbar-err" hidden></p>
-  <button id="mPrev" class="btn ghost" type="button">Önizle</button>
-  <button id="mDl" class="btn" type="button">PNG indir</button>
+  <button id="mDl" class="btn" type="button">PNG olarak indir</button>
 </div>
 
 <script src="vendor/html-to-image.min.js"></script>

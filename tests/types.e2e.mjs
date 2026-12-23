@@ -97,6 +97,7 @@ await run('http', 'http://localhost:8765/index.html');
 await run('file', pathToFileURL(path.join(root, 'index.html')).href);
 const m = await b.newContext({ viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
 await mp.goto('http://localhost:8765/index.html'); await mp.waitForSelector('.type-btn'); await mp.click('.type-btn[data-type="kermes"]');
+await mp.click('.tabs [data-tab="bilgi"]');
 check('mobile 390px: no horizontal overflow in the event form', !(await mp.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
 await b.close();
 console.log(failures ? failures + ' FAILED' : 'ALL PASSED'); process.exit(failures ? 1 : 0);

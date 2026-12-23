@@ -60,7 +60,7 @@ await p.reload(); await p.evaluate(() => document.fonts.ready);
 check('format choice survives reload for flexible layouts', true);
 // mobil
 const mp = await b.newPage({ viewport: { width: 390, height: 800 } });
-await mp.goto('http://localhost:8765/index.html'); await mp.waitForSelector('.type-btn'); await mp.click('.type-btn:has-text("Hayırlı gece")');
+await mp.goto('http://localhost:8765/index.html'); await mp.waitForSelector('.type-btn'); await mp.click('.type-btn:has-text("Hayırlı gece")'); await mp.click('.tabs [data-tab="bilgi"]');
 check('no horizontal overflow on mobile', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 check('no page errors', errs.length === 0, errs.join('|'));
 await b.close(); process.exit(bad ? 1 : 0);

@@ -117,7 +117,7 @@ await run('file', pathToFileURL(path.join(root, 'index.html')).href);
 
 const mctx = await b.newContext({ viewport: { width: 390, height: 844 } });
 const mp = await mctx.newPage();
-await mp.goto('http://localhost:8765/index.html'); await mp.waitForSelector('#themeCards .theme-card');
+await mp.goto('http://localhost:8765/index.html'); await mp.click('.tabs [data-tab="renk"]'); await mp.waitForSelector('#themeCards .theme-card');
 check('mobile 390px: no horizontal overflow', !(await mp.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
 await b.close();
 console.log(failures ? failures + ' FAILED' : 'ALL PASSED');

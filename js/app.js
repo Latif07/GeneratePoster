@@ -128,6 +128,22 @@
     });
   }
 
+  const phone = window.matchMedia('(max-width: 900px)');
+  // Phones: settings are grouped into bottom tabs; desktop shows every card at once
+  function setTab(name) {
+    $('.controls').dataset.tab = name;
+    document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    $('#panel').scrollTop = 0;
+    // pictures inside a hidden tab have no width: draw and fit them again now that they are visible
+    fitTypeArt(); syncTypeBar(); renderAll();
+  }
+  // On phones the download bar replaces the desktop dock, so its options move into the Tasarım tab
+  function placeOutputOptions() {
+    const hqLabel = $('#hq').closest('label'), reset = $('#resetPoster');
+    if (phone.matches) $('#outCard').append(hqLabel, reset);
+    else { $('.actions').prepend(hqLabel); $('.actions').append(reset); }
+  }
+
   function renderAll() {
     const r = buildCurrent();
     const errs = $('#errors');
@@ -145,6 +161,8 @@
     $('#itemsCard').hidden = typeId !== 'sabah';
     $('#eventCard').hidden = typeId === 'sabah';
     $('#guestBox').hidden = !(typeId === 'sabah' ? t.guest : T.guest);
+    $('#guestBox').dataset.tab = typeId === 'sabah' ? 'tasarim' : 'bilgi';
+    $('.tabs [data-tab="ayet"]').disabled = typeId !== 'sabah';
     $('#bgBox').hidden = !t.bgPhoto;
     renderThemeState();
     const prev = $('#preview');
@@ -153,7 +171,9 @@
     $('#scaler').innerHTML = t.render(state, size);
     drawFormats(t);
     // Fit the whole poster: the stylesheet caps the preview height, the poster is centred in the free width
-    const cap = parseFloat(getComputedStyle(prev).maxHeight) || Infinity;
+    // on phones the stage takes the free height (.fit flexes); elsewhere the stylesheet caps the preview
+    const fit = $('#fit');
+    const cap = (getComputedStyle(fit).flexGrow === '1' ? fit.clientHeight : parseFloat(getComputedStyle(prev).maxHeight)) || Infinity;
     const k = Math.min(prev.clientWidth / size.w, cap / size.h);
     $('#scaler').style.transform = 'translateX(' + Math.max(0, (prev.clientWidth - size.w * k) / 2) + 'px) scale(' + k + ')';
     prev.style.height = Math.round(size.h * k) + 'px';
@@ -172,7 +192,8 @@
   // Çıktı boyutu düğmeleri: yalnızca esnek düzenler (hazır programlar) A4 dışı boyut sunar
   function drawFormats(t) {
     const cur = effFormat(t);
-    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Bu düzen yalnızca A4 çıktı verir. Instagram ve Story için hazır programlardan birini seçin.</p>');
+    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">' + esc($('#fmtHint').textContent) + '</p>');
+    $('#fmtHint').hidden = !!t.formats;
   }
 
   function buildCards() {
@@ -436,6 +457,7 @@
     if (saved.address) $('#address').value = saved.address;
     if (typeof saved.guestName === 'string') $('#guestName').value = saved.guestName.slice(0, 80);
     if (Array.isArray(saved.selected)) { const ok = new Set(allContent().map((x) => x.id)); selected = saved.selected.filter((id) => ok.has(id)); }
+    placeOutputOptions();
     buildTypeBar();
     buildIdent();
     $('#hijri').checked = showHijri;
@@ -523,6 +545,8 @@
       msg.textContent = 'Eklendi.'; renderItems(); renderAll();
     });
     window.addEventListener('resize', () => { fitTypeArt(); renderAll(); });
+    document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+    phone.addEventListener('change', () => { placeOutputOptions(); fitTypeArt(); renderAll(); });
 
     const setPrev = (on) => { document.querySelector('.side').classList.toggle('open', on); document.body.classList.toggle('prev-open', on); if (on) window.scrollTo(0, 0); renderAll(); };
     $('#mPrev').addEventListener('click', () => setPrev(true));
@@ -536,6 +560,7 @@
       }
       const t = P.getTemplate(tplId), T = TY.getType(typeId), btn = $('#download'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
+      const mDl = $('#mDl'), mLabel = mDl.textContent; mDl.disabled = true; mDl.textContent = btn.textContent;
       try {
         const fid = effFormat(t), size = curSize(t), hq = $('#hq').checked ? 2 : 1;
         const pr = fid === 'a4' ? hq : (FMT.find((f) => f[0] === fid)[2] / size.w) * hq;
@@ -547,7 +572,8 @@
       } catch (err) {
         const errs = $('#errors'); errs.hidden = false;
         errs.innerHTML = '<li>PNG oluşturulamadı: ' + esc(err && err.message || err) + '</li>';
-      } finally { btn.disabled = false; btn.textContent = label; }
+        const mErr = $('#mErr'); mErr.hidden = false; mErr.textContent = 'PNG oluşturulamadı: ' + (err && err.message || err);
+      } finally { btn.disabled = false; btn.textContent = label; mDl.disabled = false; mDl.textContent = mLabel; }
     });
   }
 
