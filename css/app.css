@@ -193,6 +193,7 @@ input[type=range] { min-height: 44px; }
 }
 /* Telefon: sabit alt çubuk + tam ekran önizleme */
 .mbar, .close-prev { display: none; }
+.fmt-note { flex-basis: 100%; margin: 4px 0 0; }
 @media (max-width: 900px) {
   .layout { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,244,233,.96); border-top: 1px solid var(--ui-line); box-shadow: 0 -6px 18px rgba(58,29,36,.12); }
@@ -207,3 +208,9 @@ input[type=range] { min-height: 44px; }
   body.prev-open .mbar { z-index: 50; }
   body.prev-open #mPrev { display: none; }
 }
+
+@media (max-width: 900px) {
+  .mbar { flex-wrap: wrap; }
+  .mbar-err { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 700; color: #8a1f17; }
+}
+.mbar-err[hidden] { display: none; }
