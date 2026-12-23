@@ -14,6 +14,8 @@ ok(await p.locator('.side.open').count() === 1, 'önizleme açıldı');
 ok(await p.locator('#preview').isVisible(), 'önizleme görünür');
 await p.click('#closePrev'); await p.waitForTimeout(200);
 ok(await p.locator('.side.open').count() === 0, 'önizleme kapandı');
+await p.click('.tabs [data-tab="tur"]');
+ok(await p.locator('#fmtBar .fmt-note').isVisible(), 'kapalı boyutların nedeni düğmelerin yanında görünür');
 const dl = p.waitForEvent('download', { timeout: 20000 });
 await p.click('#mDl'); const d = await dl; ok(/\.png$/.test(d.suggestedFilename()), 'png indi');
 const d2 = await b.newPage({ viewport: { width: 1300, height: 900 } }); await d2.goto('http://localhost:8765/index.html');

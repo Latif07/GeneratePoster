@@ -82,6 +82,8 @@
     });
     let b = TY.buildEventState(typeId, v, eventCtx());
     if (!b.ok) { const d = { ...def, date: v.date, slots: v.slots, title: v.title || def.title || 'Etkinlik başlığı', baslik: v.baslik || def.baslik || 'Başlık' }; b = TY.buildEventState(typeId, d, eventCtx()); }
+    // No usable time typed: never show a made-up one the user could take for their own
+    if (b.ok && !rows.length && b.state.slots) b.state.slots = b.state.slots.map((s) => ({ ...s, timeColon: '--:--', timeDot: '--.--' }));
     return b.ok ? withIdent(b).state : lastStates[typeId];
   }
   const maxN = () => P.getTemplate(tplId).maxItems || 2;
@@ -192,7 +194,7 @@
   // Çıktı boyutu düğmeleri: yalnızca esnek düzenler (hazır programlar) A4 dışı boyut sunar
   function drawFormats(t) {
     const cur = effFormat(t);
-    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">' + esc($('#fmtHint').textContent) + '</p>');
+    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Instagram ve Story yalnızca hazır programlarda.</p>');
     $('#fmtHint').hidden = !!t.formats;
   }
 
