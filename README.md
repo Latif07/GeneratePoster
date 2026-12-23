@@ -119,4 +119,4 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Fotoğraflı davet (kahvaltı, ikram…)
 
-"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). Sekiz düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) ve Yatay (2000×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız o oturumda tutulur.
+"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). On iki düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız o oturumda tutulur.
