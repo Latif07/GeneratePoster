@@ -10,6 +10,10 @@ ICMG Enfield Eğitim Merkezi için geliştirildi.
 
 ![Poster Hazırlayıcı ekranı](docs/ekran.jpg)
 
+## Hemen kullan
+
+- **[▶ Tarayıcıda dene](https://latif07.github.io/GeneratePoster/)**
+
 ## Nasıl açılır
 - **En kolayı:** `index.html` dosyasına çift tıklayın (Chrome/Safari/Edge). İnternet gerekmez.
 - **Telefondan kullanmak için:** klasörü ücretsiz bir yere (örn. GitHub Pages) yükleyin, linki açın.
@@ -116,3 +120,14 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Çıktı boyutları
 Önizlemenin altındaki düğmelerle A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).
+
+## Diğer uygulamalarımız
+
+| Uygulama | Ne işe yarar? | Bağlantı |
+|---|---|---|
+| **Kur'an Yolum** | Kur'an okumayı ve tecvidi adım adım öğretir | [Tarayıcıda dene](https://latif07.github.io/tecvid-ogren/) · [Android APK](https://github.com/Latif07/tecvid-ogren/releases/latest/download/tecvid-ogren.apk) |
+| **Siyer Yolum** | Peygamberimizin hayatı ve dört halife dönemi | [Tarayıcıda dene](https://latif07.github.io/siyer-yolum/) · [Android APK](https://github.com/Latif07/siyer-yolum/releases/latest/download/siyer-yolum.apk) |
+| **Davetli** | Etkinlikler için oturma planı | [Tarayıcıda dene](https://latif07.github.io/davetli/) |
+| **Emoji Dedektif** | Çocuklar için emoji bulmaca oyunu | [Tarayıcıda dene](https://latif07.github.io/emoji-dedektif/) |
+
+Bütün çalışmalar: [LT Digital](https://ltdigital.pages.dev)
