@@ -124,3 +124,14 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 ## Modern düzenler
 
 Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
+
+## Diğer uygulamalarımız
+
+| Uygulama | Ne işe yarar? | Bağlantı |
+|---|---|---|
+| **Kur'an Yolum** | Kur'an okumayı ve tecvidi adım adım öğretir | [Tarayıcıda dene](https://latif07.github.io/tecvid-ogren/) · [Android APK](https://github.com/Latif07/tecvid-ogren/releases/latest/download/tecvid-ogren.apk) |
+| **Siyer Yolum** | Peygamberimizin hayatı ve dört halife dönemi | [Tarayıcıda dene](https://latif07.github.io/siyer-yolum/) · [Android APK](https://github.com/Latif07/siyer-yolum/releases/latest/download/siyer-yolum.apk) |
+| **Davetli** | Etkinlikler için oturma planı | [Tarayıcıda dene](https://latif07.github.io/davetli/) |
+| **Emoji Dedektif** | Çocuklar için emoji bulmaca oyunu | [Tarayıcıda dene](https://latif07.github.io/emoji-dedektif/) |
+
+Bütün çalışmalar: [LT Digital](https://ltdigital.pages.dev)
