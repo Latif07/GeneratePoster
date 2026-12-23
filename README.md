@@ -116,3 +116,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Çıktı boyutları
 Önizlemenin altındaki düğmelerle A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).
+
+## Fotoğraflı davet (kahvaltı, ikram…)
+
+"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). Üç düzeni var: Klasik (kemerli fotoğraflar), Tam sayfa fotoğraf ve Mozaik. Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız o oturumda tutulur.

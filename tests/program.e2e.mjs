@@ -7,7 +7,7 @@ let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
 const txt = () => p.evaluate(() => document.querySelector('#scaler .poster')?.innerText || '');
-check('program group heading and 22 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 22);
+check('program group heading and 23 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 23);
 for (const [label, tpl] of [['Eğitime kayıt', 'pg-kart'], ['Gençlik kampı', 'pg-kart'], ['Hayırlı gece', 'pg-serit'], ['Kapanış programı', 'pg-kart']]) {
   await p.click('.type-btn:has-text("' + label + '")');
   check(label + ': two layouts offered', (await p.locator('.tpl-card').count()) === 2);

@@ -1,0 +1,45 @@
+(function () {
+  // Kahvaltı / ikram afişleri için üç düzen: Klasik (yeşil başlık + 3 kemer), Foto üstte, Mozaik
+  const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
+  const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const L = isNode ? require('./lst-parts.js') : window.Poster.lst;
+  const F = isNode ? require('../format.js') : window.Poster.format;
+  const e = F.escapeHtml;
+
+  // Büyük harf başlık için yaklaşık genişlik (em)
+  const em = (str) => Array.from(str).reduce((w, ch) => w + (/[Iİ.,:;'!| ]/.test(ch) ? 0.36 : /[WM]/.test(ch) ? 1.0 : 0.76), 0);
+  const titlePx = (lines, boxW, boxH, lh) => Math.max(56, Math.min(230, Math.floor(boxW / Math.max(1, ...lines.map(em))), Math.floor(boxH / (lines.length * lh))));
+  const photo = (s, i, cls) => s.photos[i]
+    ? '<div class="kv-ph ' + cls + '"><img src="' + e(s.photos[i]) + '" alt=""></div>'
+    : '<div class="kv-ph kv-empty ' + cls + '"><span>' + L.icon(['fincan', 'yildiz', 'kitap', 'sohbet'][i]) + '</span></div>';
+  const diamond = '<div class="kv-div"><i></i><b></b><i></i></div>';
+  const dateText = (s) => e(s.dateUpper) + ' ' + e(s.dayUpper);
+  const pill = (s, cls) => '<div class="kv-pill ' + cls + '"><span>' + dateText(s) + P.hijriHtml(s) + '</span>' + (s.timeColon ? '<i></i><b>' + e(s.timeColon) + '</b>' : '') + '</div>';
+  const tail = (s) => (s.davet ? '<p class="kv-davet">' + e(s.davet) + '</p>' : '') + (s.note ? '<p class="kv-note">' + e(s.note) + '</p>' : '');
+  const titleHtml = (s, boxW, boxH) => { const px = titlePx(s.titleLines, boxW, boxH, 1.0); return '<h1 class="kv-title" style="font-size:' + px + 'px">' + s.titleLines.map((l) => '<span>' + e(l) + '</span>').join('') + '</h1>'; };
+  const top = (s) => (s.top ? '<p class="kv-top">' + e(s.top) + '</p>' : '') + (s.slogan ? '<p class="kv-slogan">' + e(s.slogan) + '</p>' : '');
+  const foot = (s) => P.footerStrip(null, { address: s.address, ident: s.ident });
+  const root = (id, s) => '<div class="poster tpl-kv tpl-kv-' + id + '" style="' + P.rootStyle(s, 1500, 2000) + '">';
+  const make = (id, name, render) => ({ id, name, size: { w: 1500, h: 2000 }, types: ['kvfoto'], render });
+
+  const klasik = make('kv-klasik', 'Klasik (yeşil başlık, kemerli fotoğraflar)', (s) =>
+    root('klasik', s) + '<div class="kv-head"></div><div class="kv-tx">' + top(s) + diamond + titleHtml(s, 1180, 380) + '</div>' +
+    photo(s, 0, 'kv-hero') + pill(s, 'kv-p1') +
+    '<div class="kv-arches">' + photo(s, 1, 'kv-arch') + photo(s, 2, 'kv-arch') + photo(s, 3, 'kv-arch') + '</div>' +
+    '<div class="kv-tail">' + diamond + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const ustte = make('kv-ustte', 'Tam sayfa fotoğraf', (s) =>
+    root('ustte', s) + photo(s, 0, 'kv-full') + '<div class="kv-shade"></div>' +
+    '<div class="kv-tx2">' + top(s) + titleHtml(s, 1200, 330) + '</div>' + pill(s, 'kv-p2') +
+    '<div class="kv-rounds">' + photo(s, 1, 'kv-round') + photo(s, 2, 'kv-round') + photo(s, 3, 'kv-round') + '</div>' +
+    '<div class="kv-tail kv-tail2">' + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const mozaik = make('kv-mozaik', 'Mozaik (dört fotoğraf)', (s) =>
+    root('mozaik', s) + '<div class="kv-tx3">' + top(s) + titleHtml(s, 1150, 300) + '</div>' +
+    '<div class="kv-mos">' + photo(s, 0, 'kv-m0') + photo(s, 1, 'kv-m1') + photo(s, 2, 'kv-m2') + photo(s, 3, 'kv-m3') + '</div>' +
+    pill(s, 'kv-p3') + '<div class="kv-tail kv-tail3">' + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const all = [klasik, ustte, mozaik];
+  if (isNode) module.exports = { klasik, ustte, mozaik, all };
+  else all.forEach((t) => window.Poster.templates.push(t));
+})();

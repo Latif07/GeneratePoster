@@ -656,3 +656,60 @@
 .tpl-ev-medalyon .foot-logo, .tpl-ev-pencere .foot-logo, .tpl-ev-ay .foot-logo { height: 84px; width: auto; display: block; }
 
 .rosette { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- Kahvaltı / ikram afişleri: kv-klasik, kv-ustte, kv-mozaik ---- */
+.tpl-kv { background: var(--paper); font-family: 'Montserrat', sans-serif; color: var(--primary); overflow: hidden; }
+.tpl-kv .kv-ph { position: absolute; overflow: hidden; background: var(--primary-soft); box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+.tpl-kv .kv-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tpl-kv .kv-empty { display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--primary) 16%, var(--paper)); background-image: var(--pattern); }
+.tpl-kv .kv-empty span { width: 34%; max-width: 220px; color: var(--primary); opacity: .55; }
+.tpl-kv .kv-empty svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tpl-kv .kv-top { margin: 0; font-weight: 800; font-size: 27px; letter-spacing: .3em; padding-left: .3em; color: var(--sand); text-align: center; }
+.tpl-kv .kv-slogan { margin: 6px 0 0; font-family: var(--f-script); font-size: 84px; line-height: 1.1; color: var(--sand); text-align: center; }
+.tpl-kv .kv-title { margin: 0; font-weight: 800; line-height: 1; color: var(--on-primary); text-align: center; display: flex; flex-direction: column; align-items: center; letter-spacing: -.01em; }
+.tpl-kv .kv-div { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 8px; }
+.tpl-kv .kv-div i { width: 120px; height: 2px; background: var(--accent); display: block; }
+.tpl-kv .kv-div b { width: 14px; height: 14px; background: var(--accent); transform: rotate(45deg); display: block; }
+.tpl-kv .kv-pill { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 34px; background: var(--accent); color: var(--ink); border: 5px solid var(--paper); border-radius: 100px; padding: 0 64px; height: 118px; box-shadow: 0 8px 22px rgba(0,0,0,.2); white-space: nowrap; font-weight: 800; font-size: 50px; }
+.tpl-kv .kv-pill i { width: 3px; height: 62px; background: color-mix(in srgb, var(--ink) 40%, transparent); display: block; }
+.tpl-kv .kv-pill b { font-size: 78px; font-weight: 800; }
+.tpl-kv .kv-pill .hj { display: none; }
+.tpl-kv .kv-davet { margin: 0; font-style: italic; font-weight: 800; font-size: 50px; line-height: 1.2; text-align: center; color: var(--primary); }
+.tpl-kv .kv-note { margin: 22px auto 0; max-width: 1330px; padding: 18px 44px; border: 3px solid var(--accent); border-radius: 60px; background: color-mix(in srgb, var(--accent) 18%, var(--paper)); font-size: 33px; line-height: 1.3; text-align: center; color: var(--primary-text, var(--primary)); }
+.tpl-kv .kv-tail { position: absolute; left: 80px; right: 80px; }
+.tpl-kv .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-kv .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-kv .foot-logo { height: 80px; width: auto; display: block; }
+/* klasik */
+.tpl-kv-klasik .kv-head { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: var(--primary); background-image: var(--pattern); }
+.tpl-kv-klasik .kv-tx { position: absolute; left: 60px; right: 60px; top: 46px; height: 560px; display: flex; flex-direction: column; align-items: center; }
+.tpl-kv-klasik .kv-hero { left: 80px; right: 80px; top: 590px; height: 540px; border-radius: 40px; border: 8px solid var(--accent); }
+.tpl-kv-klasik .kv-p1 { top: 1070px; }
+.tpl-kv-klasik .kv-arches { position: absolute; left: 80px; right: 80px; top: 1230px; height: 340px; }
+.tpl-kv-klasik .kv-arch { top: 0; width: 420px; height: 340px; border-radius: 210px 210px 36px 36px; border: 6px solid var(--accent); }
+.tpl-kv-klasik .kv-arch:nth-child(1) { left: 0; } .tpl-kv-klasik .kv-arch:nth-child(2) { left: 470px; } .tpl-kv-klasik .kv-arch:nth-child(3) { left: 940px; }
+.tpl-kv-klasik .kv-tail { top: 1600px; }
+.tpl-kv-klasik .kv-tail .kv-div { margin-top: 0; }
+.tpl-kv-klasik .kv-tail .kv-div i, .tpl-kv-klasik .kv-tail .kv-div b { opacity: .9; }
+.tpl-kv-klasik .kv-davet { margin-top: 14px; font-size: 46px; } .tpl-kv-klasik .kv-note { margin-top: 18px; padding: 14px 40px; font-size: 31px; }
+/* foto üstte */
+.tpl-kv-ustte .kv-full { left: 0; right: 0; top: 0; height: 1180px; box-shadow: none; }
+.tpl-kv-ustte .kv-shade { position: absolute; left: 0; right: 0; top: 0; height: 1180px; background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 92%, transparent) 0%, color-mix(in srgb, var(--primary) 70%, transparent) 38%, transparent 70%); }
+.tpl-kv-ustte .kv-tx2 { position: absolute; left: 60px; right: 60px; top: 50px; display: flex; flex-direction: column; align-items: center; }
+.tpl-kv-ustte .kv-title { margin-top: 16px; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.tpl-kv-ustte .kv-p2 { top: 1122px; }
+.tpl-kv-ustte .kv-rounds { position: absolute; left: 80px; right: 80px; top: 1290px; height: 300px; }
+.tpl-kv-ustte .kv-round { top: 0; width: 300px; height: 300px; border-radius: 50%; border: 8px solid var(--accent); }
+.tpl-kv-ustte .kv-round:nth-child(1) { left: 90px; } .tpl-kv-ustte .kv-round:nth-child(2) { left: 480px; } .tpl-kv-ustte .kv-round:nth-child(3) { left: 870px; }
+.tpl-kv-ustte .kv-tail2 { top: 1640px; } .tpl-kv-ustte .kv-davet { font-size: 44px; } .tpl-kv-ustte .kv-note { margin-top: 14px; padding: 12px 36px; font-size: 29px; }
+/* mozaik */
+.tpl-kv-mozaik { background: var(--primary); background-image: var(--pattern); }
+.tpl-kv-mozaik .kv-tx3 { position: absolute; left: 60px; right: 60px; top: 46px; display: flex; flex-direction: column; align-items: center; }
+.tpl-kv-mozaik .kv-title { margin-top: 12px; }
+.tpl-kv-mozaik .kv-mos { position: absolute; left: 70px; right: 70px; top: 520px; height: 900px; }
+.tpl-kv-mozaik .kv-m0 { left: 0; top: 0; width: 790px; height: 900px; border-radius: 40px; border: 8px solid var(--accent); }
+.tpl-kv-mozaik .kv-m1, .tpl-kv-mozaik .kv-m2, .tpl-kv-mozaik .kv-m3 { left: 820px; width: 540px; height: 280px; border-radius: 30px; border: 6px solid var(--accent); }
+.tpl-kv-mozaik .kv-m1 { top: 0; } .tpl-kv-mozaik .kv-m2 { top: 310px; } .tpl-kv-mozaik .kv-m3 { top: 620px; }
+.tpl-kv-mozaik .kv-p3 { top: 1375px; }
+.tpl-kv-mozaik .kv-tail3 { top: 1580px; } .tpl-kv-mozaik .kv-davet { color: var(--on-primary); font-size: 44px; }
+.tpl-kv-mozaik .kv-note { margin-top: 14px; padding: 12px 36px; font-size: 29px; }

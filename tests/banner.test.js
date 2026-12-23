@@ -5,6 +5,7 @@ const { buildState } = require('../js/state.js');
 const TY = require('../js/types.js');
 require('../js/type-konferans.js');
 require('../js/type-liste.js');
+require('../js/type-kahvalti.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
 const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay'];
@@ -14,7 +15,8 @@ const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-2
 const kfState = TY.buildEventState('konferans', { title: 'Konferans', date: '2026-11-29', slots: [{ time: '19:00' }] }, {}).state;
 const plState = TY.buildEventState('plist', { ...TY.defaultValues('plist'), date: '2026-11-29' }, {}).state;
 const hfState = TY.buildEventState('haftalik', TY.defaultValues('haftalik'), {}).state;
-const all = [...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
+const kvState = TY.buildEventState('kvfoto', { ...TY.defaultValues('kvfoto'), date: '2026-11-29' }, {}).state;
+const all = [['kv-klasik', kvState], ['kv-ustte', kvState], ['kv-mozaik', kvState], ...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
 
 test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
   assert.ok(parts.footerStrip().includes('ENFIELD ŞUBESİ'), 'default identity is Enfield Şubesi');
@@ -30,7 +32,8 @@ test('footerStrip draws the standard banner, with optional centre address and co
 test('every poster layout ends with the logo banner', () => {
   for (const [name, state] of all) {
     const YENI = { 'ev-medalyon': 'medalyon', 'ev-pencere': 'pencere', 'ev-ay': 'ay' };
-    const t = YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
+    const KV = name.startsWith('kv-') ? name.slice(3) : null;
+    const t = KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
     const h = t.render(state);
     assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
