@@ -39,7 +39,22 @@
     '<div class="kv-mos">' + photo(s, 0, 'kv-m0') + photo(s, 1, 'kv-m1') + photo(s, 2, 'kv-m2') + photo(s, 3, 'kv-m3') + '</div>' +
     pill(s, 'kv-p3') + '<div class="kv-tail kv-tail3">' + tail(s) + '</div>' + foot(s) + '</div>');
 
-  const all = [klasik, ustte, mozaik];
-  if (isNode) module.exports = { klasik, ustte, mozaik, all };
+  const serit = make('kv-serit', 'Fotoğraf şeridi', (s) =>
+    root('serit', s) + '<div class="kv-strip">' + photo(s, 0, 'kv-s') + photo(s, 1, 'kv-s') + photo(s, 2, 'kv-s') + photo(s, 3, 'kv-s') + '</div>' +
+    '<div class="kv-band"></div><div class="kv-tx4">' + top(s) + diamond + titleHtml(s, 1200, 400) + '</div>' + pill(s, 'kv-p5') +
+    '<div class="kv-tail kv-tail5">' + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const polaroid = make('kv-polaroid', 'Hatıra fotoğrafları', (s) =>
+    root('polaroid', s) + '<div class="kv-tx6">' + top(s) + titleHtml(s, 1150, 300) + '</div>' +
+    [0, 1, 2, 3].map((i) => '<div class="kv-card kv-c' + i + '">' + photo(s, i, 'kv-cp') + '</div>').join('') +
+    pill(s, 'kv-p6') + '<div class="kv-tail kv-tail6">' + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const bolme = make('kv-bolme', 'İki sütun (solda fotoğraflar)', (s) =>
+    root('bolme', s) + photo(s, 0, 'kv-b0') + photo(s, 1, 'kv-b1') + photo(s, 2, 'kv-b2') +
+    '<div class="kv-col">' + top(s) + diamond + titleHtml(s, 640, 340) + '<div class="kv-pill kv-p7"><span>' + dateText(s) + '</span>' + (s.timeColon ? '<b>' + e(s.timeColon) + '</b>' : '') + '</div>' +
+    photo(s, 3, 'kv-b3') + tail(s) + '</div>' + foot(s) + '</div>');
+
+  const all = [klasik, ustte, mozaik, serit, polaroid, bolme];
+  if (isNode) module.exports = { klasik, ustte, mozaik, serit, polaroid, bolme, all };
   else all.forEach((t) => window.Poster.templates.push(t));
 })();
