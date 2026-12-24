@@ -5,6 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const T = require('../js/theme.js');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let failures = 0;
@@ -24,6 +25,7 @@ async function run(label, url) {
     otherDialogs.push(d.message()); return d.dismiss();
   });
   await p.goto(url);
+  await unfold(p);
   await p.waitForSelector('#themeCards .theme-card');
   const style = () => p.getAttribute('#scaler .poster', 'style');
   check(label + ': ≥8 preset cards', (await p.locator('#themeCards .theme-card').count()) >= 8);
@@ -74,7 +76,7 @@ async function run(label, url) {
   check(label + ': the same name updates in place (still 2)', (await p.locator('#savedThemes li').count()) === 2);
   await p.click('#savedThemes li:nth-child(2) [data-del-theme]');
   check(label + ': extra theme removed again', (await p.locator('#savedThemes li').count()) === 1);
-  await p.reload(); await p.waitForSelector('#themeCards .theme-card');
+  await p.reload(); await unfold(p); await p.waitForSelector('#themeCards .theme-card');
   check(label + ': saved theme survives a reload', (await p.textContent('#savedThemes')).includes('Cuma'));
 
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#themeExport')]);

@@ -1,10 +1,12 @@
 // Hicri tarih, tarih aralığı ve QR: arayüzden poster önizlemesine. Sunucu: python3 -m http.server 8765
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 1800 } });
 const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
 let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + (x || ''))); if (!ok) bad++; };
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
+await unfold(p);
 const poster = () => p.evaluate(() => document.querySelector('#scaler .poster')?.innerText || '');
 await p.click('.tpl-card[data-id="siluet-serit"]');
 check('no hijri by default', (await p.locator('#scaler .hj').count()) === 0);

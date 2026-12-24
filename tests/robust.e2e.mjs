@@ -1,6 +1,7 @@
 // Bozuk kayıtlı veri ve geçersiz form önizlemeyi çökertmez. Sunucu: python3 -m http.server 8765
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const b = await chromium.launch();
 let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + (x || ''))); if (!ok) bad++; };
 const cases = [
@@ -25,6 +26,7 @@ const p = await b.newPage({ viewport: { width: 1300, height: 1800 } }); const er
 p.on('pageerror', (e) => errs.push(String(e)));
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
 await p.click('.type-btn:has-text("Ekstra etkinlik")'); // başlık boş: geçersiz
+await unfold(p, ['#identCard']);
 await p.click('[data-tes="kadin"]');
 check('identity applies while the form is invalid', (await p.locator('#scaler .lockup').count()) === 1 && errs.length === 0, errs.join('|'));
 await p.fill('[data-key="dateEnd"]', '2020-01-01');

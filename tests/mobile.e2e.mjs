@@ -5,7 +5,7 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(500);
 ok(await p.locator('#mbar').isVisible(), 'alt çubuk görünür');
-for (const [tab, el] of [['tur', '.type-btn'], ['bilgi', '#date'], ['tasarim', '.tpl-card'], ['renk', '.theme-card'], ['ayet', '#search'], ['tasarim', '#hq']]) {
+for (const [tab, el] of [['tur', '.type-btn'], ['bilgi', '#date'], ['tasarim', '.tpl-card'], ['renk', '.theme-card'], ['ayet', '#search']]) {
   await p.click('.tabs [data-tab="' + tab + '"]');
   ok(await p.locator(el).first().isVisible() && await p.locator('#preview').isVisible(), 'sekme ' + tab + ': ' + el + ' ve poster görünür');
 }
@@ -15,6 +15,9 @@ ok(await p.locator('#preview').isVisible(), 'önizleme görünür');
 await p.click('#closePrev'); await p.waitForTimeout(200);
 ok(await p.locator('.side.open').count() === 0, 'önizleme kapandı');
 await p.click('.tabs [data-tab="tur"]');
+ok(!(await p.locator('#hq').isVisible()), 'boyut ve kalite seçenekleri kapalı başlar');
+await p.click('#dlOptions > summary');
+ok(await p.locator('#hq').isVisible(), 'baskı kalitesi seçeneklerde');
 ok(await p.locator('#fmtBar .fmt-note').isVisible(), 'kapalı boyutların nedeni düğmelerin yanında görünür');
 const dl = p.waitForEvent('download', { timeout: 20000 });
 await p.click('#mDl'); const d = await dl; ok(/\.png$/.test(d.suggestedFilename()), 'png indi');

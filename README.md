@@ -19,7 +19,9 @@ ICMG Enfield Eğitim Merkezi için geliştirildi.
 2. **Tasarım:** küçük önizlemelerden birini seçin. Sağdaki büyük önizleme anında değişir.
 3. **Ayet / hadis:** en fazla 2 tane seçin (arama kutusu ve Ayet/Hadis filtresi var).
 4. **Özel konuk** tasarımında: konuğun adını yazın, fotoğrafını yükleyin.
-5. **PNG olarak indir.** Baskı için "2× baskı kalitesi" kutusunu işaretleyin.
+5. **PNG olarak indir.** Boyut (A4, Instagram, Story) ve baskı için "2× baskı kalitesi", düğmenin yanındaki boyut seçeneklerinde.
+
+Seyrek kullanılan ayarlar (Görünüm, Kimlik ve alt bilgi, Adres ve tarih) ile Hazır programlar kapalı başlar; başlığına dokununca açılır.
 
 Kendi ayet/hadisinizi "Kendi ayet/hadisini ekle" bölümünden ekleyebilirsiniz (bu tarayıcıda saklanır).
 
@@ -115,7 +117,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 - Metin çoksa yazılar kademeli küçülür; yine de sığmazsa önizleme altında uyarı çıkar.
 
 ## Çıktı boyutları
-Önizlemenin altındaki düğmelerle A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).
+"Boyut ve kalite" (telefonda "Boyut") seçeneklerinden A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).
 
 ## Fotoğraflı davet (kahvaltı, ikram…)
 

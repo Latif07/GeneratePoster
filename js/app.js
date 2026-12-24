@@ -162,11 +162,22 @@
     // pictures inside a hidden tab have no width: draw and fit them again now that they are visible
     fitTypeArt(); syncTypeBar(); renderAll();
   }
-  // On phones the download bar replaces the desktop dock, so its options move into the Tasarım tab
+  // On phones the download bar replaces the desktop dock, so the output options move into it
   function placeOutputOptions() {
-    const hqLabel = $('#hq').closest('label'), reset = $('#resetPoster');
-    if (phone.matches) $('#outCard').append(hqLabel, reset);
-    else { $('.actions').prepend(hqLabel); $('.actions').append(reset); }
+    $(phone.matches ? '#mbar' : '.dock').append($('#dlOptions'));
+  }
+  // Phones give the look its own tab, so it is always open there; on desktop it starts folded
+  function placeThemeCard() {
+    $('#themeCard').open = phone.matches || !$('#themeWarn').hidden;
+  }
+  const SHORT_FMT = { a4: 'A4', ig: '4:5', story: '9:16' };
+  // What each folded section currently holds, so it need not be opened just to check
+  function renderSummaries() {
+    const preset = TH.PRESETS.find((p) => p.id === theme.id);
+    $('#themeSum').textContent = preset ? preset.name : (theme.id.startsWith('k-') && theme.name) || 'Özel';
+    $('#identSum').textContent = ident.sube;
+    $('#addressSum').textContent = $('#address').value;
+    $('#dlSum').textContent = SHORT_FMT[effFormat(P.getTemplate(tplId))] + ($('#hq').checked ? ' · 2×' : '');
   }
 
   function renderAll() {
@@ -190,6 +201,7 @@
     $('.tabs [data-tab="ayet"]').disabled = typeId !== 'sabah';
     $('#bgBox').hidden = !t.bgPhoto;
     renderThemeState();
+    renderSummaries();
     const prev = $('#preview');
     prev.classList.toggle('dim', !r.ok);
     const size = curSize(t);
@@ -218,7 +230,6 @@
   function drawFormats(t) {
     const cur = effFormat(t);
     $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Instagram ve Story yalnızca hazır programlarda.</p>');
-    $('#fmtHint').hidden = !!t.formats;
   }
 
   function buildCards() {
@@ -240,7 +251,10 @@
     };
     const rail = (list) => '<div class="type-rail">' + list.map(tile).join('') + '</div>';
     const programs = TY.TYPES.filter((t) => t.group === 'program');
-    $('#typeBar').innerHTML = rail(TY.TYPES.filter((t) => t.group !== 'program')) + (programs.length ? '<p class="type-group">Hazır programlar</p>' + rail(programs) : '');
+    $('#typeBar').innerHTML = rail(TY.TYPES.filter((t) => t.group !== 'program')) + (programs.length ? '<details class="programs"><summary class="type-group">Hazır programlar (' + programs.length + ')</summary>' + rail(programs) + '</details>' : '');
+    const more = $('#typeBar .programs');
+    // pictures in a closed section have no width: fit them when it opens
+    if (more) more.addEventListener('toggle', () => { if (more.open) { fitTypeArt(); syncTypeBar(); } });
     fitTypeArt();
     syncTypeBar();
   }
@@ -250,6 +264,7 @@
       const on = b.dataset.type === typeId;
       b.setAttribute('aria-pressed', String(on));
       b.parentElement.classList.toggle('on', on);
+      if (on && b.closest('details')) b.closest('details').open = true;
       // keep the chosen picture visible inside its rail without scrolling the page
       if (on) { const rail = b.closest('.type-rail'), tl = b.parentElement; rail.scrollLeft = tl.offsetLeft - (rail.clientWidth - tl.offsetWidth) / 2; }
     });
@@ -342,6 +357,7 @@
     document.querySelectorAll('.theme-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === theme.id)));
     const warns = TH.checkReadable(theme);
     const w = $('#themeWarn');
+    if (warns.length && w.hidden) $('#themeCard').open = true;   // a new warning must be seen
     w.hidden = !warns.length;
     w.innerHTML = warns.length ? '<li>Yazı bazı yerlerde zor okunabilir:</li>' + warns.map((m) => '<li>' + esc(m) + '</li>').join('') : '';
   }
@@ -487,11 +503,15 @@
     if (typeof saved.guestName === 'string') $('#guestName').value = saved.guestName.slice(0, 80);
     if (Array.isArray(saved.selected)) { const ok = new Set(allContent().map((x) => x.id)); selected = saved.selected.filter((id) => ok.has(id)); }
     placeOutputOptions();
+    placeThemeCard();
     buildTypeBar();
     buildIdent();
     $('#hijri').checked = showHijri;
     $('#hijri').addEventListener('change', () => { showHijri = $('#hijri').checked; store.set('poster.hijri', showHijri); renderAll(); });
     $('#resetPoster').addEventListener('click', resetPoster);
+    $('#hq').addEventListener('change', renderSummaries);
+    // the options take room from the poster, so fit it again
+    $('#dlOptions').addEventListener('toggle', renderAll);
     $('#fmtBar').addEventListener('click', (e) => { const b = e.target.closest('[data-fmt]'); if (!b || b.disabled) return; format = b.dataset.fmt; store.set('poster.format', format); renderAll(); });
     buildCards();
     renderEventForm();
@@ -582,7 +602,7 @@
     });
     window.addEventListener('resize', () => { fitTypeArt(); renderAll(); });
     document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
-    phone.addEventListener('change', () => { placeOutputOptions(); fitTypeArt(); renderAll(); });
+    phone.addEventListener('change', () => { placeOutputOptions(); placeThemeCard(); fitTypeArt(); renderAll(); });
     restorePhotos();
 
     const setPrev = (on) => { document.querySelector('.side').classList.toggle('open', on); document.body.classList.toggle('prev-open', on); if (on) window.scrollTo(0, 0); renderAll(); };
