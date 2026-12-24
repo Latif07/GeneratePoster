@@ -20,7 +20,7 @@ async function run(label, url) {
   const dl = async (tag) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 30000 }), p.click('#download')]); const f = path.join(root, '.superpowers', 'kf-' + label + '-' + tag + '.png'); await d.saveAs(f); return { name: d.suggestedFilename(), f }; };
 
   await p.click('.type-btn[data-type="konferans"]');
-  check(label + ': konferans button, form and three layouts', (await p.locator('.type-btn').count()) >= 6 && await p.isVisible('#eventCard') && (await p.locator('.tpl-card[data-id^="kf-"]').count()) === 3 && !(await p.isVisible('#dateTimeCard')));
+  check(label + ': konferans button, form and five layouts', (await p.locator('.type-btn').count()) >= 6 && await p.isVisible('#eventCard') && (await p.locator('.tpl-card[data-id^="kf-"]').evaluateAll((l) => l.map((e) => e.dataset.id).sort().join())) === 'kf-buyuk,kf-edit,kf-kart,kf-sade,kf-sahne' && !(await p.isVisible('#dateTimeCard')));
   check(label + ': fields incl. photo and logo inputs, no place input', await p.isVisible('#ev-title') && await p.isVisible('#ev-speakerName') && (await p.locator('#evf-speakerPhoto').count()) === 1 && (await p.locator('#evf-partnerLogo').count()) === 1 && (await p.locator('#evSlots [data-f="place"]').count()) === 0 && await p.isVisible('#ev-qrUrl') && await p.isVisible('#ev-badge'));
   check(label + ': time row label hints at the day', ((await p.getAttribute('#evSlots [data-f="label"]', 'placeholder')) || '').includes('Gün'));
 
