@@ -13,21 +13,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Unit tests and tests/*.e2e.mjs with merged coverage. tests/golden.mjs (pixel comparison) stays a
+      # local check: the runner draws fonts differently from the machine that made the reference images.
       - run: npm test
-      - name: Playwright kur
-        run: |
-          npm install --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium
-      - name: Tarayıcı testleri
-        run: |
-          mkdir -p .superpowers
-          python3 -m http.server 8765 > /dev/null 2>&1 &
-          curl --retry 10 --retry-connrefused -sf -o /dev/null http://localhost:8765/index.html
-          failed=0
-          for f in tests/e2e.mjs tests/*.e2e.mjs; do
-            echo "== $f"
-            node "$f" || failed=1
-          done
-          # tests/golden.mjs (pixel comparison) stays a local check: the runner draws fonts differently
-          # from the machine that made the reference images, so all 15 cases differ here.
-          exit $failed

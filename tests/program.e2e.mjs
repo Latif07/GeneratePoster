@@ -10,7 +10,7 @@ const txt = () => p.evaluate(() => document.querySelector('#scaler .poster')?.in
 check('program group heading and 23 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 23);
 for (const [label, tpl] of [['Eğitime kayıt', 'pg-kart'], ['Gençlik kampı', 'pg-kart'], ['Hayırlı gece', 'pg-serit'], ['Kapanış programı', 'pg-kart']]) {
   await p.click('.type-btn:has-text("' + label + '")');
-  check(label + ': two layouts offered', (await p.locator('.tpl-card').count()) === 2);
+  check(label + ': four layouts offered', (await p.locator('.tpl-card').evaluateAll((l) => l.map((e) => e.dataset.id).sort().join())) === 'pg-kart,pg-koyu,pg-modern,pg-serit');
   await p.click('.tpl-card[data-id="' + tpl + '"]');
   check(label + ': poster renders with banner', (await p.locator('#scaler .tpl-pg .footer-strip').count()) === 1 && (await p.locator('#errors:not([hidden])').count()) === 0, await txt());
 }
