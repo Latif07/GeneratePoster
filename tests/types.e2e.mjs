@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let failures = 0;
 const check = (name, ok, extra) => { console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  ' + (extra || ''))); if (!ok) failures++; };
@@ -14,7 +15,7 @@ async function run(label, url) {
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 1000 } });
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
-  await p.goto(url); await p.waitForSelector('.type-btn');
+  await p.goto(url); await unfold(p);
   const dl = async (tag) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 30000 }), p.click('#download')]); const f = path.join(root, '.superpowers', 'ty-' + label + '-' + tag + '.png'); await d.saveAs(f); return { name: d.suggestedFilename(), f }; };
   const row = (n) => '#evSlots .slot-row:nth-child(' + n + ')';
   const poster = () => p.locator('#scaler .poster');
@@ -86,7 +87,7 @@ async function run(label, url) {
     const vis = [...document.querySelectorAll('.controls .card:not([hidden]) > h2 > .n')];
     return { n: vis.length, inc: vis.every((e) => getComputedStyle(e, '::before').counterIncrement.startsWith('step')), hiddenCards: document.querySelectorAll('.controls .card[hidden]').length };
   });
-  check(label + ': visible cards use the step counter (7 in sabah, hidden ones are skipped)', num.n === 7 && num.inc && num.hiddenCards >= 1, JSON.stringify(num));
+  check(label + ': visible cards use the step counter (4 in sabah, hidden ones are skipped)', num.n === 4 && num.inc && num.hiddenCards >= 1, JSON.stringify(num));
 
   await p.click('.type-btn[data-type="kermes"]');
   await p.reload(); await p.waitForSelector('.type-btn');

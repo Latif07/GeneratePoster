@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let failures = 0;
 const check = (name, ok, extra) => { console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  ' + (extra || ''))); if (!ok) failures++; };
@@ -36,6 +37,7 @@ async function run(label, url) {
   check(label + ': size 1414x2000', pngSize(a.file) === '1414x2000', pngSize(a.file));
   check(label + ': unverified text asks for confirmation', confirms.length === 1, String(confirms.length));
 
+  await unfold(p, ['#dlOptions']);
   await p.check('#hq');
   const h = await dl();
   check(label + ': 2x size 2828x4000', pngSize(h.file) === '2828x4000', pngSize(h.file));

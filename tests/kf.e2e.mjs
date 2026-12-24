@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let failures = 0;
 const check = (name, ok, extra) => { console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  ' + (extra || ''))); if (!ok) failures++; };
@@ -15,7 +16,7 @@ async function run(label, url) {
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 1000 } });
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
-  await p.goto(url); await p.waitForSelector('.type-btn');
+  await p.goto(url); await unfold(p);
   const poster = () => p.locator('#scaler .poster');
   const dl = async (tag) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 30000 }), p.click('#download')]); const f = path.join(root, '.superpowers', 'kf-' + label + '-' + tag + '.png'); await d.saveAs(f); return { name: d.suggestedFilename(), f }; };
 

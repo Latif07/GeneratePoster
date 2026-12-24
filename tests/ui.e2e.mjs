@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const URL_APP = 'http://localhost:8765/index.html';
 let browser;
 const contexts = [];
@@ -22,7 +23,7 @@ async function open({ setup, ...options } = {}) {
   page.on('pageerror', (e) => page.errors.push(e.message));
   await setup?.(page);
   await page.goto(URL_APP);
-  await page.waitForSelector('.type-btn');
+  await unfold(page);
   return page;
 }
 
@@ -255,9 +256,9 @@ test('phone: tabs, full-screen preview, bottom download button and rotation', as
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#mDl')]);
   assert.match(download.suggestedFilename(), /^sabah-namazi-\d{4}-\d\d-\d\d\.png$/);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.waitForFunction(() => document.querySelector('#hq').closest('.actions'));
+  await page.waitForFunction(() => document.querySelector('#hq').closest('.dock'));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForFunction(() => document.querySelector('#hq').closest('#outCard'));
+  await page.waitForFunction(() => document.querySelector('#hq').closest('#mbar'));
   assert.deepEqual(page.errors, []);
 });
 

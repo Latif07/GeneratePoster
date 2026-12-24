@@ -1,6 +1,7 @@
 // Picked photos and logos survive a reload, stay on this device and can be removed. Server: python3 -m http.server 8765
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+import { unfold } from './helpers/unfold.mjs';
 const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 1300, height: 1800 } });
 const outside = [];
 await c.route((u) => u.protocol.startsWith('http') && u.hostname !== 'localhost', (r) => { outside.push(r.request().url()); r.abort(); });
@@ -8,11 +9,11 @@ const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push
 const sent = []; p.on('request', (r) => { if (r.method() !== 'GET') sent.push(r.url()); });
 let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + (x || ''))); if (!ok) bad++; };
 const ready = () => p.evaluate(() => document.fonts.ready);
-const reload = async () => { await p.reload(); await ready(); };
+const reload = async () => { await p.reload(); await ready(); await unfold(p); };
 const shown = (sel) => p.waitForSelector(sel, { state: 'attached', timeout: 5000 }).then(() => true, () => false);
 const stored = () => p.evaluate(async () => Object.keys(await Poster.photoStore.createStore(indexedDB).all()).sort().join());
 const settle = (keys) => p.waitForFunction(async (k) => Object.keys(await Poster.photoStore.createStore(indexedDB).all()).sort().join() === k, keys, { timeout: 5000 }).then(() => true, () => false);
-await p.goto('http://localhost:8765/index.html'); await ready();
+await p.goto('http://localhost:8765/index.html'); await ready(); await unfold(p);
 const png = await p.evaluate(() => { const x = document.createElement('canvas'); x.width = x.height = 80; x.getContext('2d').fillRect(10, 10, 60, 60); return x.toDataURL().split(',')[1]; });
 const file = { name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
 

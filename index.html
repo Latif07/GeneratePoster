@@ -46,57 +46,6 @@
       <div id="cards" class="cards"></div>
     </div>
 
-    <div class="card" id="themeCard" data-tab="renk">
-      <h2><span class="n"></span> Görünüm</h2>
-      <div id="themeCards" class="theme-cards"></div>
-      <p id="themeWarn" class="errors" aria-live="polite" hidden></p>
-      <div class="row gen">
-        <button id="genSimilar" type="button" class="btn ghost">Benzerini üret</button>
-        <button id="genRandom" type="button" class="btn ghost">Şaşırt beni</button>
-        <button id="themeReset" type="button" class="btn ghost">Varsayılana dön</button>
-      </div>
-      <details id="editBox" class="custom">
-        <summary>Görünümü düzenle</summary>
-        <div class="colors">
-          <label>Zemin<input type="color" data-role="bg"></label>
-          <label>Ana renk<input type="color" data-role="primary"></label>
-          <label>Vurgu<input type="color" data-role="accent"></label>
-          <label>Bakır<input type="color" data-role="bronze"></label>
-          <label>Yazı<input type="color" data-role="ink"></label>
-          <label>Kum<input type="color" data-role="sand"></label>
-        </div>
-        <div class="row">
-          <label>Başlık yazısı<select data-font="display"></select></label>
-          <label>Metin yazısı<select data-font="body"></select></label>
-        </div>
-        <div class="row">
-          <label>El yazısı<select data-font="script"></select></label>
-          <label>Arapça yazı<select data-font="arabic"></select></label>
-        </div>
-        <div class="row">
-          <label>Desen<select id="pattern"><option value="star">Yıldız deseni</option><option value="none">Desen yok</option></select></label>
-          <label>Metin boyutu<input id="textScale" type="range" min="90" max="105" step="1" value="100"></label>
-        </div>
-        <div id="bgBox" hidden>
-          <label>Arka plan fotoğrafı<input id="bgPhoto" type="file" accept="image/*"></label>
-          <label>Koyulaştırma<input id="bgDim" type="range" min="35" max="80" step="1" value="50"></label>
-          <button id="bgClear" type="button" class="btn ghost">Fotoğrafı kaldır</button>
-          <p id="bgMsg" class="note" hidden></p>
-          <p class="note">Fotoğraf yalnız bu cihazda saklanır (tasarıma dahil değildir), hiçbir yere gönderilmez.</p>
-        </div>
-      </details>
-      <div class="row save-row">
-        <input id="themeName" type="text" maxlength="30" placeholder="Bu görünüme bir ad verin" autocomplete="off">
-        <button id="themeSave" type="button" class="btn ghost">Kaydet</button>
-      </div>
-      <p id="themeMsg" class="note" hidden></p>
-      <ul id="savedThemes" class="saved"></ul>
-      <div class="row">
-        <button id="themeExport" type="button" class="btn ghost">Dışa aktar (.json)</button>
-        <label class="btn ghost filebtn">İçe aktar<input id="themeImport" type="file" accept=".json,application/json" hidden></label>
-      </div>
-    </div>
-
     <div class="card" id="itemsCard" data-tab="ayet">
       <h2><span class="n"></span> Ayet / hadis seç <small id="selCount">0/1</small></h2>
       <p class="note" id="selHint"></p>
@@ -126,26 +75,85 @@
       <p class="note">Fotoğraf yalnız bu cihazda saklanır, hiçbir yere gönderilmez.</p>
     </div>
 
-    <div class="card" id="identCard" data-tab="bilgi">
-      <h2><span class="n"></span> Kimlik ve alt bilgi</h2>
-      <p class="note">Poster altındaki bandın logosu ve yazıları. Varsayılan: Enfield Şubesi.</p>
-      <label>Şube adı (örn. Enfield, Edmonton)<input id="identSube" type="text" maxlength="24"></label>
-      <div id="tesList" class="chips" role="group" aria-label="Teşkilat"></div>
-      <div id="birimList" class="chips" role="group" aria-label="Birim"></div>
-      <label>Birim (başka ise yazın)<input id="birimOzel" type="text" maxlength="30" placeholder="Örn. Hafızlık"></label>
-      <label>Web sitesi<input id="identWeb" type="text" maxlength="40"></label>
-      <label>Sosyal medya<input id="identSocial" type="text" maxlength="40" placeholder="@kullaniciadi"></label>
-      <label>E-posta<input id="identEmail" type="text" maxlength="40" placeholder="info@..."></label>
-      <button id="identReset" class="btn ghost" type="button">Varsayılana döndür</button>
-    </div>
+    <p class="card group-title" data-tab="bilgi">Diğer ayarlar</p>
+    <details class="card fold" id="themeCard" data-tab="renk">
+      <summary><h2>Görünüm</h2><span class="sum" id="themeSum"></span></summary>
+      <div class="fold-body">
+        <div id="themeCards" class="theme-cards"></div>
+        <p id="themeWarn" class="errors" aria-live="polite" hidden></p>
+        <div class="row gen">
+          <button id="genSimilar" type="button" class="btn ghost">Benzerini üret</button>
+          <button id="genRandom" type="button" class="btn ghost">Şaşırt beni</button>
+          <button id="themeReset" type="button" class="btn ghost">Varsayılana dön</button>
+        </div>
+        <details id="editBox" class="custom">
+          <summary>Görünümü düzenle</summary>
+          <div class="colors">
+            <label>Zemin<input type="color" data-role="bg"></label>
+            <label>Ana renk<input type="color" data-role="primary"></label>
+            <label>Vurgu<input type="color" data-role="accent"></label>
+            <label>Bakır<input type="color" data-role="bronze"></label>
+            <label>Yazı<input type="color" data-role="ink"></label>
+            <label>Kum<input type="color" data-role="sand"></label>
+          </div>
+          <div class="row">
+            <label>Başlık yazısı<select data-font="display"></select></label>
+            <label>Metin yazısı<select data-font="body"></select></label>
+          </div>
+          <div class="row">
+            <label>El yazısı<select data-font="script"></select></label>
+            <label>Arapça yazı<select data-font="arabic"></select></label>
+          </div>
+          <div class="row">
+            <label>Desen<select id="pattern"><option value="star">Yıldız deseni</option><option value="none">Desen yok</option></select></label>
+            <label>Metin boyutu<input id="textScale" type="range" min="90" max="105" step="1" value="100"></label>
+          </div>
+          <div id="bgBox" hidden>
+            <label>Arka plan fotoğrafı<input id="bgPhoto" type="file" accept="image/*"></label>
+            <label>Koyulaştırma<input id="bgDim" type="range" min="35" max="80" step="1" value="50"></label>
+            <button id="bgClear" type="button" class="btn ghost">Fotoğrafı kaldır</button>
+            <p id="bgMsg" class="note" hidden></p>
+            <p class="note">Fotoğraf yalnız bu cihazda saklanır (tasarıma dahil değildir), hiçbir yere gönderilmez.</p>
+          </div>
+        </details>
+        <div class="row save-row">
+          <input id="themeName" type="text" maxlength="30" placeholder="Bu görünüme bir ad verin" autocomplete="off">
+          <button id="themeSave" type="button" class="btn ghost">Kaydet</button>
+        </div>
+        <p id="themeMsg" class="note" hidden></p>
+        <ul id="savedThemes" class="saved"></ul>
+        <div class="row">
+          <button id="themeExport" type="button" class="btn ghost">Dışa aktar (.json)</button>
+          <label class="btn ghost filebtn">İçe aktar<input id="themeImport" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+    </details>
 
-    <div class="card" id="addressCard" data-tab="bilgi">
-      <h2><span class="n"></span> Adres ve tarih</h2>
-      <label class="check"><input id="hijri" type="checkbox"> Hicri tarihi de göster <span class="note">(tarih gösteren düzenlerde)</span></label>
-      <div id="subeList" class="chips" role="group" aria-label="Şube"></div>
-      <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
-    </div>
-    <div class="card out-card" id="outCard" data-tab="tasarim"><p id="fmtHint" class="note fmt-note" hidden>Bu düzen yalnızca A4 çıktı verir. Instagram ve Story için hazır programlardan birini seçin.</p></div>
+    <details class="card fold" id="identCard" data-tab="bilgi">
+      <summary><h2>Kimlik ve alt bilgi</h2><span class="sum" id="identSum"></span></summary>
+      <div class="fold-body">
+        <p class="note">Poster altındaki bandın logosu ve yazıları. Varsayılan: Enfield Şubesi.</p>
+        <label>Şube adı (örn. Enfield, Edmonton)<input id="identSube" type="text" maxlength="24"></label>
+        <div id="tesList" class="chips" role="group" aria-label="Teşkilat"></div>
+        <div id="birimList" class="chips" role="group" aria-label="Birim"></div>
+        <label>Birim (başka ise yazın)<input id="birimOzel" type="text" maxlength="30" placeholder="Örn. Hafızlık"></label>
+        <label>Web sitesi<input id="identWeb" type="text" maxlength="40"></label>
+        <label>Sosyal medya<input id="identSocial" type="text" maxlength="40" placeholder="@kullaniciadi"></label>
+        <label>E-posta<input id="identEmail" type="text" maxlength="40" placeholder="info@..."></label>
+        <button id="identReset" class="btn ghost" type="button">Varsayılana döndür</button>
+      </div>
+    </details>
+
+    <details class="card fold" id="addressCard" data-tab="bilgi">
+      <summary><h2>Adres ve tarih</h2><span class="sum" id="addressSum"></span></summary>
+      <div class="fold-body">
+        <label class="check"><input id="hijri" type="checkbox"> Hicri tarihi de göster <span class="note">(tarih gösteren düzenlerde)</span></label>
+        <div id="subeList" class="chips" role="group" aria-label="Şube"></div>
+        <label>Poster altındaki adres<input id="address" type="text" value="197–205 High Street, Ponders End, EN3 4DZ"></label>
+      </div>
+    </details>
+
+    <div class="card reset-card" data-tab="bilgi"><button id="resetPoster" class="btn ghost" type="button">Bu posteri sıfırla</button></div>
     </div>
   </section>
 
@@ -158,12 +166,16 @@
       <button id="mPrev" class="zoom" type="button" aria-label="Posteri büyüt" title="Büyüt">⤢</button>
       </div>
       <div class="card dock">
-      <div id="fmtBar" class="chips" role="group" aria-label="Çıktı boyutu"></div>
       <div class="actions">
-        <label class="check"><input id="hq" type="checkbox"> 2× baskı kalitesi (büyük dosya)</label>
         <button id="download" class="btn" type="button">PNG olarak indir</button>
-        <button id="resetPoster" class="btn ghost" type="button">Bu posteri sıfırla</button>
       </div>
+      <details id="dlOptions" class="dl-options">
+        <summary><span class="opt-label">Boyut<span class="opt-more"> ve kalite</span></span> <b id="dlSum">A4</b></summary>
+        <div class="dl-body">
+          <div id="fmtBar" class="chips" role="group" aria-label="Çıktı boyutu"></div>
+          <label class="check"><input id="hq" type="checkbox"> 2× baskı kalitesi (büyük dosya)</label>
+        </div>
+      </details>
       </div>
     </div>
   </section>
