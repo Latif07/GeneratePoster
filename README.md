@@ -30,7 +30,7 @@ Tasarım (düzen) ile görünüm (renk, yazı tipi, desen) ayrıdır: 5 düzen �
 - **Görünümü düzenle:** 6 ana renk, 4 yazı tipi, desen, metin boyutu (%90–105). Yazı okunmaz hale gelirse uyarı çıkar (indirme yine de yapılır).
 - **Kaydet:** bu tarayıcıda en fazla 30 görünüm saklanır. **Dışa aktar / İçe aktar (.json)** ile başka cihaza veya gönüllüye taşıyın.
 - **Kalıcı hazır görünüm eklemek:** dışa aktarılan `.json` dosyasındaki tema nesnesini `js/theme.js` içindeki `PRESETS` listesine ekleyin.
-- **Arka plan fotoğrafı** yalnızca "Sade" ve "Ayetli" tasarımlarda kullanılır, kaydedilmez (sayfayı yenileyince yeniden yüklenir); koyu fotoğrafta koyulaştırma otomatik artar.
+- **Arka plan fotoğrafı** yalnızca "Sade" ve "Ayetli" tasarımlarda kullanılır, yalnız bu cihazda saklanır (görünüm dosyasına girmez); koyu fotoğrafta koyulaştırma otomatik artar.
 - Logolu alt şeritler her görünümde beyaz kalır (logolar marka dosyasıdır).
 
 ## Poster türleri
@@ -47,7 +47,7 @@ Sayfanın üstünden poster türünü seçin: **Sabah namazı**, **Bayram namaz�
 Poster türü **Konferans**, konuşmacılı programlar içindir (referans: Konferans afişi).
 - **Alanlar:** seri adı, etiket ("KONFERANS"), başlık (zorunlu), vurgulu alt başlık, açıklama satırı, konuşmacı (etiket, unvan, ad, not, **fotoğraf**), tarih, saat (en çok 2 satır, aralık olabilir), mekân ve adres, **QR kod** (link yazın, çevrimdışı üretilir ve taranabilirliği test edilmiştir; not metni değiştirilebilir), rozet (örn. ÜCRETSİZ), isteğe bağlı **ek kurum logosu** (şeffaf PNG en iyisi).
 - **3 tasarım:** Büyük konuşmacı, Fotoğraf ve kartlar, Başlık odaklı (arka plan fotoğrafı destekler). Görünüm (renkler, yazı tipleri, düzenleyici) hepsinde çalışır; QR her zaman siyah-beyaz kalır.
-- Fotoğraf ve logo **oturumluktur**: sayfayı yenileyince yeniden yüklenir; yazılar ise saklanır. Fotoğraf 1200 px, logo 600 px'e küçültülür.
+- Fotoğraf ve logo da yazılar gibi **yalnız bu cihazda** saklanır (aşağıda "Kalıcılık"). Fotoğraf 1200 px, logo 600 px'e küçültülür.
 - Sınırlar: başlık 60, alt başlık 40, açıklama 80, seri adı 50, etiket 20, mekân 60, adres 80, QR bağlantısı 200, QR notu 40, rozet 24, unvan 24, ad 40, konuşmacı notu 60 karakter. İçerik çoksa yazılar otomatik küçülür.
 - Dosya adı: `konferans-2026-10-17.png`.
 
@@ -99,8 +99,8 @@ python3 scripts/build-embedded.py # font/logo değişince
 - **QR kod:** Bayramlaşma, kermes ve ekstra etkinlikte bağlantı yazılırsa posterde QR kod ve not çıkar (konferansta zaten vardı). Bayram namazı ve sabah posterinde QR yoktur.
 
 ## Kalıcılık, sıfırlama, uyarı
-- Yazdıklarınız (etkinlik formları, sabah saati, seçili ayet/hadis, konuk adı, kimlik, hicri tarih seçeneği) tarayıcıda saklanır; sayfa yenilenince kalır. Fotoğraflar ve ek logo yalnızca açık oturumda geçerlidir.
-- "Bu posteri sıfırla" seçili türü varsayılana döndürür. Fotoğraf alanlarında yeni dosya seçmek değiştirir, "Varsayılana dön" kaldırır. Yüklenen fotoğraflar en fazla 2000 piksele küçültülür.
+- Yazdıklarınız (etkinlik formları, sabah saati, seçili ayet/hadis, konuk adı, kimlik, hicri tarih seçeneği) tarayıcıda saklanır; sayfa yenilenince kalır. Fotoğraflar, ek logo ve arka plan fotoğrafı yalnız bu cihazda (tarayıcının IndexedDB deposunda) saklanır, hiçbir yere gönderilmez; kaydedilemezse ekranda uyarı çıkar. Ortak bilgisayarda işiniz bitince kaldırın.
+- "Bu posteri sıfırla" seçili türü varsayılana döndürür. Fotoğraf alanlarında yeni dosya seçmek değiştirir, "Varsayılana dön" (konuk ve arka planda "Fotoğrafı kaldır") kaldırır; sıfırlama da o posterin fotoğraflarını siler. Yüklenen fotoğraflar en fazla 2000 piksele küçültülür.
 - İçerik alt banda binerse önizlemenin altında "Metni kısaltın" uyarısı çıkar.
 
 ## Program listesi ve Haftalık program
@@ -119,7 +119,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Fotoğraflı davet (kahvaltı, ikram…)
 
-"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). On iki düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız o oturumda tutulur.
+"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). On iki düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız bu cihazda saklanır.
 
 ## Modern düzenler
 

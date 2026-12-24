@@ -65,7 +65,8 @@ async function run(label, url) {
   await p.click('.type-btn[data-type="bayram"]'); await p.click('.type-btn[data-type="konferans"]');
   check(label + ': switching away and back keeps text and the session photo', (await p.inputValue('#ev-title')) === 'Köklerinden Kopmadan' && (await p.locator('#scaler .speaker-photo').count()) === 1);
   await p.reload(); await p.waitForSelector('.type-btn');
-  check(label + ': after a reload the text is back and the photo is gone', (await p.inputValue('#ev-title')) === 'Köklerinden Kopmadan' && (await p.locator('#scaler .speaker-photo').count()) === 0);
+  const photoBack = await p.waitForSelector('#scaler .speaker-photo', { state: 'attached', timeout: 5000 }).then(() => true, () => false);
+  check(label + ': after a reload the text and the photo are back', (await p.inputValue('#ev-title')) === 'Köklerinden Kopmadan' && photoBack && (await p.locator('#scaler .speaker-photo').count()) === 1);
 
   await p.evaluate(() => localStorage.setItem('poster.events', JSON.stringify({ konferans: { slots: 'x', title: 5, qrUrl: { a: 1 }, speakerName: [1, 2] } })));
   await p.reload(); await p.waitForSelector('.type-btn');
