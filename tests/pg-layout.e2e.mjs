@@ -25,7 +25,10 @@ await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() =>
 let fails = 0, known = 0;
 // BUG js/templates/pg-modern.js: with long texts the content of 'pg-modern' starts up to 20 px above the end of the head.
 // Reported, not fixed; every other layout problem still fails.
-const isKnown = (c, problems) => c.tpl === 'pg-modern' && problems.length === 1 && /^content top \d+ overlaps the head bottom/.test(problems[0]);
+const isKnown = (c, problems) => {
+  const m = c.tpl === 'pg-modern' && problems.length === 1 && /^content top (\d+) overlaps the head bottom (\d+)$/.exec(problems[0]);
+  return !!m && m[2] - m[1] <= 20;
+};
 for (const c of cases) {
   const problems = await p.evaluate(async (c) => {
     const preset = Poster.theme.PRESETS.find((x) => x.id === c.theme);
