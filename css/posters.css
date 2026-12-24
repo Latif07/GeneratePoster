@@ -873,6 +873,12 @@
 .tpl-pg-koyu .pg-qr p { color: var(--sand); } .tpl-pg-koyu .pg-guest { color: var(--on-primary); } .tpl-pg-koyu .pg-guest span { color: var(--on-primary-soft); } .tpl-pg-koyu .pg-guest small { color: var(--sand); }
 .tpl-pg-modern.h-short .pgm-sheet { top: 500px; } .tpl-pg-modern.h-short .pg-head { margin-top: 40px; height: 420px; } .tpl-pg-modern.h-short .pg-rest { top: 545px; }
 .tpl-pg-modern.h-short .tl-l { font-size: calc(104px * var(--ts, 1)); } .tpl-pg-modern.h-short .tl-m { font-size: calc(84px * var(--ts, 1)); } .tpl-pg-modern.h-short .tl-s { font-size: calc(64px * var(--ts, 1)); }
+/* Uzun metin başlığın üstüne çıkmasın: alan panelin altına kadar uzar; 150px'lik boşluk sığan posterde yerleşimi aynı tutar,
+   sığmayanda önce bu boşluk, sonra fotoğraf alanı kısalır. */
+.tpl-pg-modern .pg-rest { bottom: 90px; }
+.tpl-pg-modern .pg-rest::after { content: ''; flex: 0 100 150px; margin-top: calc(-34px * var(--k)); }
+.tpl-pg-modern .pg-hero { min-height: calc(200px * var(--k)); }
+.tpl-pg-modern .h-single.round { width: auto; aspect-ratio: 1; }
 
 /* ---- Konferans: kf-sahne (koyu sahne) ve kf-edit (editoryal) ---- */
 .tpl-kf-sahne { background-color: var(--primary); background-image: var(--pattern); color: var(--on-primary); }
