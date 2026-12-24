@@ -36,7 +36,7 @@
     return out;
   }
   const eventValues = loadEventValues();
-  const eventAssets = {};   // oturumluk görseller (konuşmacı fotoğrafı, ek logo): tür -> {anahtar: veri URL'si}; kaydedilmez
+  const eventAssets = {};   // speaker photos and extra logos: type -> {key: data URL}; kept on this device by photoStore
   TY.TYPES.forEach((t) => { eventAssets[t.id] = {}; });
   let themeStore;
   try { themeStore = P.themeStore.createStore(window.localStorage); } catch (e) { themeStore = P.themeStore.createStore(null); }
@@ -49,7 +49,30 @@
   const curSize = (t) => (t.formats && t.formats[format]) || t.size;
   let showHijri = !!store.get('poster.hijri', false);
   let ident = P.ident.validateIdent(store.get('poster.ident', null));
-  let bgPhotoUrl = null, bgDim = 0.5;   // arka plan fotoğrafı oturumluktur, temaya kaydedilmez
+  let bgPhotoUrl = null, bgDim = 0.5;   // background photo: kept on this device by photoStore, not part of the theme
+
+  let idb = null;
+  try { idb = window.indexedDB; } catch (e) { /* blocked: photos stay in memory */ }
+  const photos = P.photoStore.createStore(idb);
+  const touched = new Set();   // slots changed since opening: a late restore must not overwrite them
+  const NOT_SAVED = 'Bu resim cihazda saklanamadı; sayfa yenilenince yeniden seçmeniz gerekir.';
+  // value null removes the picture; resolves false only when a picture could not be saved
+  const keepPhoto = (slot, value) => { touched.add(slot); return value ? photos.put(slot, value) : photos.remove(slot).then(() => true); };
+  const assetSlot = (type, key) => 'asset:' + type + ':' + key;
+  const syncGuestClear = () => { $('#guestClear').hidden = !photoUrl; };
+
+  async function restorePhotos() {
+    const saved = await photos.all();
+    Object.keys(saved).filter((slot) => !touched.has(slot)).forEach((slot) => {
+      const [kind, type, key] = slot.split(':'), url = saved[slot];
+      if (kind === 'guest') photoUrl = url;
+      else if (kind === 'bg') { bgPhotoUrl = url; bgDim = P.clampDim(store.get('poster.bgDim', 0.5)); $('#bgDim').value = String(Math.round(bgDim * 100)); }
+      else if (kind === 'asset' && typeOk(type)) eventAssets[type][key] = url;
+    });
+    document.querySelectorAll('[data-clear-asset]').forEach((b) => { b.hidden = !(eventAssets[typeId] || {})[b.dataset.clearAsset]; });
+    syncGuestClear();
+    renderAll();
+  }
 
   const allContent = () => P.content.mergeCustom(P.content.CONTENT, customItems);
   const formValues = () => ({
@@ -246,7 +269,7 @@
         const has = !!(eventAssets[typeId] || {})[f.key];
         return '<div class="file-field"><label>' + lab + '<input type="file" id="evf-' + f.key + '" data-asset="' + f.key + '" data-kind="' + f.kind + '" accept="image/*"></label>' +
           '<button type="button" class="btn ghost" data-clear-asset="' + f.key + '"' + (has ? '' : ' hidden') + '>Varsayılana dön</button><p class="note" id="evm-' + f.key + '" hidden></p>' +
-          (f.kind === 'image' ? '<p class="note">Şeffaf PNG en iyi sonucu verir. Bu oturumda geçerlidir, kaydedilmez.</p>' : '<p class="note">Fotoğraf bu oturumda geçerlidir, kaydedilmez.</p>') + '</div>';
+          (f.kind === 'image' ? '<p class="note">Şeffaf PNG en iyi sonucu verir. Yalnız bu cihazda saklanır, hiçbir yere gönderilmez.</p>' : '<p class="note">Fotoğraf yalnız bu cihazda saklanır, hiçbir yere gönderilmez.</p>') + '</div>';
       }
       if (f.kind === 'checkbox') return '<label class="check-row"><input type="checkbox" id="' + id + '" data-key="' + f.key + '"' + (v[f.key] ? ' checked' : '') + '> ' + lab + '</label>';
       if (f.kind === 'slots') {
@@ -399,11 +422,13 @@
         bgPhotoUrl = url; bgMsg('');
         bgDim = P.photo.suggestDim(await P.photo.averageLuminance(url));
         $('#bgDim').value = String(Math.round(bgDim * 100));
+        store.set('poster.bgDim', bgDim);
+        keepPhoto('bg', url).then((ok) => { if (!ok) bgMsg(NOT_SAVED); });
       } catch (err) { e.target.value = ''; bgMsg(err && /resim/.test(err.message) ? err.message : 'Bu dosya resim olarak açılamadı. JPG veya PNG deneyin.'); }
       renderAll();
     });
-    $('#bgDim').addEventListener('input', () => { bgDim = Number($('#bgDim').value) / 100; renderAll(); });
-    $('#bgClear').addEventListener('click', () => { bgPhotoUrl = null; $('#bgPhoto').value = ''; bgMsg(''); renderAll(); });
+    $('#bgDim').addEventListener('input', () => { bgDim = Number($('#bgDim').value) / 100; store.set('poster.bgDim', bgDim); renderAll(); });
+    $('#bgClear').addEventListener('click', () => { bgPhotoUrl = null; $('#bgPhoto').value = ''; bgMsg(''); keepPhoto('bg', null); renderAll(); });
   }
 
   // Kimlik ve alt bilgi kartı
@@ -443,9 +468,11 @@
     if (!window.confirm('Bu posterde yazdığınız her şey silinecek. Devam edilsin mi?')) return;
     if (typeId === 'sabah') {
       selected = []; photoUrl = null; $('#guestName').value = ''; $('#guestPhoto').value = ''; setPhotoMsg('');
+      keepPhoto('guest', null); syncGuestClear();
       $('#time').value = '06:45'; $('#date').value = F.nextSunday(new Date());
       saveForm(); renderItems();
     } else {
+      TY.getType(typeId).fields.filter((f) => f.kind === 'photo' || f.kind === 'image').forEach((f) => keepPhoto(assetSlot(typeId, f.key), null));
       eventValues[typeId] = freshValues(typeId); eventAssets[typeId] = {};
       store.set('poster.events', eventValues); renderEventForm();
     }
@@ -484,10 +511,12 @@
     evForm.addEventListener('change', async (e) => {
       const inp = e.target; if (!inp || !inp.matches || !inp.matches('input[type=file][data-asset]')) return;
       const f = inp.files && inp.files[0]; if (!f) return;
-      const key = inp.dataset.asset, kind = inp.dataset.kind, msg = $('#evm-' + key);
+      const type = typeId, key = inp.dataset.asset, kind = inp.dataset.kind, msg = $('#evm-' + key);
       try {
-        eventAssets[typeId][key] = await P.photo.downscaleImage(f, kind === 'image' ? 600 : 2000, { keepAlpha: kind === 'image' });
+        const url = await P.photo.downscaleImage(f, kind === 'image' ? 600 : 2000, { keepAlpha: kind === 'image' });
+        eventAssets[type][key] = url;
         msg.hidden = true; msg.textContent = '';
+        keepPhoto(assetSlot(type, key), url).then((ok) => { if (!ok) { msg.hidden = false; msg.textContent = NOT_SAVED; } });
       } catch (err) {
         inp.value = ''; msg.hidden = false;
         msg.textContent = err && /resim/.test(err.message) ? err.message : 'Bu dosya resim olarak açılamadı. JPG veya PNG deneyin.';
@@ -499,7 +528,7 @@
       const T = TY.getType(typeId), v = eventValues[typeId];
       if (e.target.closest('#addSlot')) { readEventForm(); if (v.slots.length < T.maxRows) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); return; }
       const clr = e.target.closest('[data-clear-asset]');
-      if (clr) { const k = clr.dataset.clearAsset; delete eventAssets[typeId][k]; const inp = $('#evf-' + k); if (inp) inp.value = ''; clr.hidden = true; renderAll(); return; }
+      if (clr) { const k = clr.dataset.clearAsset; delete eventAssets[typeId][k]; keepPhoto(assetSlot(typeId, k), null); const inp = $('#evf-' + k); if (inp) inp.value = ''; clr.hidden = true; renderAll(); return; }
       const del = e.target.closest('[data-del-slot]');
       if (del) { readEventForm(); v.slots.splice(Number(del.dataset.delSlot), 1); if (!v.slots.length) v.slots.push({ label: '', time: '', timeTo: '', place: '' }); store.set('poster.events', eventValues); renderEventForm(); renderAll(); }
     });
@@ -529,10 +558,15 @@
     });
     $('#guestPhoto').addEventListener('change', async (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
-      try { photoUrl = await P.photo.downscaleImage(f, 2000); setPhotoMsg(''); }
-      catch (err) { photoUrl = null; e.target.value = ''; setPhotoMsg(err.message); }
+      try {
+        photoUrl = await P.photo.downscaleImage(f, 2000); setPhotoMsg('');
+        keepPhoto('guest', photoUrl).then((ok) => { if (!ok) setPhotoMsg(NOT_SAVED); });
+      }
+      catch (err) { photoUrl = null; keepPhoto('guest', null); e.target.value = ''; setPhotoMsg(err.message); }
+      syncGuestClear();
       renderAll();
     });
+    $('#guestClear').addEventListener('click', () => { photoUrl = null; $('#guestPhoto').value = ''; setPhotoMsg(''); keepPhoto('guest', null); syncGuestClear(); renderAll(); });
     $('#cType').addEventListener('change', () => { $('#cArWrap').hidden = $('#cType').value !== 'ayet'; });
     $('#cAdd').addEventListener('click', () => {
       const tr = $('#cTr').value.trim(), source = $('#cSrc').value.trim(), type = $('#cType').value, ar = $('#cAr').value.trim();
@@ -549,6 +583,7 @@
     window.addEventListener('resize', () => { fitTypeArt(); renderAll(); });
     document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
     phone.addEventListener('change', () => { placeOutputOptions(); fitTypeArt(); renderAll(); });
+    restorePhotos();
 
     const setPrev = (on) => { document.querySelector('.side').classList.toggle('open', on); document.body.classList.toggle('prev-open', on); if (on) window.scrollTo(0, 0); renderAll(); };
     $('#mPrev').addEventListener('click', () => setPrev(true));
