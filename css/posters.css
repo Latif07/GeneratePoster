@@ -924,32 +924,30 @@
 .tpl-kf-edit .info .ic { width: 54px; height: 54px; color: var(--primary); } .tpl-kf-edit .info b { font-size: 38px; color: var(--ink); } .tpl-kf-edit .info span { font-size: 28px; color: var(--ink-soft); } .tpl-kf-edit .info .t { font-size: 38px; font-weight: 800; }
 .tpl-kf-edit.d1 .info b, .tpl-kf-edit.d1 .info .t { font-size: 32px; } .tpl-kf-edit.d2 .info b, .tpl-kf-edit.d2 .info .t { font-size: 27px; } .tpl-kf-edit.d2 .info span { font-size: 22px; }
 
-/* ---- Sabah buluşması (fotoğraflı): sf-foto — sade, modern, geometrik İslami desen ---- */
-.tpl-sf { background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--primary) 82%, #fff) 0%, var(--primary) 62%, color-mix(in srgb, var(--primary) 78%, #000) 100%); font-family: 'Montserrat', sans-serif; overflow: hidden; color: var(--on-primary); }
-.tpl-sf .sf-bg { position: absolute; left: 0; top: 0; width: 1500px; height: 2000px; }
-.tpl-sf .sf-merkez { position: absolute; left: 110px; top: 78px; margin: 0; display: flex; align-items: center; gap: 28px; font-weight: 700; font-size: 28px; letter-spacing: .32em; color: var(--sand); }
-.tpl-sf .sf-merkez::after { content: ''; width: 150px; height: 2px; background: var(--accent); display: block; }
-.tpl-sf .sf-title { position: absolute; left: 110px; right: 110px; top: 150px; height: 300px; margin: 0; display: flex; flex-direction: column; justify-content: center; font-family: var(--f-display); font-weight: 800; line-height: 1.1; color: var(--on-primary); text-align: left; }
-.tpl-sf .sf-title span:last-child { color: var(--sand); }
-.tpl-sf .sf-sil { position: absolute; top: 190px; width: 140px; height: 200px; opacity: .9; }
-.tpl-sf .sf-sil-l { left: 110px; } .tpl-sf .sf-sil-r { right: 110px; }
-.tpl-sf.has-sil .sf-title { padding: 0 170px; text-align: center; align-items: center; }
-.tpl-sf .sf-sub { position: absolute; left: 110px; right: 110px; top: 478px; display: flex; align-items: center; gap: 28px; font-weight: 800; font-size: 34px; letter-spacing: .2em; color: var(--sand); white-space: nowrap; }
-.tpl-sf .sf-sub::after { content: ''; flex: 1; height: 2px; background: color-mix(in srgb, var(--accent) 70%, transparent); display: block; }
-.tpl-sf .sf-photo { position: absolute; left: 110px; right: 110px; top: 570px; height: 880px; border-radius: 28px; overflow: hidden; background: var(--primary-soft); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+/* ---- Sabah buluşması (fotoğraflı): sf-foto — sabah posterleriyle aynı krem zemin, yeşil başlık, bronz detay ---- */
+.tpl-sf { background-color: var(--paper); background-image: var(--pattern); font-family: 'Montserrat', sans-serif; overflow: hidden; color: var(--ink); }
+.tpl-sf .sf-bismillah { position: absolute; left: 0; right: 0; top: 40px; margin: 0; text-align: center; font-family: var(--f-arabic); font-size: 78px; line-height: 1.3; color: var(--primary); }
+.tpl-sf .sf-merkez { position: absolute; left: 0; right: 0; top: 168px; margin: 0; text-align: center; font-weight: 800; font-size: 28px; letter-spacing: .3em; padding-left: .3em; color: var(--primary); }
+.tpl-sf .sf-title { position: absolute; left: 110px; right: 110px; top: 210px; height: 270px; margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-family: var(--f-display); font-weight: 800; line-height: 1.1; color: var(--primary); }
+.tpl-sf .sf-title span:last-child { color: var(--bronze); }
+.tpl-sf .sf-sil { position: absolute; top: 235px; width: 130px; height: 185px; }
+.tpl-sf .sf-sil g { fill: var(--primary) !important; } .tpl-sf .sf-sil path[style*="stroke"] { stroke: var(--primary) !important; }
+.tpl-sf .sf-sil-l { left: 100px; } .tpl-sf .sf-sil-r { right: 100px; }
+.tpl-sf.has-sil .sf-title { padding: 0 150px; }
+.tpl-sf .sf-sub { position: absolute; left: 0; right: 0; top: 505px; display: flex; justify-content: center; }
+.tpl-sf .sf-sub span { padding: 12px 54px; border: 3px solid var(--bronze); border-radius: 100px; font-weight: 800; font-size: 32px; letter-spacing: .16em; color: var(--primary); background: var(--paper); white-space: nowrap; }
+.tpl-sf .sf-photo { position: absolute; left: 130px; right: 130px; top: 620px; height: 880px; border-radius: 300px 300px 28px 28px; overflow: hidden; background: var(--primary-soft); box-shadow: 0 18px 40px rgba(0,0,0,.22); }
 .tpl-sf .sf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tpl-sf .sf-frame { position: absolute; left: 86px; right: 86px; top: 546px; height: 928px; border: 3px solid var(--accent); border-radius: 40px; pointer-events: none; }
+.tpl-sf .sf-frame { position: absolute; left: 110px; right: 110px; top: 600px; height: 920px; border: 3px solid var(--bronze); border-radius: 320px 320px 40px 40px; pointer-events: none; }
 .tpl-sf .sf-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--on-primary-soft); }
 .tpl-sf .sf-ph .ic { width: 160px; height: 160px; stroke-width: 1.2; }
-.tpl-sf .sf-info { position: absolute; left: 110px; right: 110px; top: 1510px; height: 230px; display: flex; gap: 24px; }
-.tpl-sf .sf-card { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 44px; border-radius: 28px; background: color-mix(in srgb, var(--on-primary) 10%, transparent); border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); }
-.tpl-sf .sf-card.t { flex: .8 1 0; background: var(--accent); border-color: var(--accent); }
-.tpl-sf .sf-card small { font-weight: 800; font-size: 24px; letter-spacing: .3em; color: var(--sand); }
-.tpl-sf .sf-card.t small { color: var(--primary); }
-.tpl-sf .sf-card b { font-family: var(--f-display); font-weight: 800; font-size: 54px; line-height: 1.1; color: var(--on-primary); font-variant-numeric: lining-nums; }
-.tpl-sf .sf-card.t b { font-size: 100px; color: var(--primary); }
-.tpl-sf .sf-card span { font-weight: 500; font-size: 30px; letter-spacing: .1em; color: var(--on-primary-soft); }
-.tpl-sf .sf-card .hj { font-size: 24px; }
+.tpl-sf .sf-bar { position: absolute; left: 0; right: 0; top: 1580px; height: 273px; background: var(--primary); border-top: 4px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 70px; }
+.tpl-sf .sf-bar .lab { font-weight: 800; font-size: 32px; letter-spacing: .28em; color: var(--sand); margin-right: -40px; }
+.tpl-sf .sf-bar .time { font-family: var(--f-display); font-weight: 800; font-size: 150px; line-height: 1; color: var(--on-primary); }
+.tpl-sf .sf-bar i { width: 2px; height: 130px; background: var(--line); display: block; }
+.tpl-sf .sf-bar .dt { display: flex; flex-direction: column; gap: 8px; }
+.tpl-sf .sf-bar .dt b { font-weight: 800; font-size: 50px; letter-spacing: .05em; color: var(--on-primary); }
+.tpl-sf .sf-bar .dt span { font-weight: 500; font-size: 28px; letter-spacing: .08em; color: var(--on-primary-soft); }
 .tpl-sf .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; z-index: 3; }
 .tpl-sf .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
 .tpl-sf .foot-logo { height: 80px; width: auto; display: block; }
