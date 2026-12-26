@@ -14,7 +14,7 @@
       { key: 'date', kind: 'date', label: 'Tarih' },
       { key: 'time', kind: 'text', label: 'Saat', def: '07:30', max: 12 },
       { key: 'foto', kind: 'photo', label: 'Ortadaki fotoğraf (boşsa çizim kullanılır)' },
-      { key: 'siluet', kind: 'checkbox', label: 'Baba-oğul / anne-kız silüetlerini gizle' }
+      { key: 'siluet', kind: 'checkbox', label: 'Baba-oğul / anne-kız silüetleri ekle' }
     ],
     build(values, ctx) {
       const v = values || {}, c = ctx || {}, assets = c.assets || {};
@@ -33,7 +33,7 @@
         state: {
           type: 'sbfoto',
           titleLines: raw.map((x) => clip(x, 24).toLocaleUpperCase('tr')), banner: clip(v.alt, 40).toLocaleUpperCase('tr'),
-          timeColon, photoUrl: assets.foto || null, silhouettes: !v.siluet,
+          timeColon, photoUrl: assets.foto || null, silhouettes: !!v.siluet,
           dayName: parts.dayName, dayUpper: parts.dayUpper, dateUpper: parts.dateUpper, hijriUpper: parts.hijriUpper,
           ...TY.baseState(c)
         }
