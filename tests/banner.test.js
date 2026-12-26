@@ -6,6 +6,7 @@ const TY = require('../js/types.js');
 require('../js/type-konferans.js');
 require('../js/type-liste.js');
 require('../js/type-kahvalti.js');
+require('../js/type-sbfoto.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu'];
 const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay'];
@@ -16,7 +17,8 @@ const kfState = TY.buildEventState('konferans', { title: 'Konferans', date: '202
 const plState = TY.buildEventState('plist', { ...TY.defaultValues('plist'), date: '2026-11-29' }, {}).state;
 const hfState = TY.buildEventState('haftalik', TY.defaultValues('haftalik'), {}).state;
 const kvState = TY.buildEventState('kvfoto', { ...TY.defaultValues('kvfoto'), date: '2026-11-29' }, {}).state;
-const all = [['kv-klasik', kvState], ['kv-ustte', kvState], ['kv-mozaik', kvState], ...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
+const sfState = TY.buildEventState('sbfoto', { ...TY.defaultValues('sbfoto'), date: '2026-11-29' }, {}).state;
+const all = [['sf-foto', sfState], ['kv-klasik', kvState], ['kv-ustte', kvState], ['kv-mozaik', kvState], ...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
 
 test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
   assert.ok(parts.footerStrip().includes('ENFIELD ŞUBESİ'), 'default identity is Enfield Şubesi');
@@ -32,9 +34,10 @@ test('footerStrip draws the standard banner, with optional centre address and co
 test('every poster layout ends with the logo banner', () => {
   for (const [name, state] of all) {
     const YENI = { 'ev-medalyon': 'medalyon', 'ev-pencere': 'pencere', 'ev-ay': 'ay' };
+    const SF = name === 'sf-foto';
     const KM = { 'kf-sahne': 'sahne', 'kf-edit': 'edit' }[name];
     const KV = name.startsWith('kv-') ? name.slice(3) : null;
-    const t = KM ? require('../js/templates/kf-modern.js')[KM] : KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
+    const t = SF ? require('../js/templates/sf-foto.js') : KM ? require('../js/templates/kf-modern.js')[KM] : KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
     const h = t.render(state);
     assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));

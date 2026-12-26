@@ -9,7 +9,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
 await unfold(p);
 const txt = () => p.evaluate(() => document.querySelector('#scaler .poster')?.innerText || '');
-check('program group heading and 23 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 23);
+check('program group heading and 24 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 24);
 for (const [label, tpl] of [['Eğitime kayıt', 'pg-kart'], ['Gençlik kampı', 'pg-kart'], ['Hayırlı gece', 'pg-serit'], ['Kapanış programı', 'pg-kart']]) {
   await p.click('.type-btn:has-text("' + label + '")');
   check(label + ': four layouts offered', (await p.locator('.tpl-card').evaluateAll((l) => l.map((e) => e.dataset.id).sort().join())) === 'pg-kart,pg-koyu,pg-modern,pg-serit');
