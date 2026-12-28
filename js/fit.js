@@ -5,7 +5,7 @@
   function problems(root) {
     if (!root) return [];
     const out = [];
-    const ban = root.querySelector('.footer-strip, .foot');
+    const ban = root.querySelector('.footer-strip, .foot, .band-off');
     const R = (el) => el.getBoundingClientRect();
     const unit = R(root).width / (root.offsetWidth || 1) || 1;
     if (ban) {

@@ -11,7 +11,7 @@
     { id: 'genc', label: 'Gençlik Kolları', logo: 'assets/logo-genclik.png', name: 'Gençlik Kolları' }
   ];
   const BIRIMLER = ['Eğitim', 'İrşad', 'Kurumsal İletişim', 'Sosyal Hizmetler', 'Hac ve Umre', 'Teşkilatlanma'];
-  const DEFAULT_IDENT = { sube: 'Enfield', teskilat: 'sube', birim: '', web: 'www.icmg.org.uk', social: '', email: '' };
+  const DEFAULT_IDENT = { sube: 'Enfield', teskilat: 'sube', birim: '', web: 'www.icmg.org.uk', social: '', email: '', band: true };
 
   const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 
@@ -24,7 +24,8 @@
       birim: clip(x.birim, 30),
       web: typeof x.web === 'string' ? clip(x.web, 40) : DEFAULT_IDENT.web,
       social: clip(x.social, 40),
-      email: clip(x.email, 40)
+      email: clip(x.email, 40),
+      band: x.band !== false   // bottom logo band; on unless switched off
     };
   }
 

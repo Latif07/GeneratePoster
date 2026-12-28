@@ -11,6 +11,7 @@
   // partnerUrl: ek kurum logosu veri URL'si; opts: {address: string, compact: boolean}
   function footerStrip(partnerUrl, opts) {
     const o = opts || {};
+    if (bandHidden(o.ident)) return bandOff(o.address);
     const hasAddr = !!(o.address && addressLines(o.address));
     return '<div class="footer-strip' + (o.compact ? ' compact' : '') + (hasAddr ? ' has-addr' : '') + '">' +
       ID.footTextHtml(o.ident) +
@@ -18,6 +19,14 @@
       (hasAddr ? '<div class="foot-addr">' + addressLines(o.address) + '</div>' : '') +
       brandLogo(o.ident, 'foot-logo') +
       '</div>';
+  }
+
+  // Logo band switched off: no logos or organisation text. A typed address stays as one slim line,
+  // and the marker element lets posters.css hand the freed space back to the layout.
+  const bandHidden = (ident) => !!ident && ident.band === false;
+  function bandOff(address) {
+    const lines = addressLines(address);
+    return '<div class="band-off' + (lines ? ' has-addr' : '') + '">' + lines + '</div>';
   }
 
   // Sağdaki marka alanı: varsayılan kimlikte bugünkü logo görseli, aksi halde teşkilat/birim bloğu
@@ -197,7 +206,7 @@
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.round(R * .3) + '" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-opacity:.5"/></svg>';
   }
 
-  const api = { rosette, qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, brandLogo, merkez, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
+  const api = { rosette, qrSvg, uid, rootStyle, bgPhotoLayers, archFrame, archSvg, motifArt, medallion, slotsBlock, notesBlock, footerStrip, bandHidden, bandOff, brandLogo, merkez, hijriHtml, domeIcon, quoteInner, hadisBlock, addressLines, BISMILLAH, MERKEZ, LOGO };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).parts = api;
 })();

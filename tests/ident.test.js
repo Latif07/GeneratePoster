@@ -35,3 +35,15 @@ test('şube adı değiştirilebilir (Edmonton), boşsa Enfield', () => {
   assert.strictEqual(ID.validateIdent({ sube: '   ' }).sube, 'Enfield');
   assert.match(ID.lockupHtml({ sube: '<i>x</i>' }), /&lt;I&gt;X&lt;\/I&gt;/);
 });
+
+test('the logo band is on unless it was explicitly switched off', () => {
+  const ID = require('../js/ident.js');
+  const parts = require('../js/templates/parts.js');
+  assert.equal(ID.validateIdent(null).band, true);
+  assert.equal(ID.validateIdent({ band: 'no' }).band, true);
+  assert.equal(ID.validateIdent({ band: false }).band, false);
+  assert.ok(parts.footerStrip().startsWith('<div class="footer-strip'));
+  const off = parts.footerStrip('data:image/png;base64,AA', { ident: { band: false }, address: '<b>x</b>, N18' });
+  assert.equal(off, '<div class="band-off has-addr"><span>&lt;b&gt;x&lt;/b&gt;</span><span>N18</span></div>');
+  assert.equal(parts.footerStrip(null, { ident: { band: false } }), '<div class="band-off"></div>');
+});

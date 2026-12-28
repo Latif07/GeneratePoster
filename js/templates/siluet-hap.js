@@ -16,9 +16,9 @@
         '<div class="saat"><small>SAAT</small><b>' + s.timeDot + '</b></div></div></div>' +
         P.archSvg(P.uid()) +
         '<div class="lower"><div class="rule">NAMAZ · ZİKİR · DUA · İKRAM</div>' + P.hadisBlock(s.items[0]) + '</div>' +
-        '<div class="foot"><img class="wordmark" src="assets/icmg-wordmark.png" alt="">' +
+        (P.bandHidden(s.ident) ? P.bandOff(s.address) : '<div class="foot"><img class="wordmark" src="assets/icmg-wordmark.png" alt="">' +
         '<div class="addr">' + P.addressLines(s.address) + '</div>' +
-        P.brandLogo(s.ident, 'logo') + '</div>' +
+        P.brandLogo(s.ident, 'logo') + '</div>') +
         '</div>';
     }
   };

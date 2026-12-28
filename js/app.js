@@ -175,7 +175,7 @@
   function renderSummaries() {
     const preset = TH.PRESETS.find((p) => p.id === theme.id);
     $('#themeSum').textContent = preset ? preset.name : (theme.id.startsWith('k-') && theme.name) || 'Özel';
-    $('#identSum').textContent = ident.sube;
+    $('#identSum').textContent = ident.sube + (ident.band ? '' : ' · şerit kapalı');
     $('#addressSum').textContent = $('#address').value;
     $('#dlSum').textContent = SHORT_FMT[effFormat(P.getTemplate(tplId))] + ($('#hq').checked ? ' · 2×' : '');
   }
@@ -457,6 +457,7 @@
         ID.BIRIMLER.map((b) => '<button type="button" class="chip' + (b === ident.birim ? ' on' : '') + '" data-birim="' + esc(b) + '">' + esc(b) + '</button>').join('');
       $('#birimOzel').value = ID.BIRIMLER.includes(ident.birim) ? '' : ident.birim;
       $('#subeList').innerHTML = SUBELER.map((s) => '<button type="button" class="chip' + (ident.sube === s.sube ? ' on' : '') + '" data-sube="' + s.sube + '">' + s.sube + '</button>').join('');
+      $('#identBand').checked = ident.band;
       $('#identSube').value = ident.sube; $('#identWeb').value = ident.web; $('#identSocial').value = ident.social; $('#identEmail').value = ident.email;
     };
     const apply = (patch, redraw) => { ident = ID.validateIdent({ ...ident, ...patch }); store.set('poster.ident', ident); if (redraw) draw(); renderAll(); };
@@ -473,6 +474,7 @@
     $('#identWeb').addEventListener('input', () => apply({ web: $('#identWeb').value }, false));
     $('#identSocial').addEventListener('input', () => apply({ social: $('#identSocial').value }, false));
     $('#identEmail').addEventListener('input', () => apply({ email: $('#identEmail').value }, false));
+    $('#identBand').addEventListener('change', () => apply({ band: $('#identBand').checked }, false));
     $('#identReset').addEventListener('click', () => { ident = ID.validateIdent(null); store.set('poster.ident', ident); draw(); renderAll(); });
     draw();
   }

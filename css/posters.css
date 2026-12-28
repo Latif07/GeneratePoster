@@ -951,3 +951,85 @@
 .tpl-sf .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; z-index: 3; }
 .tpl-sf .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
 .tpl-sf .foot-logo { height: 80px; width: auto; display: block; }
+
+/* ---- Logo band switched off (.band-off replaces the banner) ----
+   --foot: what still occupies the bottom edge (the address line). --free: height the layout gets back.
+   Every rule below is scoped to .band-off, so posters with the band are untouched.
+   "translate" re-centres fixed-position content without disturbing its own transforms. */
+.band-off { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 3; }
+.band-off.has-addr { height: 76px; display: flex; align-items: center; justify-content: center; background: #fff; border-top: 2px solid #eee9de; font-weight: 800; font-size: 30px; white-space: nowrap; color: #12302a; }
+.band-off span + span::before { content: ', '; white-space: pre; }
+.poster:has(> .band-off) { --foot: 0px; --free: 147px; }
+.poster:has(> .band-off.has-addr) { --foot: 76px; --free: 71px; }
+.tpl-siluet-serit:has(> .band-off), .tpl-konuklu:has(> .band-off), .tpl-kv-hikaye:has(> .band-off) { --free: calc(112px - var(--foot)); }
+.tpl-siluet-hap:has(> .band-off) { --free: calc(160px - var(--foot)); }
+
+/* framed layouts: the frame closes with the same margin as on the other sides, content re-centres inside it */
+:is(.tpl-sade, .tpl-ayetli, .tpl-ev-cerceve, .tpl-kf-sade, .tpl-pg-kart, .tpl-kv-cerceve):has(> .band-off) :is(.frame-outer, .kv-fo) { bottom: calc(191px - var(--free)); }
+:is(.tpl-sade, .tpl-ayetli, .tpl-ev-cerceve, .tpl-kf-sade, .tpl-pg-kart, .tpl-kv-cerceve):has(> .band-off) :is(.frame-inner, .kv-fi) { bottom: calc(211px - var(--free)); }
+:is(.tpl-sade, .tpl-ayetli, .tpl-ev-cerceve):has(> .band-off) .top { translate: 0 calc((var(--free) - 44px) * .3); }
+:is(.tpl-sade, .tpl-ayetli, .tpl-ev-cerceve):has(> .band-off) :is(.lower, .body) { translate: 0 calc((var(--free) - 44px) * .6); }
+:is(.tpl-sade, .tpl-ayetli, .tpl-ev-cerceve):has(> .band-off) .invite { translate: 0 calc(var(--free) - 44px); }
+.tpl-kf-sade:has(> .band-off) .top { translate: 0 calc((var(--free) - 44px) * .3); }
+.tpl-kf-sade:has(> .band-off) .body { translate: 0 calc((var(--free) - 44px) * .6); }
+.tpl-kf-sade:has(> .band-off) .sade-badge { translate: 0 calc(var(--free) - 44px); }
+.tpl-pg-kart:has(> .band-off) .pg-main { bottom: calc(234px - var(--free)); }
+.tpl-kv-cerceve:has(> .band-off) :is(.kv-tx11, .kv-ch, .kv-p11, .kv-row2, .kv-tail11) { translate: 0 calc((var(--free) - 44px) * .6); }
+
+/* prayer layouts */
+.tpl-siluet-serit:has(> .band-off) .bar, .tpl-konuklu:has(> .band-off) .bar { bottom: var(--foot); }
+.tpl-siluet-serit:has(> .band-off) :is(.head, .arch, .lower), .tpl-konuklu:has(> .band-off) :is(.panel, .head, .photo-ring, .lower) { translate: 0 calc(var(--free) * .5); }
+.tpl-siluet-hap:has(> .band-off) .head { translate: 0 calc(var(--free) * .3); }
+.tpl-siluet-hap:has(> .band-off) :is(.arch, .lower) { translate: 0 calc(var(--free) * .6); }
+.tpl-sb-gece:has(> .band-off) .sb-head { translate: 0 calc(var(--free) * .3); }
+.tpl-sb-gece:has(> .band-off) :is(.sb-mid, .sb-low) { translate: 0 calc(var(--free) * .6); }
+.tpl-sb-safak:has(> .band-off) .sb-head { translate: 0 calc(var(--free) * .2); }
+.tpl-sb-safak:has(> .band-off) :is(.sb-mid, .sb-low) { translate: 0 calc(var(--free) * .5); }
+.tpl-sf:has(> .band-off) :is(.sf-bismillah, .sf-merkez, .sf-sil, .sf-title, .sf-sub) { translate: 0 calc(var(--free) * .25); }
+.tpl-sf:has(> .band-off) .sf-frame { translate: 0 calc(var(--free) * .25); height: calc(920px + var(--free) * .5); }
+.tpl-sf:has(> .band-off) .sf-photo { translate: 0 calc(var(--free) * .25); height: calc(880px + var(--free) * .5); }
+.tpl-sf:has(> .band-off) .sf-bar { translate: 0 var(--free); }
+
+/* event layouts */
+.tpl-ev-kemer:has(> .band-off) :is(.panel, .head, .photo-ring, .lower), .tpl-ev-serit:has(> .band-off) :is(.head, .arch, .lower), .tpl-ev-medalyon:has(> .band-off) :is(.deco, .head, .lower), .tpl-ev-pencere:has(> .band-off) :is(.deco, .head, .lower), .tpl-ev-ay:has(> .band-off) :is(.deco, .head, .lower) { translate: 0 calc(var(--free) * .5); }
+:is(.tpl-ev-fener, .tpl-ev-bayrak, .tpl-ev-rozet, .tpl-ev-hilal):has(> .band-off) .head { translate: 0 calc(var(--free) * .3); }
+:is(.tpl-ev-fener, .tpl-ev-bayrak, .tpl-ev-rozet, .tpl-ev-hilal):has(> .band-off) .lower { translate: 0 calc(var(--free) * .6); }
+.tpl-ev-rozet:has(> .band-off) .deco { transform-origin: top; transform: scaleY(1.056); }
+.tpl-ev-rozet:has(> .band-off.has-addr) .deco { transform: scaleY(1.015); }
+
+/* conference layouts */
+.tpl-kf-buyuk:has(> .band-off) .paper { bottom: calc(147px - var(--free)); }
+.tpl-kf-buyuk:has(> .band-off) .photo-wrap { height: calc(1153px + var(--free)); }
+.tpl-kf-buyuk:has(> .band-off) .kf-head { translate: 0 calc(var(--free) * .3); }
+.tpl-kf-buyuk:has(> .band-off) :is(.kf-tag, .qr-box, .kf-badge, .speaker) { translate: 0 calc(var(--free) * .5); }
+.tpl-kf-buyuk:has(> .band-off) .kf-info { translate: 0 calc(var(--free) * .8); }
+.tpl-kf-kart:has(> .band-off) :is(.kf-head, .kart-photo, .kf-badge, .qr-box, .kart-lower) { translate: 0 calc(var(--free) * .5); }
+.tpl-kf-sahne:has(> .band-off) .kf-main { bottom: calc(190px - var(--free)); }
+.tpl-kf-edit:has(> .band-off) .ed-col { bottom: calc(147px - var(--free)); }
+.tpl-kf-edit:has(> .band-off) :is(.ed-left, .ed-right) { bottom: calc(190px - var(--free)); }
+
+/* ready-made programmes and lists */
+.tpl-pg-serit:has(> .band-off) .pg-main { bottom: calc(147px - var(--free)); }
+.tpl-pg-modern:has(> .band-off) .pgm-sheet { bottom: calc(190px - var(--free)); }
+.tpl-pg-modern:has(> .band-off) .pg-main { bottom: calc(147px - var(--free)); }
+.tpl-pg-koyu:has(> .band-off) .pg-main { bottom: calc(190px - var(--free)); }
+.tpl-pl:has(> .band-off) .pl-items { bottom: calc(390px - var(--free)); }
+.tpl-pl:has(> .band-off) .pl-loc { bottom: calc(190px - var(--free)); }
+.tpl-hf:has(> .band-off) .hf-body { bottom: calc(170px - var(--free)); justify-content: center; }
+
+/* photo invitations */
+.tpl-kv-klasik:has(> .band-off) .kv-head { height: calc(640px + var(--free) * .4); }
+.tpl-kv-klasik:has(> .band-off) :is(.kv-tx, .kv-hero, .kv-p1, .kv-arches, .kv-tail) { translate: 0 calc(var(--free) * .5); }
+.tpl-kv-ustte:has(> .band-off) :is(.kv-full, .kv-shade) { height: calc(1180px + var(--free) * .5); }
+.tpl-kv-ustte:has(> .band-off) .kv-tx2 { translate: 0 calc(var(--free) * .2); }
+.tpl-kv-ustte:has(> .band-off) :is(.kv-p2, .kv-rounds, .kv-tail2) { translate: 0 calc(var(--free) * .6); }
+.tpl-kv-mozaik:has(> .band-off) :is(.kv-tx3, .kv-mos, .kv-p3, .kv-tail3), .tpl-kv-polaroid:has(> .band-off) :is(.kv-tx6, .kv-card, .kv-p6, .kv-tail6), .tpl-kv-daire:has(> .band-off) :is(.kv-tx9, .kv-big, .kv-p10, .kv-row3, .kv-tail10), .tpl-kv-hikaye:has(> .band-off) :is(.kv-tx12, .kv-sh, .kv-p12, .kv-row2, .kv-tail12), .tpl-kv-kare:has(> .band-off) :is(.kv-tx13, .kv-arches3, .kv-p13, .kv-tail13) { translate: 0 calc(var(--free) * .5); }
+.tpl-kv-serit:has(> .band-off) :is(.kv-strip, .kv-s) { height: calc(820px + var(--free) * .5); }
+.tpl-kv-serit:has(> .band-off) .kv-band { top: calc(820px + var(--free) * .5); }
+.tpl-kv-serit:has(> .band-off) :is(.kv-tx4, .kv-p5, .kv-tail5) { translate: 0 calc(var(--free) * .6); }
+.tpl-kv-iki:has(> .band-off) .kv-head2 { height: calc(620px + var(--free) * .4); }
+.tpl-kv-iki:has(> .band-off) :is(.kv-tx7, .kv-duo, .kv-p8, .kv-tail8) { translate: 0 calc(var(--free) * .5); }
+.tpl-kv-bolme:has(> .band-off) :is(.kv-b1, .kv-b2) { height: calc(723px + var(--free)); }
+.tpl-kv-bolme:has(> .band-off) .kv-col { bottom: calc(177px - var(--free)); }
+.tpl-kv-yatay:has(> .band-off) .kv-lp { height: calc(1353px + var(--free)); }
+.tpl-kv-yatay:has(> .band-off) :is(.kv-y1, .kv-y2) { height: calc(503px + var(--free)); }
