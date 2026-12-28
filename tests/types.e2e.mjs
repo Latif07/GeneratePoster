@@ -25,7 +25,7 @@ async function run(label, url) {
 
   await p.click('.type-btn[data-type="bayram"]');
   check(label + ': bayram shows the event form and hides sabah-only cards', await p.isVisible('#eventCard') && !(await p.isVisible('#dateTimeCard')) && !(await p.isVisible('#itemsCard')));
-  check(label + ': design cards are the ten event layouts', (await p.locator('.tpl-card').count()) === 10 && (await p.locator('.tpl-card[data-id^="ev-"]').count()) === 10);
+  check(label + ': design cards are the eleven bayram layouts', (await p.locator('.tpl-card').count()) === 11 && (await p.locator('.tpl-card[data-id^="ev-"]').count()) === 11 && (await p.locator('.tpl-card[data-id="ev-carsi"]').count()) === 0);
   await p.fill('#ev-date', '2027-03-09');
   check(label + ': with no time typed the preview shows a blank time, not an invented one', (await p.textContent('#errors')).includes('En az bir saat girin') && /--[:.]--/.test(await poster().textContent()) && !/06[:.]45/.test(await poster().textContent()));
   await p.fill(row(1) + ' [data-f="time"]', '6:50');

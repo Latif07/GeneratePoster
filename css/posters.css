@@ -951,3 +951,90 @@
 .tpl-sf .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; z-index: 3; }
 .tpl-sf .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
 .tpl-sf .foot-logo { height: 80px; width: auto; display: block; }
+
+/* ---- Ornamented layouts: sb-mihrap, ev-pano, ev-carsi ---- */
+.tpl-mh .deco, .tpl-ev-pano .deco, .tpl-ev-carsi .deco { position: absolute; left: 0; top: 0; width: 1500px; height: 2000px; }
+.tpl-mh .footer-strip, .tpl-ev-pano .footer-strip, .tpl-ev-carsi .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-mh .foot-left, .tpl-ev-pano .foot-left, .tpl-ev-carsi .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-mh .foot-logo, .tpl-ev-pano .foot-logo, .tpl-ev-carsi .foot-logo { height: 84px; width: auto; display: block; }
+
+.tpl-mh { background-color: var(--primary-deep); background-image: var(--pattern); color: var(--ink); }
+.tpl-mh .head { position: absolute; left: 170px; right: 170px; top: 404px; text-align: center; }
+.tpl-mh .bismillah { font-family: var(--f-arabic); font-size: 60px; line-height: 1.4; margin-bottom: 20px; color: var(--bronze); }
+.tpl-mh .merkez { margin-top: 8px; font-weight: 800; font-size: 27px; letter-spacing: .26em; padding-left: .26em; color: var(--primary-text); }
+.tpl-mh .title { margin-top: 16px; font-family: var(--f-display); font-weight: 800; font-size: 138px; line-height: 1.04; color: var(--primary); }
+.tpl-mh .script { margin-top: -6px; font-family: var(--f-script); font-size: 112px; line-height: 1.1; color: var(--bronze); }
+.tpl-mh .lower { position: absolute; left: 185px; right: 185px; top: 862px; bottom: 236px; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 30px; text-align: center; }
+.tpl-mh .mh-when { width: 100%; display: flex; align-items: center; justify-content: center; gap: 52px; padding: 30px 0; border-top: 3px solid var(--accent); border-bottom: 3px solid var(--accent); }
+.tpl-mh .mh-day { display: flex; flex-direction: column; gap: 10px; text-align: right; flex: 1 1 0; }
+.tpl-mh .mh-day b { font-weight: 800; font-size: 52px; letter-spacing: .08em; color: var(--primary); }
+.tpl-mh .mh-day span { font-weight: 500; font-size: 38px; letter-spacing: .06em; }
+.tpl-mh .mh-day .hj { font-size: 28px; color: var(--ink-soft); letter-spacing: .03em; }
+.tpl-mh .mh-time { flex: 1.15 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 0 14px; border-radius: 36px; background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--accent); }
+.tpl-mh .mh-time small { font-weight: 800; font-size: 28px; letter-spacing: .4em; padding-left: .4em; }
+.tpl-mh .mh-time b { font-family: var(--f-display); font-weight: 800; font-size: 172px; line-height: 1; font-variant-numeric: lining-nums; white-space: nowrap; }
+.tpl-mh .mh-rule { display: flex; align-items: center; justify-content: center; gap: 24px; font-weight: 800; font-size: 32px; letter-spacing: .14em; color: var(--primary-text); }
+.tpl-mh .mh-rule i { width: 13px; height: 13px; background: var(--accent); transform: rotate(45deg); }
+.tpl-mh .mh-guest { display: flex; align-items: center; justify-content: center; gap: 24px; text-align: left; }
+.tpl-mh .mh-guest img { width: 126px; height: 126px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--accent); }
+.tpl-mh .mh-guest small { display: block; font-weight: 800; font-size: 22px; letter-spacing: .18em; color: var(--primary-text); }
+.tpl-mh .mh-guest b { display: block; font-family: var(--f-display); font-size: 46px; line-height: 1.15; overflow-wrap: anywhere; }
+.tpl-mh .h-text { font-family: var(--f-display); font-style: italic; font-weight: 700; line-height: 1.34; text-wrap: balance; }
+.tpl-mh .hadis.len-l .h-text { font-size: calc(44px * var(--ts, 1)); } .tpl-mh .hadis.len-m .h-text { font-size: calc(38px * var(--ts, 1)); } .tpl-mh .hadis.len-s .h-text { font-size: calc(32px * var(--ts, 1)); }
+.tpl-mh .h-src { margin-top: 12px; font-size: 24px; color: var(--ink-soft); }
+
+/* shared by the two event layouts: one centred column, so long titles push the details down instead of overlapping */
+.tpl-ev-pano .col, .tpl-ev-carsi .col { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tpl-ev.d1.tpl-ev-pano, .tpl-ev.d1.tpl-ev-carsi { --k: .92; }
+.tpl-ev.d2.tpl-ev-pano, .tpl-ev.d2.tpl-ev-carsi { --k: .76; }
+.tpl-ev.d2.d3.tpl-ev-pano, .tpl-ev.d2.d3.tpl-ev-carsi { --k: .62; }
+.tpl-ev.d3.tpl-ev-pano .bismillah, .tpl-ev.d3.tpl-ev-carsi .bismillah { font-size: 44px; }
+.tpl-ev.d3.tpl-ev-pano .notebox, .tpl-ev.d3.tpl-ev-carsi .notebox { padding-top: 10px; padding-bottom: 10px; }
+.tpl-ev.d3.tpl-ev-pano .slot, .tpl-ev.d3.tpl-ev-carsi .slot { padding-top: 8px; padding-bottom: 8px; }
+.tpl-ev.d3.tpl-ev-pano .slots.r, .tpl-ev.d3.tpl-ev-carsi .slots.r { gap: 8px; }
+.tpl-ev-pano .head, .tpl-ev-carsi .head { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
+.tpl-ev-pano .lower, .tpl-ev-carsi .lower { width: 100%; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(22px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-pano .bismillah, .tpl-ev-carsi .bismillah { font-size: 56px; }
+.tpl-ev-pano .tl-l { font-size: calc(132px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .tl-m { font-size: calc(100px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .tl-s { font-size: calc(72px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-pano .script { font-size: calc(100px * var(--sc, 1) * var(--k, 1) * var(--ts, 1)); margin-top: -6px; }
+.tpl-ev-pano .pill, .tpl-ev-carsi .pill { margin-top: calc(20px * var(--k, 1) * var(--ts, 1)); padding: 10px 46px; font-size: 34px; }
+.tpl-ev-pano .n-1 .s-time { font-size: calc(204px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .n-2 .s-time { font-size: calc(122px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .n-3 .s-time { font-size: calc(84px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-pano .r.n-1 .s-time { font-size: calc(108px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .r.n-2 .s-time { font-size: calc(74px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-pano .r.n-3 .s-time { font-size: calc(58px * var(--k, 1) * var(--ts, 1)); }
+
+.tpl-ev-pano { background-color: var(--primary-deep); }
+.tpl-ev-pano .col { left: 170px; right: 170px; top: 326px; bottom: 300px; }
+.tpl-ev-pano .sep { flex: none; display: flex; align-items: center; gap: 30px; margin-top: calc(34px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-pano .sep i { display: block; width: 300px; height: 3px; background: var(--accent); }
+.tpl-ev-pano .sep b { display: block; width: 26px; height: 26px; background: var(--primary); box-shadow: 0 0 0 5px var(--paper), 0 0 0 8px var(--accent); transform: rotate(45deg); }
+.tpl-ev-pano .slots:not(.r) { gap: 30px; }
+.tpl-ev-pano .slot { padding: calc(22px * var(--k, 1) * var(--ts, 1)) 14px; border-radius: 30px; background: var(--bg); border: 3px solid var(--accent); box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 10px var(--line); }
+.tpl-ev.d0.tpl-ev-pano .tebrik { font-size: calc(58px * var(--ts, 1)); }
+.tpl-ev-pano .pill { background: var(--primary); color: var(--on-primary); }
+.tpl-ev-pano .s-time { color: var(--primary); }
+.tpl-ev-pano .notes, .tpl-ev-pano .desc { font-size: calc(36px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-pano .notebox { padding: 24px 40px; border-radius: 26px; background: var(--primary); color: var(--on-primary); box-shadow: inset 0 0 0 6px var(--primary), inset 0 0 0 8px var(--sand); }
+.tpl-ev-pano .badge, .tpl-ev-pano .tebrik { color: var(--primary); }
+.tpl-ev-pano .benefit { color: var(--bronze); }
+
+.tpl-ev-carsi { background-color: var(--paper); background-image: var(--pattern); }
+.tpl-ev-carsi .col { left: 110px; right: 110px; top: 344px; bottom: 236px; }
+.tpl-ev-carsi .slots.r.n-1 .slot { flex-direction: column; align-items: center; }
+.tpl-ev.d0.tpl-ev-carsi .notes { font-size: calc(46px * var(--ts, 1)); line-height: 1.4; }
+.tpl-ev.d0.tpl-ev-carsi .s-place { font-size: calc(44px * var(--ts, 1)); }
+.tpl-ev.d0.tpl-ev-carsi .benefit { font-size: calc(54px * var(--ts, 1)); }
+.tpl-ev-carsi .bismillah { margin-bottom: 8px; }
+.tpl-ev-carsi .sign { position: relative; width: 100%; padding: calc(30px * var(--k, 1) * var(--ts, 1)) 60px calc(34px * var(--k, 1) * var(--ts, 1)); border-radius: 44px; background: var(--primary); color: var(--on-primary); box-shadow: inset 0 0 0 10px var(--primary), inset 0 0 0 14px var(--sand), 0 18px 34px rgba(0,0,0,.2); }
+.tpl-ev-carsi .title { color: var(--on-primary); margin: 0; }
+.tpl-ev-carsi .script { color: var(--sand); }
+.tpl-ev-carsi .tl-l { font-size: calc(160px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .tl-m { font-size: calc(108px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .tl-s { font-size: calc(76px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-carsi .script { font-size: calc(100px * var(--sc, 1) * var(--k, 1) * var(--ts, 1)); margin-top: -8px; }
+.tpl-ev-carsi .pill { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.tpl-ev-carsi .slots:not(.r) { gap: 28px; }
+.tpl-ev-carsi .slot { background: var(--bg); border: 4px dashed var(--bronze); border-radius: 30px; padding: calc(18px * var(--k, 1) * var(--ts, 1)) 16px; }
+.tpl-ev-carsi .s-time { color: var(--primary); }
+.tpl-ev-carsi .n-1 .s-time { font-size: calc(190px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .n-2 .s-time { font-size: calc(112px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .n-3 .s-time { font-size: calc(78px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-carsi .r.n-1 .s-time { font-size: calc(104px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .r.n-2 .s-time { font-size: calc(72px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-carsi .r.n-3 .s-time { font-size: calc(56px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-carsi .notes, .tpl-ev-carsi .desc { font-size: calc(36px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-carsi .notebox { padding: 24px 40px; border-radius: 26px; background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent); }
+.tpl-ev-carsi .badge { color: var(--primary); }
+.tpl-ev-carsi .benefit { color: var(--bronze); } .tpl-ev-carsi .tebrik { color: var(--primary); }
