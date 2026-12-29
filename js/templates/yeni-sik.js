@@ -1,5 +1,5 @@
 (function () {
-  // Three ornamented layouts: Çini mihrap (morning prayer), Çini pano (bayram and events), Çarşı tentesi (bazaar).
+  // Two ornamented layouts: Çini mihrap (morning prayer) and Çini pano (bayram and events).
   // Inline SVG only; every colour comes from the theme variables, no ids and no masks.
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const P = isNode ? require('./parts.js') : window.Poster.parts;
@@ -90,52 +90,25 @@
     return D.svg(s);
   }
 
+  const SKYLINE = '<svg class="skyline" viewBox="0 0 900 170" aria-hidden="true"><g style="fill:var(--primary)">' +
+    '<path d="M330,170 L330,112 C330,66 385,44 420,38 C438,32 446,26 450,14 C454,26 462,32 480,38 C515,44 570,66 570,112 L570,170 Z"/>' +
+    '<path d="M225,170 L225,134 C225,104 262,90 280,86 C298,90 335,104 335,134 L335,170 Z M565,170 L565,134 C565,104 602,90 620,86 C638,90 675,104 675,134 L675,170 Z"/>' +
+    '<path d="M180,170 V52 L190,14 L200,52 V170 Z M700,170 V52 L710,14 L720,52 V170 Z"/><path d="M172,84 h36 v9 h-36 Z M692,84 h36 v9 h-36 Z"/>' +
+    '<path d="M40,164 H860 V170 H40 Z"/></g>' +
+    '<path d="M430,170 V142 C430,124 470,124 470,142 V170 Z M262,170 V150 C262,136 298,136 298,150 V170 Z M602,170 V150 C602,136 638,136 638,150 V170 Z" style="fill:var(--paper)"/></svg>';
+
   const pano = {
-    id: 'ev-pano', name: 'Çini pano', size: { w: 1500, h: 2000 }, types: ['bayram', 'bayramlasma', 'kermes', 'etkinlik'],
+    id: 'ev-pano', name: 'Çini pano', size: { w: 1500, h: 2000 }, types: ['bayram', 'bayramlasma', 'etkinlik'],
     render(s) {
-      return '<div class="poster tpl-ev tpl-ev-pano ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">' + panoArt() +
+      // roomy: little content, so the headline and time can grow and the skyline fits
+      const roomy = s.slots.length === 1 && s.notes.length <= 2 && !s.description && !s.qrUrl && !s.badge && !s.benefit && !s.guestName && !s.guestPhotoUrl && s.title.length <= 16;
+      return '<div class="poster tpl-ev tpl-ev-pano ' + EV.density(s) + (roomy ? ' roomy' : '') + '" style="' + P.rootStyle(s, 1500, 2000) + '">' + panoArt() +
         '<div class="col"><div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div><div class="sep"><i></i><b></b><i></i></div>' +
-        '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div></div>' + foot(s) + '</div>';
+        '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div>' + SKYLINE + '</div>' + foot(s) + '</div>';
     }
   };
 
-  // ---- 3) Çarşı tentesi ----
-  function carsiArt() {
-    let s = '';
-    // bunting string with small flags, then the striped awning above it
-    const cols = ['primary', 'accent', 'bronze'];
-    for (let i = 0; i < 20; i++) {
-      const x = 37.5 + i * 75, y = 262 + Math.sin((i % 5 + .5) / 5 * Math.PI) * 34;
-      s += path('M' + f(x - 26) + ',' + f(y) + ' L' + f(x + 26) + ',' + f(y) + ' L' + f(x) + ',' + f(y + 54) + ' Z', V(cols[i % 3]));
-    }
-    let wire = 'M0,262';
-    for (let i = 0; i < 4; i++) wire += ' Q' + f(i * 375 + 187.5) + ',330 ' + (i + 1) * 375 + ',262';
-    s += path(wire, S('ink-soft', 3));
-    for (let i = 0; i < 12; i++) {
-      const x = i * 125, red = i % 2 === 0;
-      s += rect(x, 0, 125, 178, V(red ? 'primary' : 'sand'));
-      s += path('M' + x + ',176 a62.5,62.5 0 0 0 125,0 Z', V(red ? 'primary' : 'sand'));
-      s += path('M' + (x + 16) + ',180 a46.5,46.5 0 0 0 93,0', S(red ? 'sand' : 'primary', 3, .8));
-    }
-    s += rect(0, 0, 1500, 30, V('primary-deep')) + rect(0, 30, 1500, 10, V('accent'));
-    // poles and a low wooden counter above the banner
-    [34, 1448].forEach((x) => { s += rect(x, 236, 18, 1617, V('bronze'), 9); });
-    s += rect(0, 1790, 1500, 63, V('bronze')) + rect(0, 1790, 1500, 12, V('primary-deep'));
-    for (let x = 75; x < 1500; x += 150) s += rect(x, 1802, 4, 51, V('primary-deep', .45));
-    for (let x = 25; x < 1500; x += 50) s += path('M' + (x - 25) + ',1802 a25,20 0 0 0 50,0 Z', V('accent'));
-    return D.svg(s);
-  }
-
-  const carsi = {
-    id: 'ev-carsi', name: 'Çarşı tentesi', size: { w: 1500, h: 2000 }, types: ['kermes', 'etkinlik'],
-    render(s) {
-      return '<div class="poster tpl-ev tpl-ev-carsi ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">' + carsiArt() +
-        '<div class="col"><div class="head">' + EV.bismillah(s) + '<div class="sign">' + EV.titleBlock(s) + '</div>' + EV.datePill(s) + '</div>' +
-        '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div></div>' + foot(s) + '</div>';
-    }
-  };
-
-  const all = [mihrap, pano, carsi];
-  if (isNode) module.exports = { mihrap, pano, carsi, all };
+  const all = [mihrap, pano];
+  if (isNode) module.exports = { mihrap, pano, all };
   else all.forEach((t) => window.Poster.templates.push(t));
 })();
