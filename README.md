@@ -127,6 +127,8 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
 
+Süslü düzenler: sabah namazı için **Çini mihrap** (kandilli kemer), bayram namazı, bayramlaşma ve ekstra etkinlik için **Çini pano** (çini çerçeve). Kodları `js/templates/yeni-sik.js` içindedir.
+
 ## Testler
 `npm ci && npx playwright install chromium && npm test` birim testlerini ve `tests/*.e2e.mjs` tarayıcı testlerini çalıştırır (8765 portunu kullanır); `js/` satır kapsamı %90'ın altındaysa başarısız olur. Yalnız birim testleri: `npm run test:unit`. `tests/golden.mjs` yerel kontroldür.
 

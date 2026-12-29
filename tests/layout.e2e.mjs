@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const { PRESETS } = require('../js/theme.js');
 const LONG_NAME = 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu';
 const cases = [];
-for (const tpl of ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'sb-gece', 'sb-safak'])
+for (const tpl of ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'sb-gece', 'sb-safak', 'sb-mihrap'])
   for (const ids of [['hadis-hac-umre'], ['hadis-gece'], ['hadis-emekleyerek'], ['kaf-39', 'hadis-hac-umre']])
     for (const guest of tpl === 'konuklu' ? ['Ali Veli', LONG_NAME] : [''])
       for (const theme of PRESETS.map((p) => p.id))
@@ -27,7 +27,7 @@ for (const c of cases) {
     await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     const R = (s) => { const e = document.querySelector('.poster ' + s); return e ? e.getBoundingClientRect() : null; };
     const poster = document.querySelector('.poster').getBoundingClientRect();
-    const floor = R('.invite') || R('.bar') || R('.foot');
+    const floor = R('.invite') || R('.bar') || R('.foot') || (document.querySelector('.tpl-mh') && R('.footer-strip'));
     const out = [];
     for (const s of ['.hadis', '.extra', '.quote', '.who']) {
       const r2 = R(s);
