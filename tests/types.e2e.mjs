@@ -27,7 +27,7 @@ async function run(label, url) {
   check(label + ': bayram shows the event form and hides sabah-only cards', await p.isVisible('#eventCard') && !(await p.isVisible('#dateTimeCard')) && !(await p.isVisible('#itemsCard')));
   check(label + ': design cards are the eleven bayram layouts', (await p.locator('.tpl-card').count()) === 11 && (await p.locator('.tpl-card[data-id^="ev-"]').count()) === 11 );
   await p.click('.type-btn[data-type="kermes"]');
-  check(label + ': the tile panel is not offered for the kermes', (await p.locator('.tpl-card').count()) === 10 && (await p.locator('.tpl-card[data-id="ev-pano"]').count()) === 0);
+  check(label + ': the kermes has its two food layouts and no tile panel', (await p.locator('.tpl-card').count()) === 12 && (await p.locator('.tpl-card[data-id="ev-sofra"], .tpl-card[data-id="ev-tezgah"]').count()) === 2 && (await p.locator('.tpl-card[data-id="ev-pano"]').count()) === 0);
   await p.click('.type-btn[data-type="bayram"]');
   await p.fill('#ev-date', '2027-03-09');
   check(label + ': with no time typed the preview shows a blank time, not an invented one', (await p.textContent('#errors')).includes('En az bir saat girin') && /--[:.]--/.test(await poster().textContent()) && !/06[:.]45/.test(await poster().textContent()));

@@ -1025,3 +1025,50 @@
 .tpl-ev.roomy.tpl-ev-pano .script { font-size: calc(108px * var(--sc, 1) * var(--ts, 1)); }
 .tpl-ev.roomy.tpl-ev-pano .lower { justify-content: center; gap: calc(44px * var(--ts, 1)); }
 .tpl-ev.roomy.tpl-ev-pano .n-1:not(.r) .s-time { font-size: calc(236px * var(--ts, 1)); }
+
+/* ---- Kermes layouts with food imagery: ev-sofra, ev-tezgah ---- */
+.tpl-ev-sofra .footer-strip, .tpl-ev-tezgah .footer-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 147px; background: #fff; border-top: 2px solid #eee9de; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; gap: 24px; }
+.tpl-ev-sofra .foot-left, .tpl-ev-tezgah .foot-left { display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; color: #4a5a55; }
+.tpl-ev-sofra .foot-logo, .tpl-ev-tezgah .foot-logo { height: 84px; width: auto; display: block; }
+.tpl-ev-sofra > svg, .tpl-ev-tezgah > svg { position: absolute; left: 0; top: 0; width: 1500px; height: 2000px; }
+.tpl-ev-sofra .col, .tpl-ev-tezgah .col { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tpl-ev-sofra .head, .tpl-ev-tezgah .head { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
+.tpl-ev-sofra .lower, .tpl-ev-tezgah .lower { width: 100%; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(18px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev.d1.tpl-ev-sofra, .tpl-ev.d1.tpl-ev-tezgah { --k: .9; }
+.tpl-ev.d2.tpl-ev-sofra, .tpl-ev.d2.tpl-ev-tezgah { --k: .84; }
+.tpl-ev.d2.d3.tpl-ev-sofra, .tpl-ev.d2.d3.tpl-ev-tezgah { --k: .76; }
+.tpl-ev-sofra .bismillah, .tpl-ev-tezgah .bismillah { font-size: calc(52px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .tl-l, .tpl-ev-tezgah .tl-l { font-size: calc(168px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .tl-m, .tpl-ev-tezgah .tl-m { font-size: calc(108px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .tl-s, .tpl-ev-tezgah .tl-s { font-size: calc(78px * var(--ts, 1)); line-height: 1.1; }
+.tpl-ev-sofra .script, .tpl-ev-tezgah .script { font-size: calc(100px * var(--sc, 1) * var(--k, 1) * var(--ts, 1)); margin-top: -8px; }
+.tpl-ev-sofra .pill, .tpl-ev-tezgah .pill { margin-top: calc(14px * var(--k, 1) * var(--ts, 1)); padding: 10px 42px; font-size: 32px; background: var(--primary); color: var(--on-primary); }
+.tpl-ev-sofra .s-time, .tpl-ev-tezgah .s-time { color: var(--primary); }
+.tpl-ev-sofra .n-1 .s-time, .tpl-ev-tezgah .n-1 .s-time { font-size: calc(150px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-sofra .n-2 .s-time, .tpl-ev-tezgah .n-2 .s-time { font-size: calc(112px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-sofra .n-3 .s-time, .tpl-ev-tezgah .n-3 .s-time { font-size: calc(80px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .r.n-1 .s-time, .tpl-ev-tezgah .r.n-1 .s-time { font-size: calc(104px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-sofra .r.n-2 .s-time, .tpl-ev-tezgah .r.n-2 .s-time { font-size: calc(70px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-sofra .r.n-3 .s-time, .tpl-ev-tezgah .r.n-3 .s-time { font-size: calc(56px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .slots.r.n-1 .slot, .tpl-ev-tezgah .slots.r.n-1 .slot { flex-direction: column; align-items: center; }
+.tpl-ev-sofra .notes, .tpl-ev-sofra .desc, .tpl-ev-tezgah .notes, .tpl-ev-tezgah .desc { font-size: calc(40px * var(--k, 1) * var(--ts, 1)); }
+.tpl-ev-sofra .notebox, .tpl-ev-tezgah .notebox { padding: calc(20px * var(--k, 1) * var(--ts, 1)) 36px; border-radius: 26px; border: 3px solid var(--accent); background: var(--bg); }
+.tpl-ev-sofra .badge, .tpl-ev-tezgah .badge { background: var(--accent); color: var(--ink); }
+.tpl-ev-sofra .benefit, .tpl-ev-tezgah .benefit { color: var(--bronze); } .tpl-ev-sofra .tebrik, .tpl-ev-tezgah .tebrik { color: var(--primary); }
+.tpl-ev.d3.tpl-ev-sofra .notebox, .tpl-ev.d3.tpl-ev-tezgah .notebox { padding-top: 8px; padding-bottom: 8px; }
+.tpl-ev.d3.tpl-ev-sofra .slots.r, .tpl-ev.d3.tpl-ev-tezgah .slots.r { gap: 6px; }
+
+/* sofra: woven cloth in the theme colour, the card in the middle; food moves outwards as the text grows */
+.tpl-ev-sofra { background-color: var(--primary-deep); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 3px, transparent 3px 14px), repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 3px, transparent 3px 14px); }
+.tpl-ev-sofra .sf-card { position: absolute; left: 130px; right: 130px; top: 420px; bottom: 510px; background: var(--paper); border-radius: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 0 0 12px var(--paper), inset 0 0 0 15px var(--accent); }
+.tpl-ev-sofra .col { left: 180px; right: 180px; top: 452px; bottom: 540px; }
+.tpl-ev-sofra.d1 .sf-card { top: 370px; bottom: 440px; } .tpl-ev-sofra.d1 .col { top: 398px; bottom: 468px; }
+.tpl-ev-sofra.d1 .sf-top { top: -40px; } .tpl-ev-sofra.d1 .sf-bot { top: 55px; }
+.tpl-ev-sofra.d2 .sf-card { top: 330px; bottom: 390px; } .tpl-ev-sofra.d2 .col { top: 356px; bottom: 416px; }
+.tpl-ev-sofra.d2 .sf-top { top: -80px; } .tpl-ev-sofra.d2 .sf-bot { top: 100px; }
+.tpl-ev-sofra.d3 .sf-card { top: 250px; bottom: 300px; left: 100px; right: 100px; } .tpl-ev-sofra.d3 .col { top: 270px; bottom: 318px; left: 140px; right: 140px; }
+.tpl-ev-sofra.d3 .sf-top { top: -150px; } .tpl-ev-sofra.d3 .sf-bot { top: 170px; }
+
+/* tezgah: warm paper, pennants and the counter; the goods get smaller as the text grows */
+.tpl-ev-tezgah { background-color: var(--paper); background-image: radial-gradient(ellipse 1100px 700px at 50% 88%, color-mix(in srgb, var(--accent) 34%, transparent), transparent), var(--pattern); }
+.tpl-ev-tezgah .col { left: 130px; right: 130px; top: 150px; bottom: 750px; }
+.tpl-ev-tezgah > svg.goods { transform-origin: 50% 1780px; }
+.tpl-ev-tezgah.d1 .col { bottom: 710px; } .tpl-ev-tezgah.d1 > svg.goods { transform: scale(.92); }
+.tpl-ev-tezgah.d2 .col { bottom: 560px; top: 120px; } .tpl-ev-tezgah.d2 > svg.goods { transform: scale(.8); }
+.tpl-ev-tezgah.d3 .col { bottom: 500px; top: 100px; } .tpl-ev-tezgah.d3 > svg.goods { transform: scale(.68); }

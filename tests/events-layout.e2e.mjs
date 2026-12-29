@@ -29,7 +29,7 @@ const variants = (T) => {
 };
 const cases = [];
 for (const T of TYPES.filter((t) => t.id !== 'sabah')) for (const [vn, values] of Object.entries(variants(T)))
-  for (const tpl of ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'ev-pano']) for (const theme of PRESETS.map((p) => p.id))
+  for (const tpl of ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'ev-pano', 'ev-sofra', 'ev-tezgah']) for (const theme of PRESETS.map((p) => p.id))
     for (const scale of [1, 1.05]) cases.push({ type: T.id, vn, values, tpl, theme, scale, guest: T.guest && vn !== 'kisa' ? 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu' : '', photo: T.guest && vn === 'sinir24' });
 
 const b = await chromium.launch();
@@ -75,7 +75,7 @@ for (const c of cases) {
       if (bu && bu.top < arch.bottom - 6) out.push('serit content overlaps the arch art');
     }
     // çerçeveli süslü düzenler: içerik kendi kutusunda kalır (kutu süslerin içinde biter)
-    if (c.tpl === 'ev-pano') {
+    if (['ev-pano', 'ev-sofra', 'ev-tezgah'].includes(c.tpl)) {
       const box = R($q('.lower')), lu = union(kids('.lower'));
       if (lu && (lu.top < box.top - 2 || lu.bottom > box.bottom + 2)) out.push('content leaves the frame (' + rel(lu.top) + '..' + rel(lu.bottom) + ' vs ' + rel(box.top) + '..' + rel(box.bottom) + ')');
     }

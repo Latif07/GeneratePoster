@@ -9,7 +9,7 @@ require('../js/type-kahvalti.js');
 require('../js/type-sbfoto.js');
 
 const SABAH = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'sb-mihrap'];
-const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'ev-pano'];
+const EV = ['ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'ev-pano', 'ev-sofra', 'ev-tezgah'];
 const KF = ['kf-buyuk', 'kf-kart', 'kf-sade', 'kf-sahne', 'kf-edit'];
 const sabahState = buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
 const evState = TY.buildEventState('etkinlik', { title: 'Gece', date: '2026-11-29', slots: [{ time: '19:00' }] }, { address: '197–205 High Street, Ponders End, EN3 4DZ' }).state;
@@ -38,12 +38,24 @@ test('every poster layout ends with the logo banner', () => {
     const KM = { 'kf-sahne': 'sahne', 'kf-edit': 'edit' }[name];
     const KV = name.startsWith('kv-') ? name.slice(3) : null;
     const SIK = { 'sb-mihrap': 'mihrap', 'ev-pano': 'pano' }[name];
-    const t = SIK ? require('../js/templates/yeni-sik.js')[SIK] : SF ? require('../js/templates/sf-foto.js') : KM ? require('../js/templates/kf-modern.js')[KM] : KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
+    const SOFRA = { 'ev-sofra': 'sofra', 'ev-tezgah': 'tezgah' }[name];
+    const t = SOFRA ? require('../js/templates/kermes-sofra.js')[SOFRA] : SIK ? require('../js/templates/yeni-sik.js')[SIK] : SF ? require('../js/templates/sf-foto.js') : KM ? require('../js/templates/kf-modern.js')[KM] : KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
     const h = t.render(state);
     assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
     assert.ok(i > 0, name + ' has a banner element');
     assert.ok(h.indexOf('class="title') < i || h.indexOf('class="title') < 0, name + ': the banner comes after the content');
     assert.ok(h.lastIndexOf('</div>') > i && h.slice(i).split('<div').length - 1 <= 9, name + ': the banner is the last block');
+  }
+});
+
+// The app page styles some bare class names (.card, .top ...); a poster using one would break on screen and in the PNG only.
+test('the new poster layouts use no class that app.css styles for the app itself', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'css', 'app.css'), 'utf8');
+  const appOwn = new Set([...css.matchAll(/(?:^|[},])\s*\.([a-z][\w-]*)/gm)].map((m) => m[1]).filter((c) => c !== 'badge'));
+  const { mihrap, pano } = require('../js/templates/yeni-sik.js'), { sofra, tezgah } = require('../js/templates/kermes-sofra.js');
+  for (const [t, state] of [[mihrap, sabahState], [pano, evState], [sofra, evState], [tezgah, evState]]) {
+    const used = [...t.render(state).matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/));
+    assert.deepStrictEqual(used.filter((c) => appOwn.has(c)), [], t.id);
   }
 });
