@@ -185,7 +185,7 @@
     const errs = $('#errors');
     errs.hidden = r.ok;
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
-    $('#download').disabled = !r.ok; $('#mDl').disabled = !r.ok;
+    ['#download', '#mDl', '#share', '#mShare'].forEach((id) => { $(id).disabled = !r.ok; });
     const mErr = $('#mErr'); mErr.hidden = r.ok; mErr.textContent = r.ok ? '' : r.errors[0];
     const wn = $('#warnings'); wn.hidden = !(r.ok && r.warnings && r.warnings.length); wn.innerHTML = wn.hidden ? '' : r.warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
     if (r.ok) lastStates[typeId] = r.state;
@@ -609,29 +609,56 @@
     $('#mPrev').addEventListener('click', () => setPrev(true));
     $('#closePrev').addEventListener('click', () => setPrev(false));
     $('#mDl').addEventListener('click', () => $('#download').click());
-    $('#download').addEventListener('click', async () => {
-      const r = buildCurrent(); if (!r.ok) return;
+    // Makes the PNG of the poster on screen; null when it is incomplete or the unverified text was not accepted
+    const makePng = async (btns, question) => {
+      const r = buildCurrent(); if (!r.ok) return null;
       if (typeId === 'sabah') {
         const bad = allContent().filter((x) => selected.includes(x.id) && x.verified === false);
-        if (bad.length && !window.confirm('Seçili ayet/hadis metni henüz bir hoca tarafından kontrol edilmedi:\n\n' + bad.map((x) => '• ' + x.source).join('\n') + '\n\nMetin, Arapça yazım ve kaynağı kontrol ettiniz mi? Yine de indirilsin mi?')) return;
+        if (bad.length && !window.confirm('Seçili ayet/hadis metni henüz bir hoca tarafından kontrol edilmedi:\n\n' + bad.map((x) => '• ' + x.source).join('\n') + '\n\nMetin, Arapça yazım ve kaynağı kontrol ettiniz mi? ' + question)) return null;
       }
-      const t = P.getTemplate(tplId), T = TY.getType(typeId), btn = $('#download'), label = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
-      const mDl = $('#mDl'), mLabel = mDl.textContent; mDl.disabled = true; mDl.textContent = btn.textContent;
+      const t = P.getTemplate(tplId), T = TY.getType(typeId), all = ['#download', '#mDl', '#share', '#mShare'].map($), labels = btns.map((b) => b.textContent);
+      all.forEach((b) => { b.disabled = true; }); btns.forEach((b) => { b.textContent = 'Hazırlanıyor…'; });
       try {
         const fid = effFormat(t), size = curSize(t), hq = $('#hq').checked ? 2 : 1;
         const pr = fid === 'a4' ? hq : (FMT.find((f) => f[0] === fid)[2] / size.w) * hq;
-        const blob = await P.exportPng(t.render(r.state, size), { width: size.w, height: size.h, pixelRatio: pr });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = F.fileNameFor(typeId === 'sabah' ? $('#date').value : eventValues[typeId].date, T.slug + (effFormat(t) === 'a4' ? '' : '-' + effFormat(t)));
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        const name = F.fileNameFor(typeId === 'sabah' ? $('#date').value : eventValues[typeId].date, T.slug + (fid === 'a4' ? '' : '-' + fid));
+        return { blob: await P.exportPng(t.render(r.state, size), { width: size.w, height: size.h, pixelRatio: pr }), name };
       } catch (err) {
         const errs = $('#errors'); errs.hidden = false;
         errs.innerHTML = '<li>PNG oluşturulamadı: ' + esc(err && err.message || err) + '</li>';
         const mErr = $('#mErr'); mErr.hidden = false; mErr.textContent = 'PNG oluşturulamadı: ' + (err && err.message || err);
-      } finally { btn.disabled = false; btn.textContent = label; mDl.disabled = false; mDl.textContent = mLabel; }
+        return null;
+      } finally { btns.forEach((b, i) => { b.textContent = labels[i]; }); all.forEach((b) => { b.disabled = false; }); }
+    };
+    $('#download').addEventListener('click', async () => {
+      const png = await makePng([$('#download'), $('#mDl')], 'Yine de indirilsin mi?');
+      if (png) download(png.blob, png.name);
     });
+
+    // Sharing hands the picture to WhatsApp and others through the phone's own share sheet. Browsers open that sheet only
+    // shortly after a tap; when drawing took too long the picture is kept and the button asks for one more tap.
+    const canShare = () => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }); } catch (e) { return false; } };
+    if (canShare()) {
+      const btns = [$('#share'), $('#mShare')], spans = btns.map((b) => b.querySelector('span'));
+      let ready = null;
+      const label = () => { btns.forEach((b) => b.classList.toggle('ready', !!ready)); spans.forEach((s) => { s.textContent = ready ? 'Hazır, gönder' : 'Paylaş'; }); };
+      const drop = () => { if (ready) { ready = null; label(); } };
+      ['input', 'change', 'click'].forEach((type) => document.addEventListener(type, (e) => { if (!e.target.closest('#share, #mShare')) drop(); }, true));
+      const share = async () => {
+        const file = ready || await makePng(spans, 'Yine de paylaşılsın mı?').then((png) => png && new File([png.blob], png.name, { type: 'image/png' }));
+        if (!file) return;
+        drop();
+        try { await navigator.share({ files: [file] }); }
+        catch (err) {
+          if (err && err.name === 'AbortError') return; // the user closed the share sheet
+          if (err && err.name === 'NotAllowedError') { ready = file; label(); return; }
+          const mErr = $('#mErr'), errs = $('#errors'), text = 'Paylaşılamadı. Posteri indirip galeriden gönderebilirsiniz.';
+          mErr.hidden = false; mErr.textContent = text; errs.hidden = false; errs.innerHTML = '<li>' + text + '</li>';
+        }
+      };
+      btns.forEach((b) => { b.hidden = false; b.addEventListener('click', share); });
+      $('#mDl').textContent = 'İndir'; // two buttons share the phone's bar
+    }
   }
 
   document.fonts.ready.then(init);
