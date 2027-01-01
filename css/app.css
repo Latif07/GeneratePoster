@@ -41,6 +41,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px s
 .preview.dim #scaler { opacity: .45; }
 #scaler { transform-origin: 0 0; width: max-content; }
 .actions .btn { width: 100%; min-height: 56px; }
+.actions .share-btn { margin-top: 8px; }
+.share-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.share-btn[hidden] { display: none; }
+.share-btn svg { flex: none; }
 .check { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
@@ -269,6 +273,8 @@ body { background: var(--ui-night); }
   .mbar { order: 4; flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--ui-sheet); border-top: 1px solid var(--ui-line); }
   .mbar .btn { flex: 1; min-height: 52px; background: var(--ui-clay); }
   .mbar .btn:disabled { background: #c9b6a8; }
+  .mbar:has(.share-btn:not([hidden])) .btn { padding: 0 8px; font-size: 15px; line-height: 1.15; }
+  .mbar .share-btn { background: #1f7a4d; }
   .mbar-err { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 700; color: #8a1f17; }
 
   /* full screen preview */
