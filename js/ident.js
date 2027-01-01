@@ -6,9 +6,9 @@
 
   const TESKILATLAR = [
     { id: 'merkez', label: 'Eğitim Merkezi', logo: null, name: '' },
-    { id: 'sube', label: 'Şube', logo: 'assets/logo-sube.png', name: '' },
-    { id: 'kadin', label: 'Kadınlar Kolları', logo: 'assets/logo-kadin.png', name: 'Kadınlar Kolları' },
-    { id: 'genc', label: 'Gençlik Kolları', logo: 'assets/logo-genclik.png', name: 'Gençlik Kolları' }
+    { id: 'sube', label: 'Şube', logo: 'assets/logo-sube-beyaz.png', name: '' },
+    { id: 'kadin', label: 'Kadınlar Kolları', logo: 'assets/logo-kadin-beyaz.png', name: 'Kadınlar Kolları' },
+    { id: 'genc', label: 'Gençlik Kolları', logo: 'assets/logo-genclik-beyaz.png', name: 'Gençlik Kolları' }
   ];
   const BIRIMLER = ['Eğitim', 'İrşad', 'Kurumsal İletişim', 'Sosyal Hizmetler', 'Hac ve Umre', 'Teşkilatlanma'];
   const DEFAULT_IDENT = { sube: 'Enfield', teskilat: 'sube', birim: '', web: 'www.icmg.org.uk', social: '', email: '' };
@@ -48,7 +48,7 @@
   function lockupHtml(ident) {
     const i = validateIdent(ident), t = teskilatOf(i.teskilat);
     if (t.id === 'merkez' && !i.birim) return null;
-    const logo = t.logo || 'assets/logo-sube.png';
+    const logo = t.logo || 'assets/logo-sube-beyaz.png';
     const lines = ['<b class="lk-sube">' + e(subeUpper(i)) + '</b>'];
     if (t.name) lines.push('<b class="lk-tes">' + e(t.name.toLocaleUpperCase('tr-TR')) + '</b>');
     if (i.birim) lines.push('<span class="lk-birim">' + e(i.birim) + '</span>');

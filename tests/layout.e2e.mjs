@@ -48,7 +48,7 @@ for (const c of cases) {
     }
     for (const s of ['.footer-strip', '.tpl-siluet-hap .foot']) {
       const e = document.querySelector('.poster ' + (s.startsWith('.tpl') ? s.replace('.tpl-siluet-hap ', '') : s));
-      if (e && getComputedStyle(e).backgroundColor !== 'rgb(255, 255, 255)') out.push('logo strip not white');
+      if (e && getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0, 3).reduce((x, y) => x + +y, 0) > 330) out.push('logo strip not dark');
     }
     return out;
   }, c);

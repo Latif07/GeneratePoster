@@ -1025,3 +1025,11 @@
 .tpl-ev.roomy.tpl-ev-pano .script { font-size: calc(108px * var(--sc, 1) * var(--ts, 1)); }
 .tpl-ev.roomy.tpl-ev-pano .lower { justify-content: center; gap: calc(44px * var(--ts, 1)); }
 .tpl-ev.roomy.tpl-ev-pano .n-1:not(.r) .s-time { font-size: calc(236px * var(--ts, 1)); }
+/* ---- Alt banner: koyu yeşil zemin, beyaz logo (tüm posterlerde ortak; en sonda, şablon kurallarını ezer) ---- */
+.poster .footer-strip, .poster.tpl-siluet-hap .foot { background: var(--primary-deep, #0d4a40); border-top: 4px solid var(--accent); color: #fff; }
+.poster .footer-strip .foot-left, .poster.tpl-siluet-hap .foot .wordmark ~ .addr { color: rgba(255,255,255,.86); }
+.poster .footer-strip .foot-addr, .poster.tpl-siluet-hap .foot .addr { color: #fff; }
+.poster .footer-strip .lockup { color: #fff; }
+.poster .footer-strip .lockup .lk-text { border-left-color: rgba(255,255,255,.55); }
+.poster .footer-strip .partner-logo { background: #fff; border-radius: 12px; padding: 6px 12px; box-sizing: content-box; }
+.poster.tpl-siluet-hap .foot .wordmark { filter: brightness(0) invert(1); opacity: .9; }

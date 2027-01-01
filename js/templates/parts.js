@@ -5,7 +5,7 @@
   const ID = isNode ? require('../ident.js') : window.Poster.ident;
   const e = F.escapeHtml;
 
-  const LOGO = 'assets/logo-icmg-egitim-merkezi.png';
+  const LOGO = 'assets/logo-merkez-beyaz.png';
 
   // Standart alt banner (her posterde zorunlu): solda ICMG adı, (varsa) ek kurum logosu, (isteğe bağlı) ortada adres, sağda logo.
   // partnerUrl: ek kurum logosu veri URL'si; opts: {address: string, compact: boolean}

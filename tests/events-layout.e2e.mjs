@@ -96,7 +96,7 @@ for (const c of cases) {
     const nb = $q('.notebox');
     if (nb) { const bx = R(nb); for (const li of $all('.notes li, .desc')) { const t = R(li); if (t.right > bx.right + 1 || t.bottom > bx.bottom + 1) out.push('note leaves its box'); } }
     // 6) logo yüzeyi beyaz
-    const fs = $q('.footer-strip'); if (fs && getComputedStyle(fs).backgroundColor !== 'rgb(255, 255, 255)') out.push('logo strip not white');
+    const fs = $q('.footer-strip'); if (fs && getComputedStyle(fs).backgroundColor.match(/\d+/g).slice(0, 3).reduce((x, y) => x + +y, 0) > 330) out.push('logo strip not dark');
     return out;
   }, c);
   if (problems.length) { fails++; if (process.env.ALL || fails <= 20) console.log('FAIL', c.type, c.vn, c.tpl, c.theme, '→', [...new Set(problems)].join('; ')); }

@@ -30,11 +30,11 @@ for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, i
     if (Math.abs(br.bottom - pr.bottom) > 1) out.push('banner is not flush with the bottom (' + Math.round(pr.bottom - br.bottom) + 'px gap)');
     if (Math.abs(br.width - pr.width) > 1) out.push('banner is not full width');
     if (br.height < 100 || br.height > 175) out.push('banner height ' + Math.round(br.height));
-    if (getComputedStyle(ban).backgroundColor !== 'rgb(255, 255, 255)') out.push('banner is not white');
+    { const bc = getComputedStyle(ban).backgroundColor.match(/\d+/g).map(Number); if (bc[0] + bc[1] + bc[2] > 330) out.push('banner is not dark'); }
     // bandın içindeki hiçbir öğe banttan taşmaz, yan yana öğeler birbirine binmez
     const kids = [...ban.children].map((k) => k.getBoundingClientRect());
     kids.forEach((r, i) => { if (r.left < br.left - 1 || r.right > br.right + 1 || r.top < br.top - 1 || r.bottom > br.bottom + 1) out.push('banner child ' + i + ' overflows'); if (i && r.left < kids[i - 1].right - 1) out.push('banner children ' + (i - 1) + '/' + i + ' overlap'); });
-    const logo = [...ban.querySelectorAll('img')].find((i) => /logo-icmg-egitim-merkezi|logo-sube|logo-kadin|logo-genclik/.test(i.getAttribute('src')));
+    const logo = [...ban.querySelectorAll('img')].find((i) => /logo-merkez-beyaz|logo-sube|logo-kadin|logo-genclik/.test(i.getAttribute('src')));
     if (!logo || !logo.naturalWidth) out.push('logo missing or not loaded'); else { const lr = logo.getBoundingClientRect(); if (lr.height < 28 || lr.right > pr.right - 10 || lr.bottom > pr.bottom) out.push('logo placement'); }
     // üstündeki içerik banda binmez
     for (const s of ['.bar', '.lower', '.body', '.invite', '.kf-info', '.kart-lower', '.speaker', '.qr-box', '.hadis']) {

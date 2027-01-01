@@ -19,9 +19,9 @@ test('teşkilat ve birim lockup üretir, HTML kaçırılır', () => {
   const h = ID.lockupHtml({ teskilat: 'kadin', birim: '<b>Eğitim</b>' });
   assert.match(h, /ENFIELD ŞUBESİ/);
   assert.match(h, /KADINLAR KOLLARI/);
-  assert.match(h, /logo-kadin\.png/);
+  assert.match(h, /logo-kadin-beyaz\.png/);
   assert.ok(!h.includes('<b>Eğitim</b>'));
-  assert.match(ID.lockupHtml({ teskilat: 'merkez', birim: 'İrşad' }), /logo-sube\.png/);
+  assert.match(ID.lockupHtml({ teskilat: 'merkez', birim: 'İrşad' }), /logo-sube-beyaz\.png/);
 });
 test('sosyal medya ve e-posta tek satırda birleşir', () => {
   const l = ID.footLines({ web: 'icmg.org.uk', social: '@icmg', email: 'a@b.c' });

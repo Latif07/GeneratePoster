@@ -40,7 +40,7 @@ test('every poster layout ends with the logo banner', () => {
     const SIK = { 'sb-mihrap': 'mihrap', 'ev-pano': 'pano' }[name];
     const t = SIK ? require('../js/templates/yeni-sik.js')[SIK] : SF ? require('../js/templates/sf-foto.js') : KM ? require('../js/templates/kf-modern.js')[KM] : KV ? require('../js/templates/kv-liste.js')[KV] : YENI[name] ? require('../js/templates/ev-yeni.js')[YENI[name]] : require('../js/templates/' + name + '.js');
     const h = t.render(state);
-    assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube.png'), name + ' has the logo');
+    assert.ok(h.includes('src="' + parts.LOGO + '"') || h.includes('assets/logo-sube-beyaz.png'), name + ' has the logo');
     const i = Math.max(h.lastIndexOf('class="footer-strip'), h.lastIndexOf('class="foot"'));
     assert.ok(i > 0, name + ' has a banner element');
     assert.ok(h.indexOf('class="title') < i || h.indexOf('class="title') < 0, name + ': the banner comes after the content');
