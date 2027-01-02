@@ -22,6 +22,23 @@ await p.click('.type-btn:has-text("Ekstra etkinlik")');
 await p.fill('[data-key="title"]', 'Gençlik Gecesi');
 await p.click('#resetPoster');
 check('reset clears event form', (await p.inputValue('[data-key="title"]')) === '');
+// tarih: seçilen gün yenilemede kalır, geçmiş gün sıradaki pazara döner; geçmiş tarihli etkinlik uyarır
+const iso = (days) => p.evaluate((n) => { const d = new Date(); d.setDate(d.getDate() + n); return Poster.format.localIso(d); }, days);
+const reload = async () => { await p.reload(); await p.evaluate(() => document.fonts.ready); };
+const past = async () => /Seçilen tarih geçmiş/.test(await p.locator('#warnings:not([hidden])').allInnerTexts().then((l) => l.join()));
+const future = await iso(40), today = await iso(0), yesterday = await iso(-1);
+await p.click('.type-btn[data-type="sabah"]');
+for (const day of [future, today]) { await p.fill('#date', day); await reload(); check('sabah date survives reload ' + day, (await p.inputValue('#date')) === day && !(await past())); }
+await p.fill('#date', yesterday); check('a past sabah date warns', await past());
+await p.setViewportSize({ width: 390, height: 844 }); check('the warning is next to the download button on a phone', await p.locator('#mWarn').isVisible() && await p.locator('#mDl').isVisible()); await p.setViewportSize({ width: 1300, height: 1800 });
+await reload();
+check('a past sabah date becomes the next Sunday', (await p.inputValue('#date')) === await p.evaluate(() => Poster.format.nextSunday(new Date())) && !(await past()));
+await p.click('.type-btn:has-text("Kermes")');
+await p.fill('.slot-row [data-f="time"] >> nth=0', '10:00');
+await p.fill('[data-key="date"]', yesterday); await reload();
+check('an event reopened with a past date warns', (await p.inputValue('[data-key="date"]')) === yesterday && await past());
+await p.fill('[data-key="dateEnd"]', future); check('an event that has not ended does not warn', !(await past()));
+await p.fill('[data-key="dateEnd"]', '');
 // sığmama uyarısı: çok uzun başlık/not
 await p.click('.type-btn:has-text("Kermes")');
 await p.fill('[data-key="date"]', '2026-06-05'); await p.fill('.slot-row [data-f="time"] >> nth=0', '10:00');
