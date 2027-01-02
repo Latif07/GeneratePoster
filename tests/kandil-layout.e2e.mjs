@@ -29,7 +29,7 @@ const res = await p.evaluate(async () => {
       await look([t, k.bir, pn, preset.id, scale].join(' '), t, st, t === 'kn-asma' ? ['.kn-merkez', '.script', 'h1', '.kn-when', '.kn-prog, .kn-greet', '.kn-msg', '.kn-cta'] : t === 'kn-hilal' ? ['.kn-merkez', '.script', 'h1', '.kn-when', '.kn-prog, .kn-greet', '.kn-msg', '.kn-cta'] : ['.kn-merkez', 'h1', '.kn-title .script', '.kn-when', '.kn-prog, .kn-greet', '.kn-msg', '.kn-cta']);
     }
     for (const ids of [['hadis-hac-umre'], ['hadis-gece'], ['kaf-39'], ['hadis-nur'], []]) for (const guestName of ['', 'Prof. Dr. Muhammed Abdurrahman Yılmazoğlu']) for (const t of ['sb-safak', 'sb-saf', 'sb-saat', 'sb-gece']) {
-      const st = Poster.buildState({ date: '2026-11-25', time: '06.10', itemIds: ids, guestName, address: A, theme }).state;
+      const st = Poster.buildState({ date: '2026-11-25', time: '06.10', itemIds: ids, content: Poster.content.CONTENT.concat(Poster.content.HELD), guestName, address: A, theme }).state;
       await look([t, ids, guestName.length, preset.id, scale].join(' '), t, st, ['.merkez', 'h1', '.script, .sb-sub, .sb-date', '.sb-pill, .sb-row, .sb-big, .sb-mid', '.sb-rule', '.sb-guest', '.hadis']);
     }
   }
