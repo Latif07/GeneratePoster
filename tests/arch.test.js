@@ -1,12 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { CONTENT, HELD } = require('../js/content.js');
 const { buildState } = require('../js/state.js');
 const serit = require('../js/templates/siluet-serit.js');
 const hap = require('../js/templates/siluet-hap.js');
 const konuklu = require('../js/templates/konuklu.js');
 
 const ADDR = '197–205 High Street, Ponders End, EN3 4DZ';
-const mk = (over) => buildState({ date: '2026-10-25', time: '6.10', itemIds: ['hadis-nur'], address: ADDR, ...over }).state;
+const mk = (over) => buildState({ date: '2026-10-25', time: '6.10', itemIds: ['hadis-nur'], content: CONTENT.concat(HELD), address: ADDR, ...over }).state;
 
 test('siluet-serit shows date pill, SAAT label, dot time and address', () => {
   const h = serit.render(mk({}));

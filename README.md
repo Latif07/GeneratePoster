@@ -63,6 +63,7 @@ Her posterin en altında standart ICMG logo bandı bulunur (beyaz şerit, "Islam
 `js/content.js` içindeki ayet ve hadis metinleri hazırlanırken derlenmiştir ve **hepsi `verified: false`** işaretlidir.
 Posterde kullanmadan önce hocanızın/imamınızın Arapça metni, mealini ve kaynağı kontrol etmesini rica ediyoruz.
 Kontrol edilen kaydın `verified` değerini `true` yapın, hatalı olanı düzeltin.
+Kaynağı doğrulanamayan 5 hadis aynı dosyadaki `HELD` listesinde bekler ve sitede görünmez; doğrulananı `CONTENT` listesine taşıyın.
 
 ## Logo
 Logo, gönderilen örnek posterlerden kırpıldı (`assets/logo-icmg-egitim-merkezi.png`). Baskıda daha net çıkması için

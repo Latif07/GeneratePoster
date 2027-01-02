@@ -50,6 +50,6 @@ test('hazır programlar kapalı; kandil ve sabah buluşması açık', () => {
   assert.ok(!ids.includes('egitim') && TY.TYPES.some((t) => t.id === 'egitim'));
 });
 test('yeni sabah düzenleri saat, tarih, adres ve konuğu basar', () => {
-  const s = buildState({ date: '2026-10-25', time: '6.10', itemIds: ['hadis-nur'], address: '197 High Street, EN3', guestName: 'A&B' }).state;
+  const s = buildState({ date: '2026-10-25', time: '6.10', itemIds: ['hadis-nur'], content: require('../js/content.js').HELD, address: '197 High Street, EN3', guestName: 'A&B' }).state;
   for (const t of Object.values(SB)) { const h = t.render(s); for (const x of ['06:10', '25 EKİM 2026', 'PAZAR', 'A&amp;B', '197 High Street', 'class="hadis']) assert.ok(h.includes(x), t.id + ' ' + x); }
 });

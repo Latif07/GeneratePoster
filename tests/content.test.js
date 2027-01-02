@@ -2,12 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../js/content.js');
 
-test('content has at least 12 entries with unique ids', () => {
-  assert.ok(C.CONTENT.length >= 12);
-  assert.equal(new Set(C.CONTENT.map((x) => x.id)).size, C.CONTENT.length);
+test('content has at least 10 entries; the 5 held back are kept apart, and no id is used twice', () => {
+  const all = C.CONTENT.concat(C.HELD);
+  assert.ok(C.CONTENT.length >= 10);
+  assert.equal(C.HELD.length, 5);
+  assert.equal(new Set(all.map((x) => x.id)).size, all.length);
 });
 test('every entry has tr text, source and a verified flag', () => {
-  for (const x of C.CONTENT) {
+  for (const x of C.CONTENT.concat(C.HELD)) {
     assert.ok(x.tr && x.tr.trim(), x.id + ' tr');
     assert.ok(x.source && x.source.trim(), x.id + ' source');
     assert.equal(typeof x.verified, 'boolean', x.id + ' verified');
