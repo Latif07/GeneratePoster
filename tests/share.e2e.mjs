@@ -32,11 +32,11 @@ ok(/\.png$/.test(s.name) && s.type === 'image/png' && s.w > 500 && s.h > 500, 'd
 ok(await label(p) === 'Paylaş', 'düğme eski hâline döndü');
 
 await p.evaluate(() => { window.__mode = 'NotAllowedError'; }); await p.click('#mShare');
-await p.waitForFunction(() => /Hazır/.test(document.querySelector('#mShare').textContent), null, { timeout: 30000 });
+await p.waitForFunction(() => /Hazır, gönder/.test(document.querySelector('#mShare').textContent), null, { timeout: 30000 });
 await p.evaluate(() => { window.__mode = 'ok'; }); await p.click('#mShare');
 await p.waitForFunction(() => window.__shared.length === 2, null, { timeout: 1500 }); ok(true, 'ikinci dokunuş hazır resmi hemen gönderir');
 await p.evaluate(() => { window.__mode = 'NotAllowedError'; }); await p.click('#mShare');
-await p.waitForFunction(() => /Hazır/.test(document.querySelector('#mShare').textContent), null, { timeout: 30000 });
+await p.waitForFunction(() => /Hazır, gönder/.test(document.querySelector('#mShare').textContent), null, { timeout: 30000 });
 await p.click('.tabs [data-tab="renk"]'); ok(await label(p) === 'Paylaş', 'posterde değişiklik olabilecekse hazır resim atılır');
 
 await p.evaluate(() => { window.__mode = 'AbortError'; }); await p.click('#mShare'); await p.waitForTimeout(300); await idle(p);

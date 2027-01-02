@@ -75,13 +75,14 @@
   }
 
   // Yerel saate göre bir sonraki Pazar (bugün Pazar ise bugün), 'YYYY-MM-DD'
+  const localIso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   function nextSunday(from) {
     const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
     d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    return localIso(d);
   }
 
-  const api = { formatTime, dateParts, dateRange, dateShort, fileNameFor, escapeHtml, lengthClass, nextSunday };
+  const api = { formatTime, dateParts, dateRange, dateShort, fileNameFor, escapeHtml, lengthClass, localIso, nextSunday };
   if (typeof module !== 'undefined') module.exports = api;
   else (window.Poster = window.Poster || {}).format = api;
 })();

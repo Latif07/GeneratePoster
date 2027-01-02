@@ -20,7 +20,7 @@
   const lastStates = {};
 
   // Türün güne göre önerisi (örn. sıradaki kandil ve tarihi)
-  const typeFresh = (id) => { const t = TY.getType(id), d = new Date(); return t.fresh ? t.fresh(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')) : {}; };
+  const typeFresh = (id) => { const t = TY.getType(id), d = new Date(); return t.fresh ? t.fresh(F.localIso(d)) : {}; };
 
   // Tek türün varsayılan girdileri (tarih: bir sonraki Pazar)
   const freshValues = (id) => { const v = TY.defaultValues(id); v.date = F.nextSunday(new Date()); return Object.assign(v, typeFresh(id)); };
@@ -184,6 +184,13 @@
     $('#dlSum').textContent = SHORT_FMT[effFormat(P.getTemplate(tplId))] + ($('#hq').checked ? ' · 2×' : '');
   }
 
+  // A poster opened again after the event still carries the old date
+  function pastDateWarning() {
+    const v = typeId === 'sabah' ? { date: $('#date').value } : eventValues[typeId];
+    const last = F.dateParts(v.dateEnd) ? v.dateEnd : v.date;
+    return F.dateParts(last) && last < F.localIso(new Date()) ? ['Seçilen tarih geçmiş: ' + F.dateShort(last) + ' ' + last.slice(0, 4) + '. Yeni bir poster için tarihi değiştirin.'] : [];
+  }
+
   function renderAll() {
     const r = buildCurrent();
     const errs = $('#errors');
@@ -191,7 +198,10 @@
     errs.innerHTML = r.ok ? '' : r.errors.map((e) => '<li>' + esc(e) + '</li>').join('');
     ['#download', '#mDl', '#share', '#mShare'].forEach((id) => { $(id).disabled = !r.ok; });
     const mErr = $('#mErr'); mErr.hidden = r.ok; mErr.textContent = r.ok ? '' : r.errors[0];
-    const wn = $('#warnings'); wn.hidden = !(r.ok && r.warnings && r.warnings.length); wn.innerHTML = wn.hidden ? '' : r.warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
+    const pastDate = r.ok ? pastDateWarning() : [], warnings = r.ok ? (r.warnings || []).concat(pastDate) : [];
+    // on phones the list above is scrolled away, so the date is also said next to the download button
+    const mWarn = $('#mWarn'); mWarn.hidden = !pastDate.length; mWarn.textContent = pastDate.join('');
+    const wn = $('#warnings'); wn.hidden = !warnings.length; wn.innerHTML = warnings.map((e) => '<li>' + esc(e) + '</li>').join('');
     if (r.ok) lastStates[typeId] = r.state;
     const state = r.ok ? r.state : (typeId === 'sabah' ? (lastStates.sabah || fallbackState()) : fallbackState());
     if (state) { state.ident = ident; state.showHijri = showHijri; }
@@ -481,7 +491,7 @@
     draw();
   }
 
-  const saveForm = () => store.set('poster.form', { time: $('#time').value, address: $('#address').value, guestName: $('#guestName').value, selected });
+  const saveForm = () => store.set('poster.form', { date: $('#date').value, time: $('#time').value, address: $('#address').value, guestName: $('#guestName').value, selected });
 
   // Bu türün (sabah veya etkinlik) tüm girdilerini varsayılana döndürür
   function resetPoster() {
@@ -500,8 +510,9 @@
   }
 
   function init() {
-    $('#date').value = F.nextSunday(new Date());
     const saved = store.get('poster.form', {}) || {};
+    // a chosen date is kept until that day is over
+    $('#date').value = F.dateParts(saved.date) && saved.date >= F.localIso(new Date()) ? saved.date : F.nextSunday(new Date());
     if (saved.time) $('#time').value = saved.time;
     if (saved.address) $('#address').value = saved.address;
     if (typeof saved.guestName === 'string') $('#guestName').value = saved.guestName.slice(0, 80);
