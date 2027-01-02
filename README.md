@@ -124,9 +124,9 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 ## Çıktı boyutları
 "Boyut ve kalite" (telefonda "Boyut") seçeneklerinden A4 baskı (2480 px genişlik; "2×" kutusuyla daha büyük), Instagram 4:5 (1080×1350) ve Story / WhatsApp 9:16 (1080×1920) seçilir. Hazır programlar (Çerçeveli ve Renkli başlık düzenleri) üç boyutu da yerel olarak çizer; içerik boyuta göre yeniden yerleşir ve alt banner her zaman en altta kalır. Sabah, bayram, kermes/etkinlik ve konferans düzenleri yalnızca A4 çıktı verir (diğer boyut düğmeleri pasif görünür).
 
-## Fotoğraflı davet (kahvaltı, ikram…)
+## Kahvaltı ve davet
 
-"Hazır programlar" altındaki **Fotoğraflı davet** türü, yeşil başlıklı, ana fotoğraflı ve üç küçük fotoğraflı davet afişleri içindir (örn. aile kahvaltısı). On iki düzeni var: Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid) İki sütun, İki fotoğraf (yan yana) Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmezse yerine çizimli yer tutucu görünür. Fotoğraflar yalnız bu cihazda saklanır.
+Ana listedeki **Kahvaltı ve davet** türü kahvaltı, iftar ve ikram davetleri içindir. On üç düzeni var: Sabah sofrası (gün doğumu), Klasik (kemerli), Tam sayfa fotoğraf, Mozaik, Fotoğraf şeridi, Hatıra fotoğrafları (polaroid), İki sütun, İki fotoğraf (yan yana), Yatay (2000×1500), Daireler, Çerçeveli, Hikaye (1200×2133) ve Kare (1500×1500). Fotoğraf yüklenmeyen alanlarda çizilmiş kahvaltı sofrası görünür (`js/templates/sofra.js`). Fotoğraflar yalnız bu cihazda saklanır.
 
 ## Modern düzenler
 

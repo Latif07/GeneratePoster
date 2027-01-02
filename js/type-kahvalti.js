@@ -6,7 +6,7 @@
   const clip = TY.clip;
 
   const kahvalti = {
-    id: 'kvfoto', label: 'Fotoğraflı davet (kahvaltı, ikram…)', slug: 'fotografli-davet', group: 'program',
+    id: 'kvfoto', label: 'Kahvaltı ve davet', slug: 'fotografli-davet',
     motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 1, range: false, guest: false, slotPlace: false,
     fields: [
       { key: 'ust', kind: 'text', label: 'Üst satır', def: 'ICMG ENFIELD · ÖĞRENCİ VE VELİ BULUŞMASI', max: 60 },
@@ -16,7 +16,7 @@
       { key: 'time', kind: 'text', label: 'Saat', def: '10:30', max: 12 },
       { key: 'davet', kind: 'text', label: 'Davet cümlesi', def: 'Öğrencilerimiz ve velilerimiz ailecek davetlidir.', max: 70 },
       { key: 'not', kind: 'text', label: 'Alt not (isteğe bağlı)', def: 'Dilerseniz ikramlıklarınızla kahvaltımıza katkıda bulunabilirsiniz.', max: 90 },
-      { key: 'foto1', kind: 'photo', label: 'Ana fotoğraf (büyük; boşsa çizim kullanılır)' },
+      { key: 'foto1', kind: 'photo', label: 'Ana fotoğraf (büyük; boşsa sofra çizimi çıkar)' },
       { key: 'foto2', kind: 'photo', label: 'Küçük fotoğraf 1' },
       { key: 'foto3', kind: 'photo', label: 'Küçük fotoğraf 2' },
       { key: 'foto4', kind: 'photo', label: 'Küçük fotoğraf 3' }

@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1600, height: 2100 } });
 await p.goto('http://localhost:8765/tests/preview.html'); await p.evaluate(() => document.fonts.ready);
-const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit', 'pl-liste', 'hf-liste', 'kv-klasik', 'kv-ustte', 'kv-mozaik', 'kv-serit', 'kv-polaroid', 'kv-bolme', 'kv-iki', 'kv-yatay', 'kv-daire', 'kv-cerceve', 'kv-hikaye', 'kv-kare', 'sb-gece', 'sb-safak', 'sb-saf', 'sb-saat', 'kn-mahya', 'kn-asma', 'kn-hilal', 'pg-modern', 'pg-koyu', 'kf-sahne', 'kf-edit', 'sf-foto', 'sb-mihrap', 'ev-pano'];
+const ids = ['sade', 'ayetli', 'siluet-serit', 'siluet-hap', 'konuklu', 'ev-cerceve', 'ev-kemer', 'ev-serit', 'ev-fener', 'ev-bayrak', 'ev-rozet', 'ev-hilal', 'ev-medalyon', 'ev-pencere', 'ev-ay', 'kf-buyuk', 'kf-kart', 'kf-sade', 'pg-kart', 'pg-serit', 'pl-liste', 'hf-liste', 'kv-sabah', 'kv-klasik', 'kv-ustte', 'kv-mozaik', 'kv-serit', 'kv-polaroid', 'kv-bolme', 'kv-iki', 'kv-yatay', 'kv-daire', 'kv-cerceve', 'kv-hikaye', 'kv-kare', 'sb-gece', 'sb-safak', 'sb-saf', 'sb-saat', 'kn-mahya', 'kn-asma', 'kn-hilal', 'pg-modern', 'pg-koyu', 'kf-sahne', 'kf-edit', 'sf-foto', 'sb-mihrap', 'ev-pano'];
 let bad = 0;
 const IDENTS = [null, { teskilat: 'kadin', birim: 'Kurumsal İletişim', web: 'www.icmg.org.uk', social: '@icmgenfieldkadin', email: 'enfield@icmg.org.uk' }, { teskilat: 'genc', birim: 'Sosyal Hizmetler', web: 'icmgenfield.org.uk', social: '', email: '' }, { teskilat: 'sube', birim: '', web: '', social: '', email: '' }];
 for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, ident] of IDENTS.entries()) {
@@ -23,7 +23,7 @@ for (const id of ids) for (const theme of ['zumrut', 'siyah']) for (const [ii, i
     else state = Poster.buildState({ date: '2026-11-29', time: '6:45', itemIds: ['hadis-himaye'], guestName: 'Ali Veli', address: addr, theme: preset }).state;
     if (ident) state.ident = ident;
     document.getElementById('stage').innerHTML = Poster.getTemplate(id).render(state);
-    await document.fonts.ready; await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    await document.fonts.ready; await Promise.all([...document.querySelectorAll('.poster img')].map((i) => i.decode().catch(() => {}))); await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     const root = document.querySelector('.poster'), pr = root.getBoundingClientRect(), out = [];
     const ban = root.querySelector('.footer-strip, .foot');
     if (!ban) return ['no banner'];

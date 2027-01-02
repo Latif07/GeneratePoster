@@ -21,7 +21,7 @@ const kvState = TY.buildEventState('kvfoto', { ...TY.defaultValues('kvfoto'), da
 const sfState = TY.buildEventState('sbfoto', { ...TY.defaultValues('sbfoto'), date: '2026-11-29' }, {}).state;
 const SB = require('../js/templates/sb-modern.js'), KN = require('../js/templates/kandil.js');
 const knState = TY.buildEventState('kandil', { ...TY.defaultValues('kandil'), date: '2027-01-04' }, {}).state;
-const all = [...Object.values(SB).map((t) => [t.id, sabahState, t]), ...Object.values(KN).map((t) => [t.id, knState, t]), ['sf-foto', sfState], ['kv-klasik', kvState], ['kv-ustte', kvState], ['kv-mozaik', kvState], ...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
+const all = [...Object.values(SB).map((t) => [t.id, sabahState, t]), ...Object.values(KN).map((t) => [t.id, knState, t]), ['sf-foto', sfState], ['kv-sabah', kvState], ['kv-klasik', kvState], ['kv-ustte', kvState], ['kv-mozaik', kvState], ...SABAH.map((n) => [n, sabahState]), ...EV.map((n) => [n, evState]), ...KF.map((n) => [n, kfState]), ['pl-liste', plState], ['hf-liste', hfState]];
 
 test('footerStrip draws the standard banner, with optional centre address and compact size', () => {
   assert.ok(parts.footerStrip().includes('ENFIELD ŞUBESİ'), 'default identity is Enfield Şubesi');

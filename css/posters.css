@@ -1101,3 +1101,30 @@
 .tpl-ev-bayrak.d2:not(.d3) .lower { bottom: 390px; }
 .tpl-ev-medalyon.cok .slots { flex-direction: column; gap: 12px; align-items: center; } .tpl-ev-medalyon.cok .slot { flex: none; max-width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 24px; } .tpl-ev-medalyon.cok .s-place { margin-top: 0; }
 .tpl-ev-medalyon.cok .slots:not(.r) .s-time { font-size: calc(104px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-medalyon.cok .slots.r .s-time { font-size: calc(70px * var(--k, 1) * var(--ts, 1)); }
+
+/* ---- Kahvaltı ve davet: ışıklı zeminler, sofra çizimi ---- */
+.tpl-kv .scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.tpl-kv { background-image: none !important; }
+.tpl-kv .kv-empty { display: block; background: var(--sand); background-image: none; } .tpl-kv .kv-empty .sofra { width: 100%; height: 100%; display: block; fill: none; stroke: none; }
+.tpl-kv .kv-ph { box-shadow: 0 20px 46px rgba(30,15,0,.34); }
+.tpl-kv .kv-pill { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 62%, #fff3cc), var(--accent) 45%, color-mix(in srgb, var(--accent) 84%, #7a4a10)); border-color: #fffaf0; box-shadow: 0 16px 36px rgba(40,20,0,.38); }
+.tpl-kv .kv-title { text-shadow: 0 6px 26px rgba(0,0,0,.32); } .tpl-kv-daire .kv-title, .tpl-kv-cerceve .kv-title, .tpl-kv-sabah .kv-title { color: var(--primary-deep); text-shadow: none; }
+.tpl-kv .kv-note { background: color-mix(in srgb, #fffaf0 90%, var(--accent)); box-shadow: 0 8px 20px rgba(40,20,0,.16); }
+.tpl-kv-klasik .kv-tx, .tpl-kv-klasik .kv-arches, .tpl-kv .kv-tail { z-index: 1; }
+.tpl-kv-serit .kv-band { display: none; } .tpl-kv-serit .kv-strip { border-bottom: 8px solid var(--accent); background: var(--accent); } .tpl-kv-serit .kv-davet { color: var(--on-primary); }
+.tpl-kv-yatay .kv-lp { background: none; } .tpl-kv-hikaye .kv-s2 { width: 515px; } .tpl-kv-hikaye .kv-s2:nth-child(2) { left: 545px; }
+.tpl-kv-sabah .kv-tx14 { position: absolute; left: 60px; right: 60px; top: 56px; display: flex; flex-direction: column; align-items: center; }
+.tpl-kv-sabah .kv-top { color: var(--primary-deep); } .tpl-kv-sabah .kv-slogan { color: var(--primary); font-size: 92px; } .tpl-kv-sabah .kv-title { margin-top: 12px; }
+.tpl-kv-sabah .kv-sun { left: 230px; top: 620px; width: 1040px; height: 740px; border-radius: 50% 50% 30px 30px / 62% 62% 30px 30px; box-shadow: 0 0 0 7px var(--accent), 0 0 0 32px var(--primary), 0 0 0 37px var(--accent), 0 0 0 62px var(--primary-deep), 0 0 0 67px var(--accent), 0 30px 80px 50px rgba(50,20,0,.32); }
+.tpl-kv-sabah .kv-p14 { top: 1312px; height: 130px; } .tpl-kv-sabah .kv-davet { color: var(--on-primary); font-size: 54px; } .tpl-kv-sabah .kv-tail14 { top: 1500px; }
+.tpl-kv-sabah.kv-has .kv-sun { top: 600px; height: 620px; } .tpl-kv-sabah.kv-has .kv-p14 { top: 1172px; } .tpl-kv-sabah.kv-has .kv-tail14 { top: 1620px; } .tpl-kv-sabah.kv-has .kv-davet { font-size: 46px; } .tpl-kv-sabah.kv-has .kv-note { margin-top: 16px; padding: 13px 40px; font-size: 30px; }
+.tpl-kv-sabah .kv-rowx { position: absolute; left: 0; right: 0; top: 1340px; display: flex; justify-content: center; gap: 44px; } .tpl-kv-sabah .kv-rx { position: relative; width: 240px; height: 240px; border-radius: 50%; border: 8px solid var(--accent); box-sizing: border-box; }
+.tpl-kv .kv-davet, .tpl-kv .kv-note { text-wrap: balance; } .tpl-kv-sabah .kv-davet { font-size: 50px; }
+.tpl-kv-cerceve .kv-c2 { width: 605px; } .tpl-kv-cerceve .kv-c2:nth-child(2) { left: 635px; }
+.tpl-kv-klasik .kv-arch:nth-child(2) { left: 460px; } .tpl-kv-klasik .kv-arch:nth-child(3) { left: 920px; }
+.tpl-kv-bolme .kv-top, .tpl-kv-yatay .kv-top, .tpl-kv-bolme .kv-slogan, .tpl-kv-yatay .kv-slogan { color: #fff3d2; }
+/* Uzun metinler: üst satır ve not küçülür, üç satırlı başlıkta süs kalkar */
+.tpl-kv .kv-top.kv-uz { letter-spacing: .1em; padding-left: .1em; font-size: 25px; } .tpl-kv-bolme .kv-top.kv-uz, .tpl-kv-yatay .kv-top.kv-uz { font-size: 21px; } .tpl-kv-hikaye .kv-top.kv-uz { font-size: 21px; letter-spacing: .06em; }
+.tpl-kv .kv-tail .kv-note.kv-uz { font-size: 25px; } .tpl-kv-hikaye .kv-tail .kv-note.kv-uz { font-size: 24px; padding: 10px 30px; margin-top: 10px; }
+.tpl-kv.kv-3 .kv-top + .kv-slogan + .kv-div, .tpl-kv.kv-3 .kv-tx .kv-div { display: none; }
+.tpl-kv-hikaye .kv-tail12 { top: 1778px; }
