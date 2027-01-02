@@ -5,7 +5,7 @@
   const e = F.escapeHtml;
 
   // Başlık uzunluğuna göre boyut sınıfı (tl-l ≤14, tl-m ≤24, tl-s daha uzun)
-  const titleClass = (t) => (t.length <= 14 ? 'tl-l' : t.length <= 24 ? 'tl-m' : 'tl-s');
+  const titleClass = (t) => (t.length <= 14 ? 'tl-l' : t.length <= 24 ? (t.length <= 16 ? 'tl-m tl-k' : 'tl-m') : 'tl-s');
 
   const bismillah = (s) => (s.bismillah ? '<p class="bismillah" dir="rtl" lang="ar">' + P.BISMILLAH + '</p>' : '');
   const scriptClass = (t) => (t.length <= 14 ? 'sc-l' : t.length <= 20 ? 'sc-m' : 'sc-s');

@@ -2,6 +2,8 @@
   // Üç yeni şık bayram/kermes/etkinlik düzeni: Altın medalyon, Kemerli pencere, Gece ve hilal
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const A = isNode ? require('./sahne.js') : window.Poster.sahne;
+  const S = isNode ? require('./ev-sahne.js') : window.Poster.evs;
   const EV = isNode ? require('./ev-parts.js') : window.Poster.ev;
   const D = isNode ? require('./ev-deco.js') : window.Poster.deco;
   const TYPES = ['bayram', 'bayramlasma', 'kermes', 'etkinlik'];
@@ -19,19 +21,19 @@
 
   const head = (s) => '<div class="head">' + EV.bismillah(s) + EV.titleBlock(s) + EV.datePill(s) + '</div>';
   const lower = (s) => '<div class="lower">' + EV.guestBlock(s) + P.slotsBlock(s, 'dot') + EV.noteBox(s) + EV.extras(s, true) + EV.qrRow(s) + '</div>';
-  const root = (id, s) => '<div class="poster tpl-ev tpl-ev-' + id + ' ' + EV.density(s) + '" style="' + P.rootStyle(s, 1500, 2000) + '">';
+  const root = (id, s) => '<div class="poster tpl-ev tpl-ev-' + id + ' ' + EV.density(s) + (/d2/.test(EV.density(s)) ? '' : s.slots.length === 1 ? ' tek' : ' tek cok') + '" style="' + P.rootStyle(s, 1500, 2000) + '">';
   const foot = (s) => P.footerStrip(null, { address: s.address, ident: s.ident });
 
   // 1) Altın medalyon: koyu zemin, içeriğin arkasında dev sekizgen yıldız rozeti
   const medalyon = {
     id: 'ev-medalyon', name: 'Altın medalyon', size: { w: 1500, h: 2000 }, types: TYPES,
     render(s) {
-      const cx = 750, cy = 1260;
-      const art = D.svg(
-        starRing(cx, cy, 590, 470, 16, SW('sand', 3, .55)) +
-        starRing(cx, cy, 500, 400, 16, SW('sand', 2, .35)) +
-        circle(cx, cy, 380, V('primary-deep', .55)) + circle(cx, cy, 380, SW('sand', 4, .8)) + circle(cx, cy, 360, SW('sand', 1.5, .5)) +
-        D.stars(11, 26, [0, 120, 1500, 800], [[150, 180, 1350, 760]]) + D.crescent(1300, 250, 62, V('sand')) + D.crescent(210, 330, 38, V('accent')));
+      const u = P.uid(), wide = /d2/.test(EV.density(s)), cx = 750, cy = 1260, gold = (w, op) => 'fill:none;stroke:url(#' + u + 'd);stroke-width:' + w + ';stroke-opacity:' + op;
+      const pts = Array.from({ length: 32 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 16, r = i % 2 ? 490 : 590; return f(cx + r * Math.cos(a)) + ',' + f(cy + r * Math.sin(a)); }).join(' L');
+      const art = A.svg(S.night(u, 2000, 150, [[170, 170, 1330, 720], [150, 660, 1350, 1860]]) + S.rectG(0, 0, 1500, 2000, u + 'v') + A.glow(u + 'g', cx, cy, 900, 900, A.mix('var(--accent)', 75, '#ffd98a'), .5) + A.shadow(wide ? 'M96,836 H1404 V1802 H96 Z' : 'M' + pts + ' Z', 60, .1) +
+        (wide ? '<rect x="96" y="836" width="1308" height="966" rx="60" fill="url(#' + u + 'f)" style="stroke:url(#' + u + 'd);stroke-width:9"/><rect x="118" y="858" width="1264" height="922" rx="44" style="' + gold(2.5, .7) + '"/>' : '<path d="M' + pts + ' Z" fill="url(#' + u + 'f)" style="stroke:url(#' + u + 'd);stroke-width:9"/>' + starRing(cx, cy, 555, 462, 16, gold(2.5, .7)) + circle(cx, cy, 436, 'fill:#000;fill-opacity:.22') + '<circle cx="' + cx + '" cy="' + cy + '" r="426" fill="url(#' + u + 'e)" style="stroke:url(#' + u + 'd);stroke-width:12"/>' + circle(cx, cy, 404, gold(2, .8)) +
+        Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return D.star8(f(cx + 476 * Math.cos(a)), f(cy + 476 * Math.sin(a)), 13, 'fill:url(#' + u + 'd)'); }).join('')) + A.lamp(u + 'x', 96, 150, .46, 0) + A.lamp(u + 'y', 1404, 150, .46, 0),
+        A.gold(u + 'd') + A.grad(u + 'v', [[0, S.DEEP, .1], [.5, S.DEEP, .55], [1, S.DEEP, 1]]) + A.rgrad(u + 'f', [[0, 'var(--primary)'], [1, S.DEEP]]) + A.rgrad(u + 'e', [[0, A.mix('var(--primary)', 84, '#fff')], [.6, 'var(--primary)'], [1, S.DEEP]], 'cx=".5" cy=".35" r=".8"'));
       return root('medalyon', s) + art + head(s) + lower(s) + foot(s) + '</div>';
     }
   };
@@ -40,23 +42,19 @@
   const pencere = {
     id: 'ev-pencere', name: 'Kemerli pencere', size: { w: 1500, h: 2000 }, types: TYPES,
     render(s) {
-      const x0 = 190, x1 = 1310, top = 110, base = 720, mid = 750, R = (x1 - x0) / 2;
-      const arch = 'M' + x0 + ',' + base + ' L' + x0 + ',' + (top + R) + ' A' + R + ',' + R + ' 0 0 1 ' + x1 + ',' + (top + R) + ' L' + x1 + ',' + base + ' Z';
-      const sil = '<path d="M' + x0 + ',' + base + ' L' + x0 + ',720 L330,720 L330,660 L345,600 L360,660 L360,700 L520,700 C520,600 590,560 640,560 C640,520 690,500 700,470 C710,500 760,520 760,560 C810,560 880,600 880,700 L1030,700 L1030,640 L1045,570 L1060,640 L1060,720 L1170,720 L1170,700 L1310,700 L1310,' + base + ' Z" style="' + V('primary-deep', .9) + '"/>';
-      const art = D.svg(
-        '<defs><clipPath id="pw"><path d="' + arch + '"/></clipPath></defs>' +
-        '<path d="' + arch + '" style="' + V('primary') + '"/>' +
-        '<g clip-path="url(#pw)">' + starRing(mid, 400, 520, 440, 16, SW('sand', 2, .25)) + starRing(mid, 400, 380, 300, 16, SW('sand', 2, .2)) +
-        D.stars(5, 30, [x0, top, x1, 560], [[0, 0, 0, 0]]) + D.crescent(mid + 120, 330, 118, V('sand')) + '<g transform="translate(0,-80)">' + sil + '</g></g>' +
-        '<path d="M' + (x0 - 22) + ',' + base + ' L' + (x0 - 22) + ',' + (top + R) + ' A' + (R + 22) + ',' + (R + 22) + ' 0 0 1 ' + (x1 + 22) + ',' + (top + R) + ' L' + (x1 + 22) + ',' + base + '" style="' + SW('accent', 5) + '"/>' +
-        '<rect x="120" y="' + base + '" width="1260" height="8" rx="4" style="' + V('accent') + '"/>');
+      // iç içe kâğıt kemerler; en içte gece, hilal ve cami
+      const u = P.uid(), base = 728, arch = (q) => 'M' + (150 + q) + ',' + base + ' V' + (470 + q * .2) + ' C' + (150 + q) + ',' + (270 + q * .6) + ' ' + (430 + q * .5) + ',' + (150 + q * .9) + ' 750,' + (44 + q) + ' C' + (1070 - q * .5) + ',' + (150 + q * .9) + ' ' + (1350 - q) + ',' + (270 + q * .6) + ' ' + (1350 - q) + ',' + (470 + q * .2) + ' V' + base + ' Z';
+      const layer = (q, fill) => A.shadow(arch(q), 40, .09) + '<path d="' + arch(q) + '" style="fill:' + fill + '"/><path d="' + arch(q) + '" style="fill:none;stroke:url(#' + u + 'd);stroke-width:4"/>';
+      const art = A.svg(S.paper(u + 'a') + '<svg x="0" y="0" width="1500" height="' + base + '" viewBox="0 0 1500 ' + base + '">' + layer(0, 'var(--primary-deep)') + layer(38, 'var(--primary)') + layer(76, A.mix('var(--primary)', 76, '#fff')) + '<g clip-path="url(#' + u + 'q)">' + S.night(u, base, 90) + A.bigCrescent(u + 'c', 750, 350, 190) + S.place(u, s.type, 750, base - 6, s.type === 'kermes' ? .5 : .52, 'night') + '</g>' + A.shadow(arch(114), 30, .1) + '<path d="' + arch(114) + '" style="fill:none;stroke:url(#' + u + 'd);stroke-width:6"/>' + A.lamp(u + 'x', 372, 340, .3, 200) + A.lamp(u + 'y', 1128, 340, .3, 200) + '</svg>' +
+        A.lamp(u + 'z', 74, 130, .36, 0) + A.lamp(u + 'w', 1426, 130, .36, 0) + '<rect x="110" y="' + (base + 6) + '" width="1280" height="14" rx="4" style="fill:#000;fill-opacity:.14"/><rect x="104" y="' + (base - 4) + '" width="1292" height="15" rx="4" fill="url(#' + u + 'd)"/>',
+        '<clipPath id="' + u + 'q"><path d="' + arch(114) + '"/></clipPath>' + A.gold(u + 'd', 'x1="0" y1="0" x2="1" y2="0"'));
       return root('pencere', s) + art + head(s) + lower(s) + foot(s) + '</div>';
     }
   };
 
   // 3) Gece ve hilal: sola yaslı editoryal düzen, arkada dev hilal
   const ay = {
-    id: 'ev-ay', name: 'Gece ve hilal', size: { w: 1500, h: 2000 }, types: TYPES,
+    id: 'ev-ay', hidden: true, name: 'Gece ve hilal', size: { w: 1500, h: 2000 }, types: TYPES,
     render(s) {
       const art = D.svg(
         D.crescent(1140, 1200, 600, V('sand', .2)) +

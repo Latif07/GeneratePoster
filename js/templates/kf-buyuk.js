@@ -1,6 +1,8 @@
 (function () {
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const A = isNode ? require('./sahne.js') : window.Poster.sahne;
+  const S = isNode ? require('./ev-sahne.js') : window.Poster.evs;
   const K = isNode ? require('./kf-parts.js') : window.Poster.kf;
 
   const T = {
@@ -10,6 +12,7 @@
     types: ['konferans'],
     render(s) {
       return '<div class="poster tpl-kf tpl-kf-buyuk ' + K.density(s) + (s.showHijri && s.hijriUpper ? ' has-hj' : '') + '" style="' + P.rootStyle(s, 1414, 2000) + '">' +
+        A.svg(S.stage(P.uid(), 1414, 1010, 1500, 360)) +
         '<div class="kf-head">' + K.eyebrow(s) + K.titleBlock(s) + '</div>' +
         K.tag(s) + K.qrBlock(s) +
         '<div class="paper"></div>' +

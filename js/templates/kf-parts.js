@@ -1,6 +1,8 @@
 (function () {
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const A = isNode ? require('./sahne.js') : window.Poster.sahne;
+  const S = isNode ? require('./ev-sahne.js') : window.Poster.evs;
   const I = isNode ? require('../icons.js') : window.Poster.icons;
   const F = isNode ? require('../format.js') : window.Poster.format;
   const e = F.escapeHtml;
@@ -36,8 +38,8 @@
   // Konuşmacı fotoğrafı; yoksa mikrofon simgeli yer tutucu; konuşmacı hiç yoksa süs paneli
   function photoBlock(s) {
     if (s.speaker && s.speaker.photoUrl) return '<img class="speaker-photo" src="' + e(s.speaker.photoUrl) + '" alt="">';
-    if (s.speaker) return '<div class="sp-ph">' + I.iconSvg('mikrofon') + '</div>';
-    return '<div class="sp-ph sp-deco">' + P.motifArt('yildiz', P.uid()) + '</div>';
+    if (s.speaker) return '<div class="sp-ph">' + S.mic(P.uid()) + '</div>';
+    return '<div class="sp-ph sp-deco">' + S.mic(P.uid()) + '</div>';
   }
 
   function qrBlock(s) {

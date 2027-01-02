@@ -3,6 +3,7 @@
   // Inline SVG only; every colour comes from the theme variables, no ids and no masks.
   const isNode = typeof require !== 'undefined' && typeof module !== 'undefined';
   const P = isNode ? require('./parts.js') : window.Poster.parts;
+  const A = isNode ? require('./sahne.js') : window.Poster.sahne;
   const EV = isNode ? require('./ev-parts.js') : window.Poster.ev;
   const D = isNode ? require('./ev-deco.js') : window.Poster.deco;
   const e = (isNode ? require('../format.js') : window.Poster.format).escapeHtml;
@@ -74,7 +75,7 @@
     const cx = (c) => f(45 + c * 88.125), cy = (r) => f(45 + r * 88.15);
     for (let c = 0; c < 17; c++) s += tile(cx(c), cy(0), c) + tile(cx(c), cy(20), c);
     for (let r = 1; r < 20; r++) s += tile(cx(0), cy(r), r) + tile(cx(16), cy(r), r);
-    s += rect(96, 96, 1308, 1666, V('paper') + ';stroke:var(--accent);stroke-width:10', 6);
+    s += A.shadow('M96,96 H1404 V1762 H96 Z', 54, .12) + rect(96, 96, 1308, 1666, V('paper') + ';stroke:var(--accent);stroke-width:10', 6);
     s += rect(114, 114, 1272, 1630, S('primary', 3), 4) + rect(126, 126, 1248, 1606, S('accent', 1.5, .7), 2);
     // carved crest at the top of the panel
     const crest = 'M128,128 L1372,128 L1372,176 C1310,176 1300,238 1226,238 C1180,238 1176,206 1130,206 C1070,206 1080,262 1000,262 C940,262 930,222 880,222 C820,222 810,286 750,306 C690,286 680,222 620,222 C570,222 560,262 500,262 C420,262 430,206 370,206 C324,206 320,238 274,238 C200,238 190,176 128,176 Z';
@@ -87,7 +88,7 @@
       [120, 92, 62].forEach((r, k) => { s += path('M' + (x + dx * r) + ',' + y + ' A' + r + ',' + r + ' 0 0 ' + (dx * dy > 0 ? 1 : 0) + ' ' + x + ',' + (y + dy * r), S(k === 1 ? 'primary' : 'accent', 3, .75)); });
       s += D.star8(x + dx * 30, y + dy * 30, 18, V('accent'));
     });
-    return D.svg(s);
+    return D.svg(s) + A.GRAIN;
   }
 
   const SKYLINE = '<svg class="skyline" viewBox="0 0 900 170" aria-hidden="true"><g style="fill:var(--primary)">' +

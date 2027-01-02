@@ -53,9 +53,9 @@ test('every user text is escaped', () => {
     assert.ok(h.includes('&lt;script&gt;x&lt;/script&gt;'), id);
   }
 });
-test('no hard-coded colours except inside the QR code', () => {
+test('no hard-coded colours except in the QR code and the painted scene', () => {
   for (const [id, t] of Object.entries(KF)) {
-    const h = t.render(mk({}, { assets: { speakerPhoto: PHOTO } })).replace(/^<div class="poster [^"]*" style="[^"]*"/, '<div').replace(/<svg class="qr".*?<\/svg>/, '');
+    const h = t.render(mk({}, { assets: { speakerPhoto: PHOTO } })).replace(/^<div class="poster [^"]*" style="[^"]*"/, '<div').replace(/<svg class="qr".*?<\/svg>/, '').replace(/<svg class="scene".*?<div class="grain"/, '');
     assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(h), id + ' ' + (h.match(/.{20}#[0-9a-fA-F]{3,6}\b.{10}/) || [''])[0]);
   }
 });

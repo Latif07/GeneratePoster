@@ -1072,3 +1072,32 @@
 .poster .footer-strip .lockup .lk-text, .poster.tpl-siluet-hap .foot .lk-text { border-left-color: rgba(255,255,255,.55); }
 .poster .footer-strip .partner-logo { background: #fff; border-radius: 12px; padding: 6px 12px; box-sizing: content-box; }
 .poster.tpl-siluet-hap .foot .wordmark { filter: brightness(0) invert(1); opacity: .9; }
+
+/* ---- Bayram, kermes, etkinlik ve konferans: ışıklı sahneler ---- */
+.tpl-ev .scene, .tpl-kf .scene { z-index: 0; }
+.tpl-ev-serit, .tpl-ev-bayrak, .tpl-ev-fener, .tpl-ev-kemer, .tpl-ev-medalyon, .tpl-ev-hilal, .tpl-ev-pencere, .tpl-kf-sahne, .tpl-kf-buyuk, .tpl-kf-kart { background-image: none; }
+.tpl-ev-serit .arch { left: 0; top: 700px; width: 1500px; height: 480px; }
+.tpl-ev-serit .title, .tpl-ev-bayrak .title { color: var(--primary-deep); } .tpl-ev-serit .script, .tpl-ev-bayrak .script, .tpl-ev-serit .bismillah { color: var(--primary); }
+.tpl-ev-serit .pill, .tpl-ev-bayrak .pill { background: var(--primary-deep); color: var(--on-primary); border-color: var(--accent); box-shadow: 0 10px 26px rgba(70,30,0,.28); }
+.tpl-ev-serit .s-time, .tpl-ev-serit .badge, .tpl-ev-serit .guest .who-name { color: var(--on-primary); } .tpl-ev-serit .s-label, .tpl-ev-serit .guest .who-label, .tpl-ev-serit .benefit, .tpl-ev-serit .tebrik, .tpl-ev-serit .ev-qr p { color: var(--sand); } .tpl-ev-serit .s-place { color: var(--on-primary-soft); }
+.tpl-ev-serit .notebox, .tpl-ev-fener .notebox, .tpl-ev-medalyon .notebox, .tpl-ev-kemer .notebox { background: color-mix(in srgb, var(--primary-deep) 62%, transparent); border: 2px solid color-mix(in srgb, var(--accent) 65%, transparent); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.tpl-ev-bayrak .notebox, .tpl-ev-hilal .notebox, .tpl-ev-pencere .notebox { box-shadow: 0 14px 30px rgba(60,30,0,.26), inset 0 0 0 2px var(--accent); background: linear-gradient(160deg, var(--primary), var(--primary-deep)); }
+.tpl-ev-bayrak .s-time { color: var(--primary-deep); } .tpl-ev-bayrak .s-place, .tpl-ev-bayrak .benefit, .tpl-ev-bayrak .tebrik { color: var(--primary-deep); font-weight: 700; }
+.tpl-ev-bayrak .badge { background: var(--accent); color: var(--ink); }
+.tpl-ev-fener .title, .tpl-ev-fener .s-time, .tpl-ev-medalyon .title, .tpl-ev-medalyon .s-time, .tpl-ev-hilal .head .title, .tpl-ev-kemer .s-time, .tpl-kf-sahne .title, .tpl-kf-buyuk .title { text-shadow: 0 6px 28px rgba(0,0,0,.45); }
+.tpl-ev-fener.d0 .lower { bottom: 500px; } .tpl-ev-bayrak.d0 .lower, .tpl-ev-bayrak.d1 .lower { bottom: 560px; }
+.tpl-ev-kemer .photo-ring { box-shadow: 0 12px 34px rgba(0,0,0,.45); } .tpl-ev-kemer .photo svg { width: 100%; height: 100%; display: block; }
+.tpl-kf .sp-ph .mic { width: 100%; height: 100%; display: block; }
+.tpl-kf-kart .kart-photo, .tpl-kf-edit .sh-photo { box-shadow: 0 0 0 8px var(--accent), 0 24px 54px rgba(0,0,0,.42); } .tpl-kf-sahne .sh-photo { box-shadow: 0 0 80px color-mix(in srgb, var(--accent) 60%, transparent), 0 24px 54px rgba(0,0,0,.5); }
+.tpl-kf-kart .kart-name { background: linear-gradient(160deg, var(--primary), var(--primary-deep)); box-shadow: 0 16px 36px rgba(0,0,0,.36), inset 0 0 0 2px var(--accent); }
+.tpl-kf-edit .ed-right .title { color: var(--primary-deep); }
+.tpl-kf-buyuk .paper { background: linear-gradient(180deg, #fffdf6, var(--paper) 50%, color-mix(in srgb, var(--sand) 45%, var(--paper))); } .tpl-kf-buyuk .photo-wrap { box-shadow: 0 0 0 7px var(--accent), 0 0 70px rgba(0,0,0,.45); }
+.tpl-kf .scene, .tpl-ev-cerceve .scene { right: auto; bottom: auto; width: 1500px; height: 2000px; max-width: none; }
+.tpl-ev-fener.d1 .lower { bottom: 430px; }
+.tpl-ev-cerceve.d0 .body { bottom: 720px; }
+.tpl-ev-medalyon.tek .lower { left: 360px; right: 360px; top: 880px; bottom: 360px; } .tpl-ev-medalyon.tek .notebox { padding: 20px 26px; } .tpl-ev-medalyon .notes.many { column-gap: 24px; }
+.tpl-ev-fener .tl-k, .tpl-ev-bayrak .tl-k, .tpl-ev-hilal .tl-k, .tpl-ev-medalyon .tl-k { font-size: 128px; } .tpl-ev-serit .tl-k { font-size: 134px; } .tpl-ev-pencere .tl-k { font-size: 114px; } .tpl-ev-kemer .tl-k { font-size: 98px; } .tpl-ev-cerceve .tl-k { font-size: 106px; }
+.tpl-kf-edit.d0 .info { padding: 32px 34px; } .tpl-kf-edit.d0 .info b, .tpl-kf-edit.d0 .info .t { font-size: 46px; } .tpl-kf-edit.d0 .info span { font-size: 33px; }
+.tpl-ev-bayrak.d2:not(.d3) .lower { bottom: 390px; }
+.tpl-ev-medalyon.cok .slots { flex-direction: column; gap: 12px; align-items: center; } .tpl-ev-medalyon.cok .slot { flex: none; max-width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 24px; } .tpl-ev-medalyon.cok .s-place { margin-top: 0; }
+.tpl-ev-medalyon.cok .slots:not(.r) .s-time { font-size: calc(104px * var(--k, 1) * var(--ts, 1)); } .tpl-ev-medalyon.cok .slots.r .s-time { font-size: calc(70px * var(--k, 1) * var(--ts, 1)); }

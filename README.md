@@ -39,7 +39,7 @@ Tasarım (düzen) ile görünüm (renk, yazı tipi, desen) ayrıdır: 5 düzen �
 Sayfanın üstünden poster türünü seçin: **Sabah namazı**, **Bayram namazı**, **Bayramlaşma**, **Kermes**, **Ekstra etkinlik**. Türe göre alanlar değişir:
 - **Saat/yer satırları** (bayram namazı en çok 3, bayramlaşma 2, kermes ve etkinlik 3): her satırda etiket (örn. "1. namaz"), saat ve yer. Kermes ve etkinlikte saat aralığı (başlangıç–bitiş). "+ Satır ekle" ile satır eklenir, ✕ ile silinir.
 - **Bayram namazı:** Ramazan/Kurban Bayramı seçimi, bayramın 1. günü, tebrik satırı. **Bayramlaşma:** başlık, program/ikram notları (en çok 4). **Kermes:** "Neler var?" listesi (en çok 8), kimin yararına, "Giriş ücretsiz" rozeti. **Ekstra etkinlik:** serbest başlık, açıklama, isteğe bağlı konuk adı ve fotoğrafı.
-- Dört yeni tür 7 ortak tasarımı kullanır: sade (Çerçeveli, Kemerli, Silüetli) ve süslü bayram/kermes tasarımları (Fenerli gece, Bayraklı şenlik, Yıldız rozet, Hilalli panel; fener, bayrak, balon, konfeti, hilal-yıldız süsleri `js/templates/ev-deco.js` içindedir); türe göre motif değişir (cami, hilal-yıldız, kermes çadırı ve bayrakları, sekizgen yıldız). Görünüm (renkler, yazı tipleri, düzenleyici) ve arka plan fotoğrafı (Çerçeveli) hepsinde aynı çalışır.
+- Bayram, bayramlaşma, kermes ve etkinlik ortak düzenleri kullanır: **Gün doğumu**, **Kandilli gece**, **Bayraklı şenlik**, **Hilalli panel**, **Altın medalyon**, **Kemerli pencere**, **Kemerli**, **Çerçeveli**, **Çini pano**. Sahne türe göre değişir: bayramda cami, kermeste tezgâhlar, etkinlikte ağaçlı bahçe (`js/templates/ev-sahne.js`, ortak çizimler `js/templates/sahne.js`). **Yıldız rozet** ve **Gece ve hilal** listeden kaldırıldı (`hidden: true`). Görünüm ve arka plan fotoğrafı (Çerçeveli) aynı çalışır.
 - Sınırlar: başlık 40, vurgulu kelime 24, etiket 20, yer 40, not satırı 40, tebrik 50, yarar 40, açıklama 200 karakter. İçerik çoksa yazılar otomatik küçülür.
 - Bayram tarihleri hesaplanmaz, tarihi siz girersiniz. Girdileriniz tür başına tarayıcıda saklanır.
 - İndirilen dosya adı: `bayram-namazi-2027-03-09.png`, `kermes-2026-12-12.png` gibi.
@@ -130,7 +130,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Modern düzenler
 
-Sabah namazı için **Şafak** (gün doğumu ve cami), **Safta yeriniz hazır** (seccadeler), **Büyük saat** ve **Hilal** (gece); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
+Sabah namazı için **Şafak** (gün doğumu ve cami), **Safta yeriniz hazır** (seccadeler), **Büyük saat** ve **Hilal** (gece); hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** (perde ve spot ışıkları) ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
 
 Süslü düzenler: sabah namazı için **Çini mihrap** (kandilli kemer), bayram namazı, bayramlaşma ve ekstra etkinlik için **Çini pano** (çini çerçeve). Kodları `js/templates/yeni-sik.js` içindedir.
 
