@@ -3,7 +3,7 @@
   const P = isNode ? require('./parts.js') : window.Poster.parts;
 
   const T = {
-    id: 'siluet-hap',
+    id: 'siluet-hap', hidden: true,
     name: 'Cami silüetli (saat üstte)',
     size: { w: 1500, h: 2000 },
     guest: false,

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const URL_APP = 'http://localhost:8765/index.html';
+const URL_APP = 'http://localhost:8765/index.html?programlar=1';
 let browser;
 const contexts = [];
 before(async () => { browser = await chromium.launch(); });

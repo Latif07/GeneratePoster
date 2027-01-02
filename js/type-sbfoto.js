@@ -6,7 +6,7 @@
   const clip = TY.clip;
 
   const sbfoto = {
-    id: 'sbfoto', label: 'Sabah buluşması (fotoğraflı)', slug: 'sabah-bulusmasi', group: 'program',
+    id: 'sbfoto', label: 'Sabah buluşması (fotoğraflı)', slug: 'sabah-bulusmasi',
     motif: 'yildiz', bismillah: false, maxNotes: 0, maxRows: 1, range: false, guest: false, slotPlace: false,
     fields: [
       { key: 'baslik', kind: 'textarea', label: 'Başlık (en fazla 3 satır, satır ≤24 karakter)', def: 'BABALARLA OĞULLAR\nANNELERLE KIZLAR', max: 80 },

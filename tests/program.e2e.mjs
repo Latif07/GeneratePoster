@@ -6,10 +6,10 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
 let bad = 0; const check = (n, ok, x) => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + (x || ''))); if (!ok) bad++; };
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-await p.goto('http://localhost:8765/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
+await p.goto('http://localhost:8765/index.html?programlar=1'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => document.fonts.ready);
 await unfold(p);
 const txt = () => p.evaluate(() => document.querySelector('#scaler .poster')?.innerText || '');
-check('program group heading and 24 buttons', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 24);
+check('program group heading and 24 buttons (?programlar=1)', (await p.locator('.type-group').count()) === 1 && (await p.locator('.type-btn').count()) === 24);
 for (const [label, tpl] of [['Eğitime kayıt', 'pg-kart'], ['Gençlik kampı', 'pg-kart'], ['Hayırlı gece', 'pg-serit'], ['Kapanış programı', 'pg-kart']]) {
   await p.click('.type-btn:has-text("' + label + '")');
   check(label + ': four layouts offered', (await p.locator('.tpl-card').evaluateAll((l) => l.map((e) => e.dataset.id).sort().join())) === 'pg-kart,pg-koyu,pg-modern,pg-serit');
@@ -63,7 +63,7 @@ await p.reload(); await p.evaluate(() => document.fonts.ready);
 check('format choice survives reload for flexible layouts', true);
 // mobil
 const mp = await b.newPage({ viewport: { width: 390, height: 800 } });
-await mp.goto('http://localhost:8765/index.html'); await unfold(mp); await mp.click('.type-btn:has-text("Hayırlı gece")'); await mp.click('.tabs [data-tab="bilgi"]');
+await mp.goto('http://localhost:8765/index.html?programlar=1'); await unfold(mp); await mp.click('.type-btn:has-text("Hayırlı gece")'); await mp.click('.tabs [data-tab="bilgi"]');
 check('no horizontal overflow on mobile', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 check('no page errors', errs.length === 0, errs.join('|'));
 await b.close(); process.exit(bad ? 1 : 0);

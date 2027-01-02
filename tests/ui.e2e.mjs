@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { unfold } from './helpers/unfold.mjs';
-const URL_APP = 'http://localhost:8765/index.html';
+const URL_APP = 'http://localhost:8765/index.html?programlar=1';
 let browser;
 const contexts = [];
 before(async () => { browser = await chromium.launch(); });
@@ -117,6 +117,7 @@ test('exporting with nothing saved exports the current look', async () => {
 
 test('background photo: applied, dimmed, cleared; wrong files explained', async () => {
   const page = await open();
+  await page.click('.tpl-card[data-id="sade"]');
   await open_(page, '#bgPhoto');
   await page.setInputFiles('#bgPhoto', image);
   await page.waitForFunction(() => document.querySelector('#scaler .poster').innerHTML.includes('data:image/jpeg'));

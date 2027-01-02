@@ -163,7 +163,12 @@
     };
   }
 
-  const api = { TYPES, getType, defaultValues, buildEventState, register, buildSlots, baseState, clip };
+  // Hazır programlar şimdilik kapalı. Açmak için true yapın; denemek için adresin sonuna ?programlar=1 ekleyin.
+  const PROGRAMS_ON = false;
+  const programsOn = () => PROGRAMS_ON || (typeof location !== 'undefined' && /[?&]programlar=1(&|$)/.test(location.search));
+  const visibleTypes = () => TYPES.filter((t) => t.group !== 'program' || programsOn());
+
+  const api = { visibleTypes, TYPES, getType, defaultValues, buildEventState, register, buildSlots, baseState, clip };
   if (isNode) module.exports = api;
   else (window.Poster = window.Poster || {}).types = api;
 })();

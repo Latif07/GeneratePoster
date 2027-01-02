@@ -110,7 +110,12 @@ python3 scripts/build-embedded.py # font/logo değişince
 - **Haftalık program**: yeşil başlık ve renkli bölümler (Erkekler, Hanımlar & Genç Kızlar, Herkes, koyu vurgulu Çocuklar). Her satır `Gün | Yer | Etkinlik | Etiket | Saat` biçiminde yazılır (saat `19:30-21:30` ya da `Namaz vaktinde` gibi serbest metin); toplam en fazla 12 satır. Bölüm adı boşsa bölüm başlığı gizlenir; boş bölümler çizilmez.
 - Kod: `js/type-liste.js`, `js/templates/lst-parts.js`, `pl-liste.js`, `hf-liste.js`. Testler: `tests/liste.test.js`, `tests/liste-layout.e2e.mjs`.
 
+## Kandil geceleri
+**Kandil geceleri** türü: Regaib, Miraç, Berat, Kadir ve Mevlid. Kandil seçilince başlık, alt söz ve "… bağlayan gece" satırı kendiliğinden yazılır; form sıradaki kandil ve tarihiyle açılır, tarih kandile uymuyorsa uyarır (Ümmülkura hesabı; basmadan önce takviminizden kontrol edin). Program boş bırakılırsa poster tebrik afişi olur. Üç düzen: **Mahya**, **Asma kandil**, **Hilal** (`js/type-kandil.js`, `js/templates/kandil.js`, ortak çizimler `js/templates/sahne.js`).
+
 ## Hazır programlar
+**Şimdilik kapalı:** listede görünmez. Açmak için `js/types.js` içinde `PROGRAMS_ON = true`; yalnız denemek için adresin sonuna `?programlar=1`.
+
 Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvaltısı, Kahvaltılı sohbet, Kapanış programı, Cenaze yıkama semineri, Gençlik buluşması, Ev sohbetleri, Ortaöğretim kampı, Gençlik kampı, Hayırlı gece. Her birinde kendi formu ve iki düzen (Çerçeveli, Renkli başlık) vardır.
 - **Fotoğraf kolajı:** Kapanış (3 fotoğraf), Gençlik buluşması (çapraz 2 fotoğraf), kamplar (büyük + küçük) ve diğerlerinde tek fotoğraf yuvası. Yuva boşsa kolaj gizlenir; doldurdukça belirir. Fotoğraf üstüne etiket yazılabilir.
 - Kamplarda başlangıç ve bitiş tarihi, her programda QR ve hicri tarih seçenekleri geçerlidir.
@@ -125,7 +130,7 @@ Tür çubuğunun altındaki "Hazır programlar": Eğitime kayıt, Hayır kahvalt
 
 ## Modern düzenler
 
-Sabah namazı için **Gece rozeti** (koyu, büyük saat) ve **Şafak** (gün doğumu ve cami silüeti); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
+Sabah namazı için **Şafak** (gün doğumu ve cami), **Safta yeriniz hazır** (seccadeler), **Büyük saat** ve **Hilal** (gece); bayram/etkinlik için **Altın medalyon**, **Kemerli pencere**, **Gece ve hilal**; hazır programlar için **Modern panel** ve **Koyu zemin**; konferans için **Koyu sahne** ve **Editoryal** düzenleri vardır. Boş kalan alanlarda soluk yıldız filigranı görünür.
 
 Süslü düzenler: sabah namazı için **Çini mihrap** (kandilli kemer), bayram namazı, bayramlaşma ve ekstra etkinlik için **Çini pano** (çini çerçeve). Kodları `js/templates/yeni-sik.js` içindedir.
 

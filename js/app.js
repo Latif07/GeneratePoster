@@ -10,24 +10,28 @@
   let customItems = store.get('poster.custom', []);
   let photoUrl = null;
   const TY = P.types;
-  const typeOk = (id) => TY.TYPES.some((t) => t.id === id);
+  const typeOk = (id) => TY.visibleTypes().some((t) => t.id === id);
   let typeId = store.get('poster.type', 'sabah'); if (!typeOk(typeId)) typeId = 'sabah';
-  const templatesFor = (id) => P.templates.filter((t) => (t.types || ['sabah']).includes(id));
-  const tplByType = store.get('poster.tplByType', null) || { sabah: store.get('poster.tpl', 'sade') };
-  const DEFAULT_TPL = { bayram: 'ev-fener', bayramlasma: 'ev-medalyon', kermes: 'ev-bayrak' };   // bayram ve kermes: süslü tasarımlar varsayılan
+  const templatesFor = (id) => P.templates.filter((t) => !t.hidden && (t.types || ['sabah']).includes(id));
+  const tplByType = store.get('poster.tplByType', null) || { sabah: store.get('poster.tpl', null) };
+  const DEFAULT_TPL = { sabah: 'sb-safak', kandil: 'kn-mahya', bayram: 'ev-fener', bayramlasma: 'ev-medalyon', kermes: 'ev-bayrak' };   // bayram ve kermes: süslü tasarımlar varsayılan
   const pickTpl = (id) => { const list = templatesFor(id); return (list.find((t) => t.id === tplByType[id]) || list.find((t) => t.id === DEFAULT_TPL[id]) || list[0]).id; };
   let tplId = pickTpl(typeId);
   const lastStates = {};
 
+  // Türün güne göre önerisi (örn. sıradaki kandil ve tarihi)
+  const typeFresh = (id) => { const t = TY.getType(id), d = new Date(); return t.fresh ? t.fresh(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')) : {}; };
+
   // Tek türün varsayılan girdileri (tarih: bir sonraki Pazar)
-  const freshValues = (id) => { const v = TY.defaultValues(id); v.date = F.nextSunday(new Date()); return v; };
+  const freshValues = (id) => { const v = TY.defaultValues(id); v.date = F.nextSunday(new Date()); return Object.assign(v, typeFresh(id)); };
 
   // Etkinlik türlerinin girdileri (tür başına saklanır); bozuk/eksik kayıt varsayılanla tamamlanır
   function loadEventValues() {
     const saved = store.get('poster.events', {}) || {};
     const out = {};
     TY.TYPES.filter((t) => t.id !== 'sabah').forEach((t) => {
-      const v = { ...TY.defaultValues(t.id), ...(saved && typeof saved[t.id] === 'object' && saved[t.id] ? saved[t.id] : {}) };
+      const own = saved && saved[t.id] && (t.id !== 'kandil' || saved[t.id].kandil);   // eski kandil kaydı başka alanlar taşır
+      const v = { ...TY.defaultValues(t.id), ...typeFresh(t.id), ...(own && typeof saved[t.id] === 'object' && saved[t.id] ? saved[t.id] : {}) };
       if (!Array.isArray(v.slots) || !v.slots.length) v.slots = TY.defaultValues(t.id).slots;
       v.slots = v.slots.slice(0, t.maxRows).map((r) => ({ label: '', time: '', timeTo: '', place: '', ...(r && typeof r === 'object' ? r : {}) }));
       if (!v.date) v.date = F.nextSunday(new Date());
@@ -229,7 +233,7 @@
   // Çıktı boyutu düğmeleri: yalnızca esnek düzenler (hazır programlar) A4 dışı boyut sunar
   function drawFormats(t) {
     const cur = effFormat(t);
-    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir. Hazır programlardan birini seçin."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Instagram ve Story yalnızca hazır programlarda.</p>');
+    $('#fmtBar').innerHTML = FMT.map(([id, label]) => '<button type="button" class="chip' + (id === cur ? ' on' : '') + '" data-fmt="' + id + '"' + (id !== 'a4' && !(t.formats && t.formats[id]) ? ' disabled title="Bu düzen yalnızca A4 çıktı verir."' : '') + '>' + esc(label) + '</button>').join('') + (t.formats ? '' : '<p class="note fmt-note">Instagram ve Story yalnızca hazır programlarda.</p>');
   }
 
   function buildCards() {
@@ -250,7 +254,7 @@
         '<button type="button" class="type-btn" data-type="' + esc(t.id) + '">' + esc(t.label) + '</button></div>';
     };
     const rail = (list) => '<div class="type-rail">' + list.map(tile).join('') + '</div>';
-    const programs = TY.TYPES.filter((t) => t.group === 'program');
+    const programs = TY.visibleTypes().filter((t) => t.group === 'program');
     $('#typeBar').innerHTML = rail(TY.TYPES.filter((t) => t.group !== 'program')) + (programs.length ? '<details class="programs"><summary class="type-group">Hazır programlar (' + programs.length + ')</summary>' + rail(programs) + '</details>' : '');
     const more = $('#typeBar .programs');
     // pictures in a closed section have no width: fit them when it opens

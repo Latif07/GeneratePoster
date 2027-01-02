@@ -20,7 +20,7 @@ async function run(label, url) {
   const row = (n) => '#evSlots .slot-row:nth-child(' + n + ')';
   const poster = () => p.locator('#scaler .poster');
 
-  check(label + ': twenty-four type buttons (sabah + 4 event types + konferans + 14 programs + liste + haftalık + fotoğraflı davet)', (await p.locator('.type-btn').count()) === 24);
+  check(label + ': eight type buttons (hazır programlar kapalı)', (await p.locator('.type-btn').count()) === 8);
   check(label + ': sabah is the default type and keeps its cards', (await p.getAttribute('.type-btn[data-type="sabah"]', 'aria-pressed')) === 'true' && await p.isVisible('#dateTimeCard') && !(await p.isVisible('#eventCard')));
 
   await p.click('.type-btn[data-type="bayram"]');
